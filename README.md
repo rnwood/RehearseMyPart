@@ -5,7 +5,7 @@ Public marketing and documentation site for **RehearseMyPart** by [rnwood.co.uk]
 - `index.html`, `styles.css`, `script.js` — static landing page. The **App Store** and **Google Play** buttons open a “Coming soon” dialog until the store listings are live.
 - `privacy.html` — public privacy policy for both store listings.
 - `assets/` — brand logos, favicon/social image and demo screenshots (the demo script is the fictional “The Lighthouse”).
-- `docs/` — the illustrated, multi-page RehearseMyPart user guide (`index.html` plus eight chapter pages), its shared `guide.css`, and annotated screenshots.
+- `docs/` - the illustrated, multi-page RehearseMyPart user guide (`index.html` plus eight chapter pages), its shared `guide.css`, and the shared annotated screenshots for Android and iPhone.
 - `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll`.
 - `tools/check_site.py` — static consistency check (brand/extension/PDF/local links/images), also run by `.github/workflows/check.yml`.
 - `MAINTENANCE.md` — how to keep the site, guide, screenshots, privacy page and store copy in sync with the apps.
@@ -36,6 +36,6 @@ The user guide is a branded, multi-page guide under `docs/`:
 - `docs/progress.html` — progress, trends, daily goal and streak, settings, display/accessibility, languages and privacy
 - `docs/help.html` — platform availability, voice differences, troubleshooting and FAQ
 
-There is no PDF guide. Every page uses the site header/footer branding, and matching Android and iPhone screenshots are shown side by side. Screenshots use the made-up demo musical “The Lighthouse”; no licensed show scripts or third-party show media are included in this repository.
+There is no PDF guide. Every page uses the site header/footer branding, and one shared set of Android/iPhone screenshots is shown in single-column figure cards. Android and iPhone share the same web UI layout. Screenshots use the made-up demo musical "The Lighthouse"; no licensed show scripts or third-party show media are included in this repository.
 
-The app and iOS web UI live in the private app repository; its `MAINTENANCE.md` and `RELEASING.md` cover app changes, screenshot generation and store releases. Backup files use the `.rehearsemypart` extension.
+The app and shared Android/iOS web UI live in the private app repository; its `MAINTENANCE.md` and `RELEASING.md` cover app changes, screenshot generation and store releases. Backup files use the `.rehearsemypart` extension.

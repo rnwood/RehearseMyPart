@@ -18,8 +18,8 @@ This public repository is the single source of truth for the RehearseMyPart mark
 | `docs/rehearsing.html` | Rehearsal setup, five modes, cue beep, loop/range, background playback, controls, prompts, singing and self-tape |
 | `docs/progress.html` | Progress, trends, daily goal and streak, summaries, settings, display/accessibility, languages, privacy and deleting data |
 | `docs/help.html` | Single detailed Android/iPhone availability summary, voice differences + troubleshooting FAQ |
-| `docs/guide.css` | Guide layout, sidebar, figure pairs and responsive rules |
-| `docs/images/{android,ios}/` | Final annotated screenshots used by the guide |
+| `docs/guide.css` | Guide layout, sidebar, shared figure cards and responsive rules |
+| `docs/images/ios/` | Final shared annotated screenshots used by the guide (24; Android and iPhone share the same web UI) |
 | `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll` | Static hosting support |
 
 There is **no PDF guide** and no PDF download link. Do not add one.
@@ -35,15 +35,15 @@ There is **no PDF guide** and no PDF download link. Do not add one.
 ## User guide rules
 
 1. **Explain each feature once.** Each feature has one home chapter; avoid repeating the same instructions in multiple pages.
-2. **Show Android and iPhone side by side.** Matching screens use `.figure-pair` / `.figure-grid` two-column cards (`.figure-card`) and stack on mobile. Every annotated screenshot should be used once.
+2. **Use one shared screenshot set.** Android and iPhone share the same web UI layout, so use `.figure-single` cards (`.figure-card`) and the shared annotated set under `docs/images/ios/`. Every annotated screenshot should be used once.
 3. **One availability summary.** Keep the detailed Android/iPhone availability picture on `docs/help.html`. Feature pages may say “Available on Android”/“On both platforms” briefly, but avoid repeated “Not on iOS yet” badges or tables. iOS is kept equivalent to Android; document only genuine platform differences (e.g. Android’s 24 bundled character voices plus installed phone voices vs iPhone using the voices installed on the device, and the platform services used for scanning and speech). Android voices are spoken on demand; do not describe a voice-preparation/readiness dialog or “prepared voice lines”.
 4. **Demo content only.** All screenshots and examples use the fictional musical “The Lighthouse” (TOM, KATHERINE, “Lamp song”). Never publish licensed show scripts, lyrics or media.
-5. **Callouts must match.** Every numbered blue badge on an annotated screenshot needs a matching numbered legend item; rewrite legends in customer language when the app UI changes. The current published screenshots predate the shared web interface; refresh them from the app repo’s annotated set when available, and drop any obsolete figure and its image so no orphan files remain.
+5. **Callouts must match.** Every numbered blue badge on an annotated screenshot needs a matching numbered legend item; rewrite legends in customer language when the app UI changes. The published screenshots are pre-P0 annotated captures of the shared interface; refresh them from the app repo's annotated set when newer captures are available, and drop any obsolete figure and its image so no orphan files remain.
 
 ## When the app changes
 
 1. Update the app on both Android and iOS (see the private app repo's `MAINTENANCE.md`).
-2. Update affected screenshots in the app repo (`docs/guide/images/android`, `docs/guide/images/ios` and raw iOS captures), then copy the final annotated screenshots into this repo's `docs/images/{android,ios}/`. Do not publish raw captures or the manifest.
+2. Update affected screenshots in the app repo (the shared annotated set under `docs/guide/images` and raw iOS captures), then copy the final annotated screenshots into this repo's `docs/images/ios/`. Do not publish raw captures or the manifest.
 3. Update the guide copy in `docs/*.html` (and `guide.css` if layout changes). Keep figure cards, legends, sidebar and previous/next links consistent.
 4. Update `index.html` feature cards, platform cards, FAQ and docs section; update `privacy.html` if permissions/data handling change.
 5. Update `sitemap.xml` if pages are added/removed and keep `privacy.html` in step with permissions/data handling.
@@ -63,8 +63,8 @@ Then serve the site locally (for example `python -m http.server 8899 --directory
 
 - Homepage loads with no broken images and both store buttons open the “Coming soon” dialog.
 - Every guide page returns 200, has branded header/footer, no broken images or internal links, no banned internal terms and no PDF links.
-- Figure pairs are two columns on desktop and one column on mobile; sidebar navigation is visible on mobile.
-- All annotated screenshots in `docs/images/` are referenced exactly once; no orphan files.
+- Shared figure cards display cleanly on desktop and mobile; sidebar navigation is visible on mobile.
+- All annotated screenshots in `docs/images/ios/` are referenced exactly once; no orphan files.
 - The old PDF URL returns 404.
 - Live site after push: homepage, guide pages, `privacy.html`, `robots.txt`, `sitemap.xml` all load.
 

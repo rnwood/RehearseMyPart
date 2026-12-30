@@ -148,14 +148,7 @@
 .guide-table th { background: var(--cream); color: var(--ink); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .guide-table td:first-child { color: var(--ink); font-weight: 650; }
 
-/* ---------- figure pairs / cards ---------- */
-.figure-pair, .figure-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  align-items: start;
-  margin: 24px 0 30px;
-}
+/* ---------- figure cards (shared Android & iPhone UI) ---------- */
 .figure-single {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -279,7 +272,6 @@
   .guide-home-section { padding: 56px 0; }
   .home-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
   .availability-grid, .guide-card-grid { grid-template-columns: 1fr; }
-  .figure-pair, .figure-grid { grid-template-columns: 1fr; }
   .figure-single { max-width: none; }
   .guide-pager { grid-template-columns: 1fr; }
   .guide-pager a.next { text-align: left; }
