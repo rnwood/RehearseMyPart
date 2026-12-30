@@ -27,14 +27,14 @@ Both store buttons use `data-store` attributes and are handled in `script.js`; t
 The user guide is a branded, multi-page guide under `docs/`:
 
 - `docs/index.html` — guide home and overview
-- `docs/getting-started.html` — library, adding a play, backups and moving phones
-- `docs/scripts.html` — scripts, pages, sections and editing lines
-- `docs/cast.html` — cast, parts and voices
+- `docs/getting-started.html` — first-run tour, demo play, practice library, adding/importing a play, backups, cast packs and moving phones
+- `docs/scripts.html` — scripts, pages, import formats, sections and editing lines, search/find-replace/jump and line-classification notes
+- `docs/cast.html` — cast, parts, voices, styles, pronunciation dictionary and coach notes
 - `docs/music.html` — music, lyrics and timing
-- `docs/reading.html` — reading the script
-- `docs/rehearsing.html` — rehearsal modes and controls
-- `docs/progress.html` — progress, summaries, settings and privacy
-- `docs/help.html` — platform availability, troubleshooting and FAQ
+- `docs/reading.html` — reading the script and teleprompter
+- `docs/rehearsing.html` — the five rehearsal modes, cue beep, loop/range, background playback, controls and self-tape
+- `docs/progress.html` — progress, trends, daily goal and streak, settings, display/accessibility, languages and privacy
+- `docs/help.html` — platform availability, voice differences, troubleshooting and FAQ
 
 There is no PDF guide. Every page uses the site header/footer branding, and matching Android and iPhone screenshots are shown side by side. Screenshots use the made-up demo musical “The Lighthouse”; no licensed show scripts or third-party show media are included in this repository.
 

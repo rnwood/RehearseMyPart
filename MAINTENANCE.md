@@ -10,14 +10,14 @@ This public repository is the single source of truth for the RehearseMyPart mark
 | `privacy.html` | Public privacy policy (used in App Store Connect and Play Console) |
 | `assets/` | Brand logos, favicon, social image and marketing screenshots |
 | `docs/index.html` | User guide home / overview |
-| `docs/getting-started.html` | Library, adding a play, backups and moving phones |
-| `docs/scripts.html` | Script & pages: add/check pages, sections, page tools, editing lines |
-| `docs/cast.html` | Cast, parts and voices |
+| `docs/getting-started.html` | First-run tour, demo play, practice library, adding/importing a play, backups, cast packs and moving phones |
+| `docs/scripts.html` | Script & pages: add/check pages, import formats, sections, page tools, editing lines, search/find-replace/jump and line-classification notes |
+| `docs/cast.html` | Cast, parts, voices, styles, pronunciation dictionary and coach notes |
 | `docs/music.html` | Music, lyrics and timing |
-| `docs/reading.html` | Reading the script |
-| `docs/rehearsing.html` | Rehearsal setup, modes, controls and summaries |
-| `docs/progress.html` | Progress, settings, privacy and deleting data |
-| `docs/help.html` | Single detailed Android/iPhone availability summary + troubleshooting FAQ |
+| `docs/reading.html` | Reading the script and teleprompter |
+| `docs/rehearsing.html` | Rehearsal setup, five modes, cue beep, loop/range, background playback, controls, prompts, singing and self-tape |
+| `docs/progress.html` | Progress, trends, daily goal and streak, summaries, settings, display/accessibility, languages, privacy and deleting data |
+| `docs/help.html` | Single detailed Android/iPhone availability summary, voice differences + troubleshooting FAQ |
 | `docs/guide.css` | Guide layout, sidebar, figure pairs and responsive rules |
 | `docs/images/{android,ios}/` | Final annotated screenshots used by the guide |
 | `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll` | Static hosting support |
@@ -36,9 +36,9 @@ There is **no PDF guide** and no PDF download link. Do not add one.
 
 1. **Explain each feature once.** Each feature has one home chapter; avoid repeating the same instructions in multiple pages.
 2. **Show Android and iPhone side by side.** Matching screens use `.figure-pair` / `.figure-grid` two-column cards (`.figure-card`) and stack on mobile. Every annotated screenshot should be used once.
-3. **One availability summary.** Keep the detailed Android/iPhone availability picture on `docs/help.html`. Feature pages may say “Available on Android”/“On both platforms” briefly, but avoid repeated “Not on iOS yet” badges or tables. iOS is kept equivalent to Android; document only genuine platform differences (e.g. Android bundled character voices vs installed iPhone English voices).
+3. **One availability summary.** Keep the detailed Android/iPhone availability picture on `docs/help.html`. Feature pages may say “Available on Android”/“On both platforms” briefly, but avoid repeated “Not on iOS yet” badges or tables. iOS is kept equivalent to Android; document only genuine platform differences (e.g. Android’s 24 bundled character voices plus installed phone voices vs iPhone using the voices installed on the device, and the platform services used for scanning and speech). Android voices are spoken on demand; do not describe a voice-preparation/readiness dialog or “prepared voice lines”.
 4. **Demo content only.** All screenshots and examples use the fictional musical “The Lighthouse” (TOM, KATHERINE, “Lamp song”). Never publish licensed show scripts, lyrics or media.
-5. **Callouts must match.** Every numbered blue badge on an annotated screenshot needs a matching numbered legend item; rewrite legends in customer language when the app UI changes.
+5. **Callouts must match.** Every numbered blue badge on an annotated screenshot needs a matching numbered legend item; rewrite legends in customer language when the app UI changes. The current published screenshots predate the shared web interface; refresh them from the app repo’s annotated set when available, and drop any obsolete figure and its image so no orphan files remain.
 
 ## When the app changes
 
