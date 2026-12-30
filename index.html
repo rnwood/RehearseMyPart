@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RehearseMyPart — Learn your lines. Own the stage.</title>
+  <meta name="description" content="RehearseMyPart turns your script into an interactive rehearsal partner: it reads the other parts aloud, listens for your cues, prompts when you are stuck, and shows you what to practise next. Coming soon to the App Store and Google Play.">
+  <meta name="theme-color" content="#0a3138">
+  <link rel="canonical" href="https://rnwood.github.io/RehearseMyPart/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rnwood.github.io/RehearseMyPart/">
+  <meta property="og:title" content="RehearseMyPart — Learn your lines. Own the stage.">
+  <meta property="og:description" content="A personal, on-device rehearsal partner for actors. Scripts, casting, prompts, progress and music — coming soon to Android and iPhone.">
+  <meta property="og:image" content="https://rnwood.github.io/RehearseMyPart/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="RehearseMyPart home">
+        <img src="assets/rehearsemypart-logo.png" alt="RehearseMyPart" width="280" height="42">
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#platforms">Platforms</a>
+        <a href="docs/index.html">User guide</a>
+      </nav>
+      <a class="nav-cta" href="#platforms">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Your personal rehearsal partner</p>
+          <h1>Learn your lines.<br><em>Own the stage.</em></h1>
+          <p class="lede">RehearseMyPart turns your script into an interactive rehearsal. It reads the other parts aloud, listens for your cues, prompts you when you are stuck, and keeps track of what needs another run.</p>
+          <div class="store-row">
+            <button type="button" class="store-btn" data-store="App Store" aria-haspopup="dialog">
+              <svg class="store-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.8-.4 6.9 1.1 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.6-1-2.6-3.7ZM14.4 5.8c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.7-1.4Z"/></svg>
+              <span class="store-text"><small>Download on the</small><strong>App Store</strong></span>
+            </button>
+            <button type="button" class="store-btn" data-store="Google Play" aria-haspopup="dialog">
+              <svg class="store-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3.2 14.8 12 4.3 20.8c-.2-.4-.3-.9-.3-1.4V4.6c0-.5.1-1 .3-1.4Zm12 9.8 2.8 2.2-3.4 2.6L13.8 12l1.9-1.9 3.4 2.9Zm-1.9-3 2.8-2.2c.9.6 1.5 1 1.8 1.2.7.4.7 1.2 0 1.6-.3.2-.9.6-1.8 1.2l-2.8-1.8ZM5.7 2.7c.5-.1 1 0 1.4.2l9 .2-2 1.5-8.4-1.9Z"/></svg>
+              <span class="store-text"><small>Get it on</small><strong>Google Play</strong></span>
+            </button>
+          </div>
+          <p class="store-note">Store links are coming soon — click either badge to see the launch note.</p>
+          <a class="text-link" href="docs/index.html">Explore the illustrated user guide <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="hero-art" aria-label="Preview of the RehearseMyPart app on Android and iPhone">
+          <div class="art-halo"></div>
+          <div class="phone phone-back">
+            <div class="phone-top"><span></span></div>
+            <img src="assets/screenshots/ios-script.png" alt="iPhone script screen showing The Lighthouse with cast and page status">
+            <span class="phone-badge badge-ios">iPhone</span>
+          </div>
+          <div class="phone phone-front">
+            <div class="phone-top"><span></span></div>
+            <img src="assets/screenshots/android-rehearsal.png" alt="Android rehearsal screen showing a prompt and listening controls">
+            <span class="phone-badge badge-android">Android</span>
+          </div>
+          <div class="float-chip chip-one"><span class="chip-dot"></span> Listens for your cue</div>
+          <div class="float-chip chip-two"><span class="chip-check">✓</span> Prompt when you're stuck</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="RehearseMyPart principles">
+      <div class="wrap trust-items">
+        <span><strong>On-device</strong> rehearsal</span>
+        <span><strong>No account</strong> needed</span>
+        <span><strong>Backups</strong> you control</span>
+        <span><strong>Android &amp; iPhone</strong></span>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Made for the hard part</p>
+          <h2>From first read-through to opening night.</h2>
+          <p class="section-lede">Everything you need to turn a printed script into a rehearsal you can do anywhere, without waiting for a scene partner.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 3.5h8.2L19 7.3v13.2H7z"/><path d="M15 3.5v4.2h4"/><path d="M9.5 12h6M9.5 15.5h4.2"/></svg>
+            </div>
+            <h3>Bring your script in</h3>
+            <p>Scan pages with the camera, import photos or a PDF, or paste text. Add pages a few at a time and keep rehearsing while the rest is still being checked.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg>
+            </div>
+            <h3>Listens and prompts</h3>
+            <p>RehearseMyPart reads the other parts aloud, listens for your lines, and gives the next few words, a phrase, or the whole line when you need a hand.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4.5 3.5v-3.5H4z"/><path d="M8 9.2h8M8 12.2h5"/></svg>
+            </div>
+            <h3>Three ways to practise</h3>
+            <p>Listen and correct with the microphone, run through at your own pace, or mark each line yourself. Choose how strict the app should be and how much of your line stays on screen.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 18.5V6l10-2v12.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+            </div>
+            <h3>Musicals &amp; backing tracks</h3>
+            <p>Add an audio file or a YouTube video, follow sung lyrics, and time words against the track. Sung lines with music stay visible without being checked — spoken lines in between still are.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4.5 19.5V13M9.8 19.5V9.5M15.2 19.5V6M20.5 19.5V3.5"/><path d="M3 19.5h19"/></svg>
+            </div>
+            <h3>Know what needs work</h3>
+            <p>Progress is broken down by scene and part. Tricky lines are pulled together so you can drill just those, with their cues, before you try the whole scene again.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.5 7 9.5 4.1-2 7-5.2 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+            </div>
+            <h3>Private and portable</h3>
+            <p>No account and no cloud dependency for rehearsal. Scripts, progress and recordings stay on your device, and backups travel with you as a <code>.scriptmeister</code> file.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Simple by design</p>
+          <h2>Four steps to a confident performance.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">01</span>
+            <h3>Add your script</h3>
+            <p>Scan, import or paste your pages. The text is split into sections, pages, lines and cast automatically.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <h3>Check it once</h3>
+            <p>Correct anything the scanner misread, choose who you are practising, and give the rest of the cast their voices.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <h3>Rehearse out loud</h3>
+            <p>The app reads the scene around you, listens on cue, and helps only when you need it.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">04</span>
+            <h3>Review and repeat</h3>
+            <p>See how it went, find your tricky lines, and run them again until they feel second nature.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <div class="wrap">
+        <div class="section-head section-head-center">
+          <p class="eyebrow">A look inside</p>
+          <h2>Clear, focused, stage-ready screens.</h2>
+          <p class="section-lede">Real screens from the Android and iPhone builds, shown with the fictional demo script “The Lighthouse”.</p>
+        </div>
+        <div class="gallery">
+          <figure class="shot">
+            <div class="mini-phone"><img src="assets/screenshots/android-rehearsal.png" alt="Android rehearsing screen with a hidden-word prompt, Back a line, Skip and jump controls"></div>
+            <figcaption><span class="tag tag-android">Android</span> Rehearsing with prompts</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="mini-phone"><img src="assets/screenshots/android-check.png" alt="Android Check page screen for correcting scanned text and notes"></div>
+            <figcaption><span class="tag tag-android">Android</span> Checking a scanned page</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="mini-phone"><img src="assets/screenshots/ios-script.png" alt="iPhone script view showing The Lighthouse, cast, page status and hidden lines"></div>
+            <figcaption><span class="tag tag-ios">iPhone</span> Script, casting and page status</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="mini-phone"><img src="assets/screenshots/ios-progress.png" alt="iPhone Progress screen showing section status and tricky lines"></div>
+            <figcaption><span class="tag tag-ios">iPhone</span> Progress and tricky lines</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="platforms">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Choose your stage</p>
+          <h2>Coming soon to Android and iPhone.</h2>
+          <p class="section-lede">Both apps are being finished now. Click either store badge to see the current launch status.</p>
+        </div>
+        <div class="platform-grid">
+          <article class="platform-card">
+            <div class="platform-head">
+              <div class="platform-icon icon-android" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7.2 9.2h9.6v6.2a2 2 0 0 1-2 2H9.2a2 2 0 0 1-2-2z"/><path d="m7.5 6.5 1.3 2.2M16.5 6.5l-1.3 2.2M7.2 9.2a5.2 5.2 0 0 1 9.6 0"/><circle cx="9.6" cy="7.9" r=".45" fill="currentColor" stroke="none"/><circle cx="14.4" cy="7.9" r=".45" fill="currentColor" stroke="none"/><path d="M5.5 10.5v4.2M18.5 10.5v4.2M10 17.4v2.6M14 17.4v2.6"/></svg>
+              </div>
+              <div>
+                <h3>Android</h3>
+                <p class="status">Coming soon to Google Play</p>
+              </div>
+            </div>
+            <p class="platform-lede">The full rehearsal toolkit, built for phones and tablets.</p>
+            <ul class="ticks">
+              <li>Camera, photos, PDF and typed page import</li>
+              <li>Bundled on-device character voices and recorded lines</li>
+              <li>MP3 and YouTube backing tracks with timed lyrics</li>
+              <li>All three rehearsal modes, progress and tricky-line drills</li>
+              <li>Backup and import in the open <code>.scriptmeister</code> format</li>
+            </ul>
+            <button type="button" class="store-btn store-btn-wide" data-store="Google Play" aria-haspopup="dialog">
+              <svg class="store-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3.2 14.8 12 4.3 20.8c-.2-.4-.3-.9-.3-1.4V4.6c0-.5.1-1 .3-1.4Zm12 9.8 2.8 2.2-3.4 2.6L13.8 12l1.9-1.9 3.4 2.9Zm-1.9-3 2.8-2.2c.9.6 1.5 1 1.8 1.2.7.4.7 1.2 0 1.6-.3.2-.9.6-1.8 1.2l-2.8-1.8ZM5.7 2.7c.5-.1 1 0 1.4.2l9 .2-2 1.5-8.4-1.9Z"/></svg>
+              <span class="store-text"><small>Get it on</small><strong>Google Play — coming soon</strong></span>
+            </button>
+          </article>
+
+          <article class="platform-card platform-card-alt">
+            <div class="platform-head">
+              <div class="platform-icon icon-ios" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="6.3" y="2.8" width="11.4" height="18.4" rx="2.4"/><path d="M10.2 18.4h3.6"/><path d="M10.3 5.8h3.4"/></svg>
+              </div>
+              <div>
+                <h3>iPhone</h3>
+                <p class="status">Coming soon to the App Store</p>
+              </div>
+            </div>
+            <p class="platform-lede">The core rehearsal experience is up and running in our iPhone build.</p>
+            <ul class="ticks">
+              <li>Script import, section browsing and line checking</li>
+              <li>Cast, system voices, pitch and speed controls</li>
+              <li>Listen-and-correct, run-through and mark-it-yourself rehearsal</li>
+              <li>Progress by scene, tricky lines and summaries</li>
+              <li>Export and import the same <code>.scriptmeister</code> backups</li>
+            </ul>
+            <p class="platform-note">Still in development for iPhone: bundled Kokoro voices, recordings, backing-track playback and some page-organising tools. We’re working on them.</p>
+            <button type="button" class="store-btn store-btn-wide" data-store="App Store" aria-haspopup="dialog">
+              <svg class="store-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.8-.4 6.9 1.1 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.6-1-2.6-3.7ZM14.4 5.8c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.7-1.4Z"/></svg>
+              <span class="store-text"><small>Download on the</small><strong>App Store — coming soon</strong></span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="docs">
+      <div class="wrap docs-grid">
+        <div class="docs-copy">
+          <p class="eyebrow">Documentation</p>
+          <h2>Every screen, explained.</h2>
+          <p>The complete illustrated user guide covers Android and iPhone from adding your first play to exporting a backup. It includes 42 annotated screenshots and a side-by-side feature comparison.</p>
+          <div class="docs-actions">
+            <a class="btn btn-primary" href="docs/index.html">Read the user guide</a>
+            <a class="btn btn-outline" href="docs/RehearseMyPart-User-Guide.pdf">Download the PDF</a>
+          </div>
+          <ul class="docs-facts">
+            <li><strong>46 pages</strong> of practical walkthroughs</li>
+            <li><strong>42 annotated screenshots</strong> from both apps</li>
+            <li><strong>Android vs iPhone</strong> feature matrix and workarounds</li>
+          </ul>
+          <p class="small-note">The guide uses the fictional demo script “The Lighthouse”.</p>
+        </div>
+        <figure class="docs-preview">
+          <div class="paper-card paper-back"><img src="docs/images/ios/rehearsal.png" alt="Illustrated user guide page showing the iPhone rehearsal screen with numbered annotations"></div>
+          <div class="paper-card paper-front"><img src="docs/images/android/setup.png" alt="Illustrated user guide page showing the Android rehearsal setup screen with numbered annotations"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-soft faq-section" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="section-head">
+          <p class="eyebrow">Good to know</p>
+          <h2>Questions from the wings.</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>When can I download the app?</summary>
+            <p>RehearseMyPart is coming soon to the App Store and Google Play. The store buttons on this page will open the live listings when the apps are released.</p>
+          </details>
+          <details>
+            <summary>What happens to my script and my voice?</summary>
+            <p>They stay on your device. There is no account and rehearsal works without a server. RehearseMyPart only uses the internet for YouTube backing tracks that you choose to add.</p>
+          </details>
+          <details>
+            <summary>Can I practise a part for a musical?</summary>
+            <p>Yes. Lyrics, sung lines and backing music are supported, including timed words that follow along with the track. These music tools are currently Android-first; they are still being finished for iPhone.</p>
+          </details>
+          <details>
+            <summary>How do I move my progress to another phone?</summary>
+            <p>Export a <code>.scriptmeister</code> file from a play’s menu, or from Settings to include every play. Import it on the other phone — existing plays are never overwritten.</p>
+          </details>
+          <details>
+            <summary>Does it work for scenes with several parts?</summary>
+            <p>Yes. You can choose one or more parts to practise; shared lines and group lines such as “ALL” are included. Other parts are read aloud using different voices.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="wrap final-cta-inner">
+        <div>
+          <p class="eyebrow eyebrow-light">The curtain is almost up</p>
+          <h2>Your next rehearsal is already in your pocket.</h2>
+        </div>
+        <div class="final-actions">
+          <button type="button" class="store-btn store-btn-light" data-store="App Store" aria-haspopup="dialog">
+            <svg class="store-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.8-.4 6.9 1.1 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.6-1-2.6-3.7ZM14.4 5.8c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.7-1.4Z"/></svg>
+            <span class="store-text"><small>Download on the</small><strong>App Store</strong></span>
+          </button>
+          <button type="button" class="store-btn store-btn-light" data-store="Google Play" aria-haspopup="dialog">
+            <svg class="store-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.3 3.2 14.8 12 4.3 20.8c-.2-.4-.3-.9-.3-1.4V4.6c0-.5.1-1 .3-1.4Zm12 9.8 2.8 2.2-3.4 2.6L13.8 12l1.9-1.9 3.4 2.9Zm-1.9-3 2.8-2.2c.9.6 1.5 1 1.8 1.2.7.4.7 1.2 0 1.6-.3.2-.9.6-1.8 1.2l-2.8-1.8ZM5.7 2.7c.5-.1 1 0 1.4.2l9 .2-2 1.5-8.4-1.9Z"/></svg>
+            <span class="store-text"><small>Get it on</small><strong>Google Play</strong></span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="https://rnwood.co.uk" aria-label="rnwood.co.uk">
+          <img src="assets/rnwood-logo.png" alt="rnwood.co.uk" width="230" height="40">
+        </a>
+        <p>RehearseMyPart is made by rnwood.co.uk. A private, on-device rehearsal partner for actors, built with care for phones and tablets.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#platforms">Android &amp; iPhone</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Documentation</h4>
+        <a href="docs/index.html">Illustrated user guide</a>
+        <a href="docs/RehearseMyPart-User-Guide.pdf">User guide PDF</a>
+        <a href="https://github.com/rnwood/RehearseMyPart" rel="noopener">This site on GitHub</a>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 rnwood.co.uk · RehearseMyPart</span>
+      <span>Android &amp; iPhone · coming soon</span>
+    </div>
+  </footer>
+
+  <dialog id="store-dialog" class="store-dialog" aria-labelledby="store-dialog-title">
+    <div class="dialog-mark" aria-hidden="true">✦</div>
+    <h2 id="store-dialog-title">Coming soon</h2>
+    <p id="store-dialog-text">RehearseMyPart is not available in the app stores yet. We’re putting the finishing touches on it — check back soon!</p>
+    <button type="button" class="btn btn-primary" data-close>Got it</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
