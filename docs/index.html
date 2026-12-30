@@ -1,1624 +1,224 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RehearseMyPart User Guide — Android &amp; iOS</title>
-<meta name="description" content="Complete illustrated user guide to RehearseMyPart on Android and iOS: scripts, music, cast, rehearsal, progress, backups and platform differences.">
-<style>
-  :root{
-    --ink:#1d1a24; --muted:#5e596b; --faint:#8a8496; --line:#e3dfea; --paper:#ffffff; --wash:#f7f5fa;
-    --android:#8e2f2f; --android-soft:#f9e9e8; --android-line:#e6c2c0;
-    --ios:#6b3fa0; --ios-soft:#f0e9f8; --ios-line:#d6c6ea;
-    --accent:#125ce6; --accent-soft:#e8f0ff;
-    --ok:#1d6b3f; --ok-soft:#e4f4ea;
-    --warn:#8a5a00; --warn-soft:#fdf1d6;
-    --radius:14px;
-    --font:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:#efecf4;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  img{max-width:100%;height:auto}
-
-  /* ---------- Cover ---------- */
-  .cover{background:linear-gradient(135deg,#2a1622 0%,#5a1f2b 42%,#3d2163 100%);color:#fff;padding:64px 24px 48px;position:relative;overflow:hidden}
-  .cover::after{content:"";position:absolute;inset:auto -10% -40% auto;width:70%;height:80%;background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent);pointer-events:none}
-  .cover-inner{max-width:1080px;margin:0 auto;position:relative;z-index:1}
-  .kicker{letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;font-weight:700;color:#e9d8ff;margin:0 0 10px}
-  .cover h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
-  .cover .lede{font-size:clamp(18px,2.3vw,24px);max-width:720px;color:#f3e9ff;margin:0 0 26px}
-  .cover .platforms{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-  .pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);color:#fff}
-  .pill.android::before,.pill.ios::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
-  .cover-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;align-items:end}
-  .cover-strip figure{margin:0;text-align:center}
-  .cover-strip img{width:100%;max-width:190px;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.25);display:block;margin:0 auto}
-  .cover-strip figcaption{font-size:12.5px;color:#e7dcf5;margin-top:9px;font-weight:600}
-  .cover-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-size:13.5px;color:#e4d8f3;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
-  .cover-meta b{color:#fff}
-
-  /* ---------- Contents ---------- */
-  .toc{max-width:1080px;margin:28px auto 0;background:var(--paper);border-radius:var(--radius);padding:26px 30px 22px;box-shadow:0 10px 30px rgba(30,20,50,.08)}
-  .toc h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
-  .toc p.hint{margin:0 0 14px;color:var(--muted);font-size:14px}
-  .toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 30px;counter-reset:toc}
-  .toc li{counter-increment:toc;border-bottom:1px dashed var(--line)}
-  .toc li a{display:flex;gap:10px;padding:7px 2px;color:var(--ink);font-weight:600;font-size:15px}
-  .toc li a::before{content:counter(toc);color:var(--accent);min-width:20px;font-variant-numeric:tabular-nums}
-  .toc li a:hover{color:var(--accent);text-decoration:none}
-  .toc li a small{color:var(--muted);font-weight:500}
-
-  /* ---------- Main ---------- */
-  main{max-width:1080px;margin:22px auto 60px;padding:0 0 10px}
-  section.chapter{background:var(--paper);border-radius:var(--radius);padding:34px 36px 30px;margin:22px 0;box-shadow:0 10px 30px rgba(30,20,50,.07)}
-  .chapter > h2{font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0 0 6px;letter-spacing:-.015em}
-  .chapter > h2 .chapno{display:block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:6px}
-  .chapter > p.intro{font-size:18px;color:#3b3648;margin:0 0 20px;max-width:78ch}
-  h3{font-size:21px;margin:30px 0 8px;letter-spacing:-.01em;line-height:1.25}
-  h4{font-size:16.5px;margin:20px 0 6px}
-  p{margin:0 0 12px}
-  ul,ol{margin:0 0 14px;padding-left:22px}
-  li{margin:4px 0}
-  strong{font-weight:700}
-  code,kbd{font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;font-size:.9em;background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-  .lead{font-size:18px;color:#3b3648}
-  .muted{color:var(--muted)}
-  .small{font-size:14px}
-
-  /* Callouts in prose */
-  .note,.tip,.warn,.notyet{border-radius:12px;padding:14px 16px 12px;margin:14px 0 18px;border:1px solid var(--line);background:var(--wash)}
-  .note{border-left:5px solid var(--accent);background:var(--accent-soft)}
-  .tip{border-left:5px solid var(--ok);background:var(--ok-soft)}
-  .warn{border-left:5px solid #c58a00;background:var(--warn-soft)}
-  .notyet{border-left:5px solid var(--ios);background:var(--ios-soft)}
-  .note b,.tip b,.warn b,.notyet b{display:inline-block;margin-right:4px}
-  .notyet .tag{display:inline-block;background:var(--ios);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 9px;margin-right:8px;vertical-align:2px}
-
-  /* Platform tags and badges */
-  .badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.5}
-  .badge.android{color:var(--android);background:var(--android-soft);border-color:var(--android-line)}
-  .badge.ios{color:var(--ios);background:var(--ios-soft);border-color:var(--ios-line)}
-  .badge.both{color:var(--ok);background:var(--ok-soft);border-color:#b9dfc6}
-  .badge.no{color:#6b3fa0;background:#fff;border-color:var(--ios-line)}
-  .tagline{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;margin-right:12px}
-  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-  .dot.android{background:var(--android)} .dot.ios{background:var(--ios)}
-
-  /* Two-column feature lists */
-  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;margin:14px 0 18px}
-  .panel{border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;background:#fff}
-  .panel.android{border-top:4px solid var(--android)}
-  .panel.ios{border-top:4px solid var(--ios)}
-  .panel h4{margin:0 0 8px;display:flex;align-items:center;gap:8px}
-  .panel ul{padding-left:19px;margin-bottom:6px}
-  .panel li{margin:5px 0;font-size:15px}
-
-  /* Tables */
-  table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:14.5px}
-  th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
-  thead th{background:var(--wash);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line)}
-  tbody tr:nth-child(even) td{background:#fbfafd}
-  td.c{text-align:center;white-space:nowrap}
-  .yes{color:var(--ok);font-weight:800}
-  .no{color:var(--ios);font-weight:700;font-size:13px}
-  .part{color:var(--warn);font-weight:700;font-size:13px}
-  .matrix td:first-child{font-weight:600;width:30%}
-  .matrix td:nth-child(2),.matrix td:nth-child(3){width:35%}
-  .legend-inline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13.5px;margin:8px 0 16px;color:var(--muted)}
-  .legend-inline span{display:inline-flex;align-items:center;gap:6px}
-
-  /* Steps */
-  ol.steps{list-style:none;counter-reset:step;padding:0;margin:12px 0 18px;display:grid;gap:10px}
-  ol.steps > li{counter-increment:step;position:relative;padding-left:40px;margin:0;min-height:28px}
-  ol.steps > li::before{content:counter(step);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
-  ol.steps > li b{display:block}
-
-  /* Figures */
-  .figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:18px 0 8px}
-  .fig{margin:0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid}
-  .fig-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 14px 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfaff,#f6f4fa)}
-  .fig-state{font-weight:700;font-size:13.5px;color:#3b3648;line-height:1.3}
-  .fig-body{display:flex;gap:14px;padding:14px 14px 8px;align-items:flex-start}
-  .shot{flex:0 0 172px;display:block}
-  .shot img{display:block;width:100%;border-radius:10px;border:1px solid #dcd7e6;box-shadow:0 6px 18px rgba(30,20,50,.12)}
-  ol.fig-legend{list-style:none;margin:0;padding:0;flex:1;display:grid;gap:7px}
-  ol.fig-legend li{display:flex;gap:8px;font-size:13.3px;line-height:1.38;margin:0}
-  ol.fig-legend .num{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:11.5px;display:grid;place-items:center;margin-top:1px;font-variant-numeric:tabular-nums}
-  ol.fig-legend li b{font-weight:700}
-  .fig figcaption{padding:8px 14px 12px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);line-height:1.45}
-  .fig figcaption b{color:var(--ink)}
-  .fig.wide{grid-column:1 / -1}
-  .fig.wide .fig-body{display:flex}
-  .fig.wide .shot{flex-basis:210px}
-
-  /* FAQ */
-  details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:10px 0;background:#fff}
-  details summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;position:relative;padding-right:26px}
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:"+";position:absolute;right:2px;top:10px;font-size:20px;color:var(--accent);font-weight:700}
-  details[open] summary::after{content:"–"}
-  details .a{padding:0 0 12px;border-top:1px dashed var(--line);padding-top:10px;font-size:15px}
-
-  footer.doc{max-width:1080px;margin:0 auto 50px;padding:0 24px;color:var(--muted);font-size:13px;text-align:center}
-
-  @media screen and (max-width:820px){
-    .toc ol{grid-template-columns:1fr}
-    .cols{grid-template-columns:1fr}
-    .figures{grid-template-columns:1fr}
-    .cover-strip{grid-template-columns:repeat(2,1fr)}
-    section.chapter{padding:24px 20px 20px;border-radius:0;margin:14px 0}
-    main{margin-top:14px}
-    .fig-body{flex-direction:column;align-items:stretch}
-    .shot{flex-basis:auto;max-width:260px;margin:0 auto}
-    .toc{border-radius:0;margin-top:0}
-  }
-
-  /* ---------- Print / PDF ---------- */
-  @page{size:A4;margin:15mm 13mm 16mm}
-  @media print{
-    html,body{background:#fff !important}
-    body{font-size:10.2pt;line-height:1.45;color:#191622;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    a{color:inherit;text-decoration:none}
-    .cover{min-height:0;padding:24mm 12mm 10mm;border-radius:0;break-after:page;page-break-after:always;display:block;overflow:hidden}
-    .cover-inner{max-width:none}
-    .cover .kicker{font-size:8.5pt;margin-bottom:3mm}
-    .cover h1{font-size:54pt;margin-bottom:4mm}
-    .cover .lede{font-size:14pt;margin-bottom:6mm;max-width:150mm}
-    .cover .platforms{margin-bottom:0;gap:2.5mm}
-    .cover .pill{font-size:9pt;padding:1.5mm 3.5mm}
-    .cover-strip{margin-top:10mm;gap:5mm}
-    .cover-strip img{width:auto;max-width:100%;max-height:80mm;border-radius:4mm}
-    .cover-strip figcaption{font-size:8.5pt;margin-top:2mm}
-    .cover-meta{margin-top:9mm;padding-top:4mm;font-size:8.6pt;gap:2mm 8mm}
-    .toc{max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0;break-after:page;page-break-after:always}
-    .toc h2{font-size:22pt;margin-bottom:4mm}
-    .toc ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 12mm}
-    .toc li a{font-size:10.5pt;padding:2.2mm 0}
-    .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cover-strip{grid-template-columns:repeat(4,1fr)}
-    main{max-width:none;margin:0;padding:0}
-    section.chapter{box-shadow:none;border-radius:0;padding:0;margin:0;break-before:page;page-break-before:always}
-    section.chapter:first-of-type{break-before:auto;page-break-before:auto}
-    .chapter > h2{font-size:22pt;margin-bottom:3mm}
-    .chapter > h2 .chapno{font-size:8pt;margin-bottom:1.5mm}
-    .chapter > p.intro{font-size:11.5pt;margin-bottom:4mm}
-    h3{font-size:13.5pt;margin:6mm 0 1.5mm;break-after:avoid;page-break-after:avoid}
-    h4{font-size:11pt;margin:4mm 0 1mm;break-after:avoid;page-break-after:avoid}
-    p,li{orphans:3;widows:3}
-    ol.steps{gap:2.4mm;margin:3mm 0 4mm}
-    ol.steps > li{padding-left:8mm;min-height:5.5mm}
-    ol.steps > li::before{width:5.5mm;height:5.5mm;font-size:8pt;top:.2mm}
-    .note,.tip,.warn,.notyet{padding:3mm 4mm 2.4mm;margin:3mm 0 4mm;break-inside:avoid;page-break-inside:avoid}
-    .cols{gap:4mm;margin:3mm 0 4mm}
-    .panel{padding:3.5mm 4mm 2.5mm;break-inside:avoid;page-break-inside:avoid}
-    .panel li{font-size:9.6pt}
-    table{font-size:9pt;margin:3mm 0 4mm}
-    thead{display:table-header-group}
-    tr{break-inside:avoid;page-break-inside:avoid}
-    th,td{padding:1.8mm 2.2mm}
-    .figures{display:flex;flex-wrap:wrap;gap:4mm;margin:4mm 0 2mm;align-items:flex-start}
-    .fig{width:calc(50% - 2mm);border-radius:3mm;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
-    .fig.wide{width:100%}
-    .fig-head{padding:2mm 3mm;gap:2mm}
-    .fig-state{font-size:8.8pt}
-    .badge{font-size:7.2pt;padding:.4mm 2.2mm}
-    .fig-body{display:block;padding:3mm 3mm 1.5mm}
-    .shot{width:auto;max-width:none;text-align:center;margin:0 0 2.4mm}
-    .shot img{display:inline-block;width:auto;height:auto;max-height:112mm;max-width:100%;border-radius:2.5mm;box-shadow:none;border:1px solid #d5d0df}
-    .fig.wide .shot img{max-height:140mm}
-    ol.fig-legend{gap:1.3mm}
-    ol.fig-legend li{font-size:8pt;line-height:1.33;gap:1.6mm}
-    ol.fig-legend .num{flex:0 0 4.6mm;height:4.6mm;font-size:6.6pt;margin-top:.2mm}
-    .fig figcaption{padding:1.6mm 3mm 2.4mm;font-size:7.6pt;line-height:1.35}
-    details{break-inside:avoid;page-break-inside:avoid;padding:0 3.5mm;margin:2mm 0}
-    details summary{padding:2.4mm 0;font-size:10pt}
-    details .a{font-size:9.6pt;padding-bottom:2.4mm}
-    details summary::after{top:1.2mm}
-    .no-print{display:none !important}
-    footer.doc{display:none}
-    a[href^="http"]::after{content:""}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RehearseMyPart User Guide — Android & iPhone</title>
+  <meta name="description" content="The illustrated RehearseMyPart user guide for Android and iPhone: add a script, choose your part, rehearse out loud and track what to practise next.">
+  <meta name="theme-color" content="#0a3138">
+  <link rel="canonical" href="https://rnwood.github.io/RehearseMyPart/docs/index.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rnwood.github.io/RehearseMyPart/docs/index.html">
+  <meta property="og:title" content="RehearseMyPart User Guide — Android &amp; iPhone">
+  <meta property="og:description" content="The illustrated RehearseMyPart user guide for Android and iPhone: add a script, choose your part, rehearse out loud and track what to practise next.">
+  <meta property="og:image" content="https://rnwood.github.io/RehearseMyPart/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guide.css">
 </head>
 <body>
-
-<header class="cover" id="top">
-  <div class="cover-inner">
-    <p class="kicker">User guide · Android &amp; iOS</p>
-    <h1>RehearseMyPart</h1>
-    <p class="lede">Learn your part in a play: RehearseMyPart reads the other parts aloud, listens to yours, prompts when you are stuck and shows you how well you know each line.</p>
-    <div class="platforms">
-      <span class="pill android">Android — full feature set</span>
-      <span class="pill ios">iOS — core features ported</span>
-    </div>
-    <div class="cover-strip" aria-label="Four annotated screenshots from the guide">
-      <figure><img src="images/android/script.png" alt="Android play screen"><figcaption>Android · script</figcaption></figure>
-      <figure><img src="images/android/rehearsal.png" alt="Android rehearsal screen"><figcaption>Android · rehearsing</figcaption></figure>
-      <figure><img src="images/ios/script.png" alt="iOS script view"><figcaption>iOS · script</figcaption></figure>
-      <figure><img src="images/ios/rehearsal.png" alt="iOS rehearsal screen"><figcaption>iOS · practising</figcaption></figure>
-    </div>
-    <div class="cover-meta">
-      <span><b>42 annotated screenshots</b> across Android and iOS</span>
-      <span><b>Every menu, setting and rehearsal control</b> explained</span>
-      <span><b>Honest feature matrix</b> showing what is not on iOS yet</span>
-      <span>Demo content: the fictional play <b>“The Lighthouse”</b></span>
-    </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="RehearseMyPart home">
+      <img src="../assets/rehearsemypart-logo.png" alt="RehearseMyPart" width="280" height="42">
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#platforms">Platforms</a>
+      <a href="index.html" aria-current="page">User guide</a>
+    </nav>
+    <a class="nav-cta" href="../index.html">Back to site</a>
   </div>
 </header>
-
-<nav class="toc" aria-label="Contents">
-  <h2>Contents</h2>
-  <p class="hint">Blue numbered badges on every screenshot match the numbered legends beside them. <span class="badge android">Android</span> and <span class="badge ios">iOS</span> labels show which platform each screen comes from.</p>
-  <ol>
-    <li><a href="#about">What RehearseMyPart does</a></li>
-    <li><a href="#start">Getting started: plays and the library</a></li>
-    <li><a href="#script">Building a script: pages, sections and lines</a></li>
-    <li><a href="#music">Music, lyrics and timing <small>(Android)</small></a></li>
-    <li><a href="#cast">Cast, parts and voices</a></li>
-    <li><a href="#read">Reading the script</a></li>
-    <li><a href="#rehearse">Rehearsing</a></li>
-    <li><a href="#summary">How it went: the summary</a></li>
-    <li><a href="#progress">Progress</a></li>
-    <li><a href="#settings">Settings, backups and moving between phones</a></li>
-    <li><a href="#matrix">Android vs iOS: feature comparison</a></li>
-    <li><a href="#ios">Not on iOS yet — and what to do instead</a></li>
-    <li><a href="#privacy">Privacy and your data</a></li>
-    <li><a href="#faq">Troubleshooting and FAQ</a></li>
-    <li><a href="#screenshots">About the screenshots</a></li>
-  </ol>
-</nav>
-
-<main>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="about">
-  <h2><span class="chapno">Chapter 1</span>What RehearseMyPart does</h2>
-  <p class="intro">RehearseMyPart turns a play script into a rehearsal partner. You add the pages once, check the text, choose which part you are learning, and then rehearse with the app speaking everyone else’s lines.</p>
-
-  <h3>At a glance</h3>
-  <div class="cols">
-    <div class="panel android">
-      <h4><span class="dot android"></span>Android</h4>
-      <ul>
-        <li>Add pages by <strong>scanning</strong> (ML Kit document scanner), <strong>choosing photos</strong>, <strong>choosing pages from a PDF</strong>, or <strong>typing/pasting</strong> text.</li>
-        <li>Check each page against its photo, correct lines, add notes, <strong>record</strong> a line, and rearrange pages and sections.</li>
-        <li><strong>24 bundled Kokoro voices</strong> (plus a narrator) for other parts, with pitch and speed; voices are prepared in advance.</li>
-        <li><strong>Music and songs</strong>: add an MP3/audio file or a YouTube video, time the words, sing along with karaoke highlighting, and rehearse dialogue inside songs.</li>
-        <li><strong>Listen and correct</strong>, <strong>Run through</strong> and <strong>Mark it yourself</strong> rehearsal modes, with on-device speech recognition.</li>
-        <li>Per-scene selection, tricky-lines-only practice, detailed per-line feedback, progress per part and “Practise these”.</li>
-      </ul>
+  <main id="main">
+  <section class="guide-hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> User guide</p>
+      <h1>Everything you need to rehearse with confidence.</h1>
+      <p class="guide-lede">A clear, illustrated guide to RehearseMyPart on Android and iPhone. Bring in your script, choose your part, rehearse out loud, and see exactly what to practise next.</p>
+      <div class="guide-hero-actions" style="margin-top:0;">
+  <a class="btn btn-primary" href="getting-started.html">Start with getting started</a>
+  <a class="btn btn-outline" href="help.html">Help &amp; availability</a>
+</div>
     </div>
-    <div class="panel ios">
-      <h4><span class="dot ios"></span>iOS</h4>
-      <ul>
-        <li>Add a play, then add pages by <strong>scanning with the camera</strong> (Vision OCR) or <strong>pasting/typing</strong> text.</li>
-        <li>Edit lines, speakers, kinds and notes; hide lines; practise from any line; check page statuses.</li>
-        <li><strong>System installed English voices</strong> with pitch and speed, “Test voice”, “Practise this part”, Rename and Add a person.</li>
-        <li>All three rehearsal modes, using iOS speech recognition and speech synthesis. If listening fails, rehearsal <strong>automatically falls back to marking each line yourself</strong>.</li>
-        <li>Progress by section with tricky lines, summary totals, and <code>.scriptmeister</code> import/export compatible with Android.</li>
-        <li><span class="badge no">Not on iOS yet</span> Kokoro voices, recordings, backing tracks/YouTube, timing editor, photos/PDF import, drag reorder, scene selection and more — see <a href="#ios">Chapter 12</a>.</li>
-      </ul>
+  </section>
+  <section class="guide-home-section" aria-labelledby="preview-title">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:18px;">
+      <p class="eyebrow">A look inside</p>
+      <h2 id="preview-title">The same rehearsal partner, on Android and iPhone.</h2>
+      <p class="section-lede">Screens from both apps using the fictional demo musical <em>The Lighthouse</em>, shown side by side.</p>
+    </div>
+    <div class="home-preview-grid">
+      <figure class="home-preview">
+        <div class="mini-phone"><img src="../assets/screenshots/android-script.png" alt="Android play screen for The Lighthouse"></div>
+        <figcaption><span class="tag tag-android">Android</span> Play screen</figcaption>
+      </figure>
+      <figure class="home-preview">
+        <div class="mini-phone"><img src="../assets/screenshots/ios-script.png" alt="iPhone script view for The Lighthouse"></div>
+        <figcaption><span class="tag tag-ios">iPhone</span> Script view</figcaption>
+      </figure>
+      <figure class="home-preview">
+        <div class="mini-phone"><img src="../assets/screenshots/android-rehearsal.png" alt="Android rehearsal screen with prompts and controls"></div>
+        <figcaption><span class="tag tag-android">Android</span> Rehearsing</figcaption>
+      </figure>
+      <figure class="home-preview">
+        <div class="mini-phone"><img src="../assets/screenshots/ios-rehearsal.png" alt="iPhone rehearsal screen while listening"></div>
+        <figcaption><span class="tag tag-ios">iPhone</span> Practising</figcaption>
+      </figure>
     </div>
   </div>
-
-  <h3>How a rehearsal works</h3>
-  <ol class="steps">
-    <li><b>Add a play and its pages.</b> Each act or scene is a <em>section</em>; each scanned, imported or typed page is a <em>page</em> holding lines.</li>
-    <li><b>Check the pages.</b> Reading text from a photo is never perfect, so new scanned pages are marked “Needs checking”. Correct the text and mark the page ready.</li>
-    <li><b>Choose who you are practising.</b> Lines for your part are highlighted; shared lines (“TOM and KATE”, “ALL”) are included too. Pick voices for the other parts on Cast.</li>
-    <li><b>Rehearse.</b> The app reads the other parts, pauses for you, listens (or lets you mark yourself), prompts when you are stuck and reads the right words back when you go wrong.</li>
-    <li><b>See how it went.</b> The summary lists the lines that needed help; Progress tracks which lines you know and which are tricky.</li>
-  </ol>
-
-  <div class="note"><b>About the demo content.</b> Every screenshot in this guide uses the fictional play <em>The Lighthouse</em> (characters TOM and KATHERINE), with a made-up song called “Lamp song”. No real or licensed script text appears in this guide.</div>
-
-  <h3>Reading this guide</h3>
-  <ul>
-    <li><span class="badge android">Android</span> figures are numbered <b>A1–A26</b>; <span class="badge ios">iOS</span> figures are numbered <b>I1–I16</b>.</li>
-    <li>Most chapters show Android first and then iOS, so you can compare the two. Where a feature exists only on Android, it is labelled <span class="badge no">Not on iOS yet</span>.</li>
-    <li>Menu paths are written like <b>More… → Export this play</b>. Labels in <b>bold</b> are the exact words shown in the app.</li>
-  </ul>
 </section>
 
-<!-- ===================================================================== -->
-<section class="chapter" id="start">
-  <h2><span class="chapno">Chapter 2</span>Getting started: plays and the library</h2>
-  <p class="intro">The first screen is the library: one card for each play you have added, plus buttons to add a play or import one from a backup file.</p>
-
-  <h3>Android: the library</h3>
-  <div class="figures">
-    <figure class="fig" id="fig-a-library">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Library — the first screen</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/library.png"><img src="images/android/library.png" alt="Annotated Android library screen with one play"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Play card.</b> Tap the card to open the play. The <b>⋮</b> menu has <b>Rename</b>, <b>Export</b> and <b>Delete</b>.</span></li>
-          <li><span class="num">2</span><span><b>Settings.</b> How many correct tries make a line “known” (1–10) and <b>Back up all plays</b>.</span></li>
-          <li><span class="num">3</span><span><b>Add a play.</b> Asks for a name and opens the new, empty play.</span></li>
-          <li><span class="num">4</span><span><b>Import.</b> Opens a <code>.scriptmeister</code> file and adds its plays without changing plays you already have.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A1.</b> The Android library with one play, <em>The Lighthouse</em>.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-export">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Export dialog — from a play’s ⋮ menu</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/export.png"><img src="images/android/export.png" alt="Annotated Android export dialog"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Title.</b> Exporting one play from its menu; <b>Back up all plays</b> in Settings uses the same dialog for every play.</span></li>
-          <li><span class="num">2</span><span><b>What is saved.</b> The script with all changes, notes, voices, page photos, recordings, music and timings.</span></li>
-          <li><span class="num">3</span><span><b>Checkbox.</b> Off by default for a single play; on by default for a full backup.</span></li>
-          <li><span class="num">4</span><span><b>Include who’s being practised, and progress.</b> Tick it to carry your part and practice history to another phone.</span></li>
-          <li><span class="num">5</span><span><b>Cancel.</b></span></li>
-          <li><span class="num">6</span><span><b>Choose where to save.</b> Opens Android’s file picker; the file is saved as <code>&lt;play name&gt;.scriptmeister</code>.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A2.</b> Exporting one play on Android. A full backup (<b>Settings → Back up all plays</b>) uses the same dialog with the checkbox already ticked.</figcaption>
-    </figure>
-  </div>
-
-  <div class="note"><b>Importing on Android.</b> <b>Import</b> accepts any file, so pick the <code>.scriptmeister</code> file you were sent. If you open a <code>.scriptmeister</code> file from another app (for example Files or an email attachment), RehearseMyPart offers to import it: <em>“Add the plays in ‘…’? Plays you already have aren’t changed.”</em> Imported plays are added alongside your existing ones; nothing is overwritten.</div>
-
-  <h3>iOS: the library</h3>
-  <div class="figures">
-    <figure class="fig" id="fig-i-library">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Library — the first screen</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/library.png"><img src="images/ios/library.png" alt="Annotated iOS library screen with one play"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Settings.</b> Practice settings, <b>Export all plays</b> and a parser/matcher self-test.</span></li>
-          <li><span class="num">2</span><span><b>Play card.</b> Shows the title, how many sections and pages it has, and who is being practised. Tap to open it.</span></li>
-          <li><span class="num">3</span><span><b>Export / Delete.</b> <b>Export</b> saves a <code>.scriptmeister</code> file to the app’s Documents folder; <b>Delete</b> removes the play and its progress, notes and media after a confirmation.</span></li>
-          <li><span class="num">4</span><span><b>+ Add a play.</b> Opens a sheet asking for the play’s name.</span></li>
-          <li><span class="num">5</span><span><b>Import a show file.</b> Three ways to bring in a backup (see Figure I3).</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I1.</b> The iOS library. Unlike Android, Export and Delete sit directly on the card and there is no Rename for a play.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-i-add-play">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Adding a play — name sheet</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/add-play.png"><img src="images/ios/add-play.png" alt="Annotated iOS add a play sheet"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Bottom sheet.</b> Slides up over the library after tapping <b>+ Add a play</b>.</span></li>
-          <li><span class="num">2</span><span><b>Name of the play.</b></span></li>
-          <li><span class="num">3</span><span><b>Name field.</b> Type the title, then tap <b>Create</b>.</span></li>
-          <li><span class="num">4</span><span><b>Cancel.</b> Closes the sheet without adding a play.</span></li>
-          <li><span class="num">5</span><span><b>Create.</b> Adds the play and opens its (empty) script screen.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I2.</b> Naming a new play on iOS.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-i-import">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Import a show — three routes</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/import-menu.png"><img src="images/ios/import-menu.png" alt="Annotated iOS import sheet"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Import a show.</b> Opens from <b>Import a show file</b> on the library.</span></li>
-          <li><span class="num">2</span><span><b>Choose a .scriptmeister file…</b> Uses the system file picker (for example from iCloud Drive or Files).</span></li>
-          <li><span class="num">3</span><span><b>From the app’s Documents folder.</b> Lists files in Files → On My iPhone → RehearseMyPart, where iOS exports are saved.</span></li>
-          <li><span class="num">4</span><span><b>Paste a show file (base64).</b> For a backup sent as text.</span></li>
-          <li><span class="num">5</span><span><b>Cancel.</b></span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I3.</b> Importing on iOS. Imported plays are added alongside existing ones; the file format is the same <code>.scriptmeister</code> ZIP used by Android.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-i-settings">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Settings — practice, backups, test tools</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/settings.png"><img src="images/ios/settings.png" alt="Annotated iOS settings screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Practice.</b> These settings are shared with the Rehearse screen.</span></li>
-          <li><span class="num">2</span><span><b>Strictness.</b> <b>Got the gist</b>, <b>Nearly right</b> or <b>Word perfect</b>.</span></li>
-          <li><span class="num">3</span><span><b>Words shown on my lines.</b> <b>Shown</b>, <b>First letters</b> or <b>Hidden</b>.</span></li>
-          <li><span class="num">4</span><span><b>Mode.</b> <b>Listen and correct</b>, <b>Run through</b> or <b>Mark it yourself</b>.</span></li>
-          <li><span class="num">5</span><span><b>Patience while listening (seconds).</b> How long to wait for you before helping (1–30 on iOS).</span></li>
-          <li><span class="num">6</span><span><b>Checkboxes.</b> <b>Only give the cue before my line</b>, <b>Read stage directions aloud</b>, <b>Skip songs without backing music</b>, <b>Play backing music</b> (see the note below).</span></li>
-          <li><span class="num">7</span><span><b>Correct tries in a row to know a line.</b> 1–10; applies to all plays and to practice already done.</span></li>
-          <li><span class="num">8</span><span><b>Run-through pace.</b> <b>Quick</b>, <b>Steady</b>, <b>Slow</b> or <b>Till I tap</b> (shown as <b>Until I tap</b>).</span></li>
-          <li><span class="num">9</span><span><b>Backups.</b> <b>Export all plays</b> writes one <code>.scriptmeister</code> backup of every play to the app’s Documents folder, ready to share from Files. It always includes who is being practised and progress.</span></li>
-          <li><span class="num">10</span><span><b>Test tools.</b> <b>Run parser &amp; matcher self-test</b> checks the built-in script parser and word matcher and shows the results.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I4.</b> iOS Settings. The “Play backing music” switch is present, but iOS does not yet play audio tracks or YouTube videos — see <a href="#ios">Chapter 12</a>.</figcaption>
-    </figure>
-  </div>
-
-  <div class="notyet"><span class="tag">Not on iOS yet</span><b>Android’s Settings are smaller:</b> they only hold “When is a line known?” and Backup (Figure A26). On iOS, all practice options live in Settings as well as on the Rehearse screen, and there is no separate “back up everything with or without progress” choice: exports always include who is practising and progress.</div>
-
-  <h3>What a <code>.scriptmeister</code> file is</h3>
-  <p>A <code>.scriptmeister</code> file is a ZIP archive containing <code>scriptmeister.json</code> (format 1) and a <code>files/</code> folder with page photos, recordings and other media. Both apps read and write the same format, so you can export from Android and import on iOS, or the other way round. Files from a newer format version are refused with a message asking you to update the app first.</p>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="script">
-  <h2><span class="chapno">Chapter 3</span>Building a script: pages, sections and lines</h2>
-  <p class="intro">A play is built from <strong>sections</strong> (acts or scenes) and <strong>pages</strong>. Pages hold the <strong>lines</strong> that RehearseMyPart reads, checks and rehearses. You can add pages whenever you like and rearrange everything later.</p>
-
-  <h3>Android: the play screen</h3>
-  <p>The play screen is the outline of your script: a section header for each act or scene, then a card for each page in it. The <b>⋮</b> menus on sections, pages and plays hold the rearranging and editing commands.</p>
-
-  <div class="figures">
-    <figure class="fig" id="fig-a-script">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Play screen — sections, pages and warnings</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/script.png"><img src="images/android/script.png" alt="Annotated Android play screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Back</b> to the library.</span></li>
-          <li><span class="num">2</span><span><b>Read.</b> Opens the whole script to read (Chapter 6).</span></li>
-          <li><span class="num">3</span><span><b>Practising card.</b> Shows who is being practised; <b>Change</b> opens <b>Who are you practising?</b> (Chapter 5).</span></li>
-          <li><span class="num">4</span><span><b>Section header.</b> Drag the <b>≡</b> handle to reorder, see who is in the scene (your part in bold), tap <b>+ Add</b> for pages, or <b>⋮</b> for the section menu.</span></li>
-          <li><span class="num">5</span><span><b>Page card.</b> Shows the page name, a preview, its status (<b>✓ Ready</b>, <b>Needs checking</b>, <b>Reading…</b> or <b>Couldn’t be read</b>), how many of your lines are on it, and <b>⋮</b>. Tap the card to check its text.</span></li>
-          <li><span class="num">6</span><span><b>Warning on a page.</b> Here the printed page numbers jump from 4 to 7, so the app warns <em>“Pages 5 to 6 seem to be missing.”</em></span></li>
-          <li><span class="num">7</span><span><b>Add section</b> adds a new act or scene at the end.</span></li>
-          <li><span class="num">8</span><span><b>Cast</b>, <b>Progress</b> and <b>Rehearse</b>. Rehearse is greyed out until the script has some lines.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A3.</b> The Android play screen. After a change, an <b>Undo</b> button appears in the top bar naming the action. If scanned pages are not marked ready, the <b>⋮</b> menu offers <b>Read unchecked pages again</b>.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-add-page">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Add to “Act 1, Scene 1” — four ways to add pages</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/add-page.png"><img src="images/android/add-page.png" alt="Annotated Android add pages dialog"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Scan pages.</b> Opens the Google ML Kit document scanner: photograph several pages in a row, with automatic edge detection and gallery import.</span></li>
-          <li><span class="num">2</span><span><b>Choose photos.</b> Pick up to 50 photos of pages from the gallery.</span></li>
-          <li><span class="num">3</span><span><b>Choose a PDF.</b> Pick a PDF, then type which pages you want (for example <b>5-12</b>, or a single page).</span></li>
-          <li><span class="num">4</span><span><b>Type or paste text.</b> Start each speech with <code>NAME:</code> and put stage directions in brackets.</span></li>
-          <li><span class="num">5</span><span><b>Cancel.</b></span></li>
-          <li><span class="num">6</span><span><b>Title.</b> The dialog names the section the pages will be added to.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A4.</b> Adding pages on Android, from a section’s <b>+ Add</b> button or from a page’s <b>Add page before / after</b>.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-section-menu">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Section menu — opened from a section’s ⋮</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/section-menu.png"><img src="images/android/section-menu.png" alt="Annotated Android section menu"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Section menu button (⋮)</b> at the right of the section header.</span></li>
-          <li><span class="num">2</span><span><b>Who’s in this scene</b> (sets who says lines marked “ALL”), <b>Rename</b>, <b>Add page at start</b>.</span></li>
-          <li><span class="num">3</span><span><b>Add section before</b> / <b>Add section after</b>.</span></li>
-          <li><span class="num">4</span><span><b>Move down</b> and <b>Delete</b>. For a section that is not first, <b>Move up</b> and <b>Join to section above</b> appear too.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A5.</b> The section menu. <b>Who’s in this scene</b> only appears once the script has a cast; it lets you tick the people who say “ALL” lines in that section.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-page-menu">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Page menu — opened from a page’s ⋮</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/page-menu.png"><img src="images/android/page-menu.png" alt="Annotated Android page menu"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Page menu button (⋮)</b> at the right of the page card.</span></li>
-          <li><span class="num">2</span><span><b>Add page before</b> / <b>Add page after</b> opens the add-pages dialog at that spot.</span></li>
-          <li><span class="num">3</span><span><b>Move up</b> / <b>Move down</b> moves the page within its section.</span></li>
-          <li><span class="num">4</span><span><b>Set page number</b> (used to spot missing pages; enter 0 if there is no printed number) and <b>Delete</b>.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A6.</b> The page menu. A page that came from a scan or photo also shows <b>Read again</b> (re-run text recognition), <b>Rescan</b> (scan it again with the camera) and <b>Replace with a photo</b>.</figcaption>
-    </figure>
-  </div>
-
-  <h4>Warnings and suggestions on the play screen</h4>
-  <ul>
-    <li><b>Missing pages.</b> When printed page numbers skip (for example 4 then 7), the page card warns <em>“Pages 5 to 6 seem to be missing.”</em> A single gap reads <em>“Page 5 seems to be missing.”</em></li>
-    <li><b>Order and duplicates.</b> Out-of-order numbers warn <em>“Page 8 comes after page 5. Is the order right?”</em>; a repeated page warns <em>“This looks like a page you’ve already added.”</em></li>
-    <li><b>Processing and failures.</b> Pages being read show <b>Reading…</b>; unreadable pages show <b>Couldn’t be read</b>.</li>
-    <li><b>Suggested section splits.</b> If a heading such as “ACT 2” appears part-way through a section, a notice at the bottom of the list says <em>“Found the heading ‘…’ part-way through a section.”</em> with a <b>Start a new section there</b> button.</li>
-    <li><b>Undo.</b> After adding, moving or deleting, the top bar shows <b>Undo</b> followed by the name of the action.</li>
-  </ul>
-
-  <h4>Rearranging with drag handles</h4>
-  <p>Every section header and page card has a <b>≡</b> drag handle on the left. Press and drag it: the row follows your finger, a coloured line shows where it will land, and the list scrolls automatically when you hold the row near the top or bottom. Pages can be dragged within a section or across sections; sections move as whole blocks. The menus (<b>Move up</b>, <b>Move down</b>, <b>Add section before / after</b>, <b>Join to section above</b>) do the same jobs without dragging and are also reachable by screen readers.</p>
-
-  <div class="tip"><b>Typing or pasting text.</b> In the <b>Type or paste text</b> box, write each speech as <code>KATHERINE: I looked everywhere, but the key was gone.</code> and put stage directions in brackets, for example <code>(A lighthouse kitchen. Night.)</code>. A line in capitals on its own is treated as a heading. Typed pages are marked ready straight away because no text recognition was involved.</div>
-
-  <h3>iOS: the script view</h3>
-  <p>On iOS the play screen is also the script: pages are shown in full, one card per page, with their lines directly underneath. It replaces both Android’s play screen and its separate Read screen.</p>
-
-  <div class="figures">
-    <figure class="fig" id="fig-i-script">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Script view — the whole play</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/script.png"><img src="images/ios/script.png" alt="Annotated iOS script view"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>‹ Back</b> to the library.</span></li>
-          <li><span class="num">2</span><span><b>Practising</b> dropdown. Choose the part you are learning (or “— choose a part —”).</span></li>
-          <li><span class="num">3</span><span><b>Cast.</b> Voices, pitch/speed and “Practise this part” (Chapter 5).</span></li>
-          <li><span class="num">4</span><span><b>Progress.</b> Section statuses and tricky lines (Chapter 9).</span></li>
-          <li><span class="num">5</span><span><b>▶ Rehearse.</b> Opens the rehearsal setup.</span></li>
-          <li><span class="num">6</span><span><b>More…</b> Add a section, export this play, or mark all pages ready (Figure I7).</span></li>
-          <li><span class="num">7</span><span><b>+ Add page.</b> Opens the section’s page menu: scan, paste/type, rename, delete (Figure I6).</span></li>
-          <li><span class="num">8</span><span><b>Page header.</b> Status badge with the printed page number (<b>Ready · p.4</b> or <b>Needs check · p.7</b>) and <b>Page…</b> options (Figure I8).</span></li>
-          <li><span class="num">9</span><span><b>Hidden line.</b> Lines hidden from practice stay in the script, struck through and labelled <b>HIDDEN SPEECH</b>.</span></li>
-          <li><span class="num">10</span><span><b>Music block.</b> Imported songs appear as a <b>♫</b> heading, a purple rail down the left of the lines that fall inside the song, <b>♪</b> beside sung lines, spoken lines in between, and <b>♫ end of music</b>.</span></li>
-          <li><span class="num">11</span><span><b>Next page</b> with its own status badge, so you can see at a glance which pages still need checking.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I5.</b> The iOS script view. Tap any line for its menu (Figure I9). Warnings such as missing pages appear as yellow boxes inside the page card.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-i-section-menu">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Section menu — opened from + Add page</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/section-menu.png"><img src="images/ios/section-menu.png" alt="Annotated iOS section menu"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>+ Add page</b> in a section header opens this sheet.</span></li>
-          <li><span class="num">2</span><span><b>Add a page</b> sheet.</span></li>
-          <li><span class="num">3</span><span><b>Scan pages with the camera.</b> Uses the iOS camera scanner; text is recognised with Apple’s Vision framework and each page is added as <b>Needs check</b>.</span></li>
-          <li><span class="num">4</span><span><b>Paste or type a page.</b> Paste one page of script text; the page is added as <b>Needs check</b> for you to look over.</span></li>
-          <li><span class="num">5</span><span><b>Rename this section.</b></span></li>
-          <li><span class="num">6</span><span><b>Delete this section.</b> Removes its pages and lines after a confirmation.</span></li>
-          <li><span class="num">7</span><span><b>Cancel.</b></span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I6.</b> Adding to a section on iOS. There is no photos or PDF import, and no way to reorder pages or sections yet.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-i-more">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">More options — play-wide commands</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/more-menu.png"><img src="images/ios/more-menu.png" alt="Annotated iOS More options sheet"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>More…</b> button under the Rehearse button.</span></li>
-          <li><span class="num">2</span><span><b>More options</b> sheet.</span></li>
-          <li><span class="num">3</span><span><b>Add a section.</b> Asks for a name such as “Scene 2” and adds it at the end.</span></li>
-          <li><span class="num">4</span><span><b>Export this play.</b> Asks for a file name and saves a <code>.scriptmeister</code> file to the app’s Documents folder.</span></li>
-          <li><span class="num">5</span><span><b>Check page statuses.</b> Offers <b>Mark pages ready?</b> to mark every page ready at once.</span></li>
-          <li><span class="num">6</span><span><b>Cancel.</b></span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I7.</b> The iOS <b>More…</b> menu. A new section starts empty; add pages to it with <b>+ Add page</b>.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-i-page-menu">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Page options — opened from Page…</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/page-menu.png"><img src="images/ios/page-menu.png" alt="Annotated iOS Page options sheet"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Page…</b> button in the page header.</span></li>
-          <li><span class="num">2</span><span><b>Page options</b> sheet.</span></li>
-          <li><span class="num">3</span><span><b>Mark as needs checking</b> (for a ready page) or <b>Mark as ready</b> (for a page needing checking).</span></li>
-          <li><span class="num">4</span><span><b>Delete page.</b> Removes the page, its lines and their practice history after a confirmation.</span></li>
-          <li><span class="num">5</span><span><b>Cancel.</b></span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I8.</b> Page options on iOS. There is no rescan, replace-with-photo, set page number or move command yet.</figcaption>
-    </figure>
-  </div>
-
-  <h3>Checking pages and editing lines</h3>
-  <p>Text recognition makes mistakes, so new scanned pages are marked <b>Needs checking</b>. On Android you open a page to compare its text with the photo; on iOS you review the text directly in the script view and mark the page ready when it looks right.</p>
-
-  <div class="figures">
-    <figure class="fig" id="fig-a-check">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Check page — text of a ready page</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/check.png"><img src="images/android/check.png" alt="Annotated Android check page screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Back</b> and page title (<b>Check page 4</b>, or <b>Check text</b> for a typed page).</span></li>
-          <li><span class="num">2</span><span><b>Heading and stage direction.</b> Headings are bold, directions italic. Tap any line to edit it.</span></li>
-          <li><span class="num">3</span><span><b>One of your lines.</b> Lines for the part being practised are highlighted with a bar; notes appear under the words.</span></li>
-          <li><span class="num">4</span><span><b>Line menu (⋮).</b> Edit, add a line below, join to the line above, hide/show, add or stop music below, start a section here, delete (Figure A9).</span></li>
-          <li><span class="num">5</span><span><b>Add line</b> and <b>Add music</b> at the end of the page.</span></li>
-          <li><span class="num">6</span><span><b>Status button.</b> A ready page offers <b>Mark as needs checking</b>; a page needing checking offers <b>Looks right, next page</b> (or <b>Looks right</b>), which saves and jumps to the next unchecked page.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A7.</b> Checking a page on Android. When the page has a photo, it appears above the text: pinch to zoom (up to 6×) and drag to pan, or use <b>Hide photo</b> / <b>Show photo</b> in the top bar to give the text the whole screen. <b>Undo</b> appears after edits.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-line-editor">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Edit line dialog</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/line-editor.png"><img src="images/android/line-editor.png" alt="Annotated Android Edit line dialog"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Edit line.</b> Also used for a new line (“Insert line”).</span></li>
-          <li><span class="num">2</span><span><b>Type.</b> <b>Speech</b>, <b>Direction</b> or <b>Heading</b>.</span></li>
-          <li><span class="num">3</span><span><b>Speaker.</b> Anyone in the cast, <b>Continues from the page before</b>, or <b>Someone new</b> (then type a name).</span></li>
-          <li><span class="num">4</span><span><b>Text.</b> The words as they should be read and checked.</span></li>
-          <li><span class="num">5</span><span><b>Sung.</b> Tick for sung lines (lines in capitals are detected automatically).</span></li>
-          <li><span class="num">6</span><span><b>Note.</b> Such as where to stand or how to say it; shown in Read and during rehearsal.</span></li>
-          <li><span class="num">7</span><span><b>Record.</b> Records yourself reading the line (asks for microphone permission). Afterwards it becomes <b>Re-record</b>, with <b>Play</b> and <b>Remove</b>; the recording plays during rehearsal instead of a synthetic voice.</span></li>
-          <li><span class="num">8</span><span><b>Cancel</b> / <b>Save</b>.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A8.</b> Editing a line on Android. <b>Record</b> is available for speech lines; a line with a recording is labelled “Recorded” in the list.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-line-menu">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Line menu — while reading or rehearsing</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/line-menu.png"><img src="images/android/line-menu.png" alt="Annotated Android line menu"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>The line</b> as the title, so you know which line you are changing.</span></li>
-          <li><span class="num">2</span><span><b>Edit words or speaker</b>, <b>Add a note</b> (or <b>Edit note</b>), <b>Insert a line above</b>, <b>Insert a line below</b>.</span></li>
-          <li><span class="num">3</span><span><b>Hide when practising</b> or <b>Show again</b>.</span></li>
-          <li><span class="num">4</span><span><b>Close.</b></span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A9.</b> The line menu, opened from the <b>⋮</b> beside a line in Read or during rehearsal. For a visible line, <b>Practise from here</b> is added at the top; for a speech that crosses a page break, a second edit option appears for the part on the next page.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-i-line-menu">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Line options — tap any line in the script</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/line-menu.png"><img src="images/ios/line-menu.png" alt="Annotated iOS line options sheet"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Sheet</b> headed by the line’s words.</span></li>
-          <li><span class="num">2</span><span><b>Practise from here.</b> Rehearsal starts at this line (shown for visible speech lines).</span></li>
-          <li><span class="num">3</span><span><b>Edit words or speaker.</b> Opens the line editor (Figure I10).</span></li>
-          <li><span class="num">4</span><span><b>Edit note</b> or <b>Add a note.</b></span></li>
-          <li><span class="num">5</span><span><b>Insert a line above.</b></span></li>
-          <li><span class="num">6</span><span><b>Insert a line below.</b></span></li>
-          <li><span class="num">7</span><span><b>Hide from practice</b> or <b>Show again.</b></span></li>
-          <li><span class="num">8</span><span><b>Cancel.</b></span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I9.</b> The iOS line menu. Hidden lines cannot be chosen for “Practise from here”; music, music-end, heading and direction lines show a shorter menu without speaker options.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-i-line-editor">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Edit line sheet</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/line-editor.png"><img src="images/ios/line-editor.png" alt="Annotated iOS Edit line sheet"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Edit line</b> sheet (also “Insert line” when adding).</span></li>
-          <li><span class="num">2</span><span><b>Title.</b></span></li>
-          <li><span class="num">3</span><span><b>Who says it (speech only).</b> Type a name or pick someone from the cast list; an unknown name is added to the cast.</span></li>
-          <li><span class="num">4</span><span><b>Kind.</b> Speech, Direction, Heading, Music or End of music.</span></li>
-          <li><span class="num">5</span><span><b>Words.</b> The text of the line.</span></li>
-          <li><span class="num">6</span><span><b>Note.</b> Shown as ✎ under the line in the script and on the rehearsal card.</span></li>
-          <li><span class="num">7</span><span><b>Sung?</b> <b>Automatic</b> (capitals mean sung), <b>Yes</b> or <b>No</b>.</span></li>
-          <li><span class="num">8</span><span><b>Hide from practice.</b> Keeps the line visible but struck through in the script, and out of rehearsal.</span></li>
-          <li><span class="num">9</span><span><b>Delete</b> removes the line.</span></li>
-          <li><span class="num">10</span><span><b>Cancel</b> closes without saving.</span></li>
-          <li><span class="num">11</span><span><b>Save</b> applies the changes.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I10.</b> The iOS line editor. There is no record button on iOS yet; lines are spoken with the system voice (or your own voice, if you are practising that part).</figcaption>
-    </figure>
-  </div>
-
-  <div class="notyet"><span class="tag">Not on iOS yet</span><b>Missing from the iOS script tools:</b> the photo comparison view with pinch-zoom and Hide/Show photo; Rescan and Replace with a photo; Set page number; page and section reordering (drag handles, Move up/down, Add page before/after, Add section before/after); Join to section above; Who’s in this scene; Read unchecked pages again; and recording a line. Workarounds are in <a href="#ios">Chapter 12</a>.</div>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="music">
-  <h2><span class="chapno">Chapter 4</span>Music, lyrics and timing <span class="badge android" style="vertical-align:6px">Android</span></h2>
-  <p class="intro">Plays and musicals have songs. On Android you can attach an audio file or a YouTube video to a spot in the script, time the words to the music, and then rehearse the song with karaoke-style highlighting — while any spoken dialogue inside the song is still checked like normal lines.</p>
-
-  <h3>How a song behaves</h3>
-  <ul>
-    <li><b>Where it starts.</b> A music row (<b>♪ Lamp song</b>) sits at the point in the page where the song begins.</li>
-    <li><b>Where it stops.</b> The song covers the lines that follow until the <b>last sung or timed line</b>, a <b>♪ Music stops</b> marker, or the end of the section — whichever comes first. Music never plays on past the end of its section.</li>
-    <li><b>Sung lines with music</b> are shown in full with a <b>♪</b> beside the speaker and are <em>not</em> checked or counted in progress. During rehearsal the words being sung are highlighted as the track plays.</li>
-    <li><b>Spoken lines inside the song</b> (such as TOM’s “Louder!”) are still listened for and checked like ordinary lines. The music is ducked while the app listens to you.</li>
-    <li><b>Songs without music.</b> Sung lines that are not inside a music block are skipped during rehearsal if <b>Skip songs without music</b> is ticked.</li>
-  </ul>
-
-  <div class="figures">
-    <figure class="fig" id="fig-a-check-music">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Check page — a page with a song</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/check-music.png"><img src="images/android/check-music.png" alt="Annotated Android check page with a music row and song lines"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Music row.</b> Shows the song title, whether it is a YouTube video, and how many of its lines have been timed.</span></li>
-          <li><span class="num">2</span><span><b>Time words.</b> Opens the timing screen (Figure A12) to tap along with the track.</span></li>
-          <li><span class="num">3</span><span><b>Music menu (⋮).</b> <b>Rename</b> the song or <b>Delete</b> it.</span></li>
-          <li><span class="num">4</span><span><b>Lines during the music.</b> The purple rail marks lines that fall inside the song: sung lines carry <b>♪</b> and capitals, while spoken lines in between (here TOM’s “Louder!”) are checked normally.</span></li>
-          <li><span class="num">5</span><span><b>Status button.</b> Same as any other page: <b>Mark as needs checking</b> or <b>Looks right, next page</b>.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A10.</b> A page with a YouTube song on Android. The music row is shown in the accent colour, and the lines it covers are marked with a rail.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-add-music">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Add music dialog</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/add-music.png"><img src="images/android/add-music.png" alt="Annotated Android Add music dialog"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Add music.</b> Opened from <b>Add music</b> at the foot of a page, or <b>Add music below</b> in a line’s menu.</span></li>
-          <li><span class="num">2</span><span><b>The rule.</b> The song starts here and stops after the last sung line, unless you choose <b>Stop music below</b> on another line.</span></li>
-          <li><span class="num">3</span><span><b>Name (optional).</b> Shown in the music row and during rehearsal; defaults to the audio file’s name or “YouTube video”.</span></li>
-          <li><span class="num">4</span><span><b>Choose an MP3 or other audio file.</b> The audio is copied into the app, so it keeps working offline.</span></li>
-          <li><span class="num">5</span><span><b>Or paste a YouTube link.</b> A valid link enables <b>Add video</b>; a warning explains that videos need an internet connection each time. Invalid links are flagged in red.</span></li>
-          <li><span class="num">6</span><span><b>Cancel</b> / <b>Add video</b> (enabled when the link is valid).</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A11.</b> Adding music on Android. You can add an audio file or a YouTube video, not both in one row. To end a song early, open the menu of the line after which it should stop and choose <b>Stop music below</b>.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-timing">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Time words — tapping along to a song</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/timing.png"><img src="images/android/timing.png" alt="Annotated Android Time words screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>By phrase.</b> One cue per phrase (phrases split at commas and line breaks).</span></li>
-          <li><span class="num">2</span><span><b>By word.</b> One cue per word, for word-by-word karaoke highlighting.</span></li>
-          <li><span class="num">3</span><span><b>Clear.</b> Removes all the times you have set.</span></li>
-          <li><span class="num">4</span><span><b>Save.</b> Stores the timing on the song; the music row then shows how many lines are timed.</span></li>
-          <li><span class="num">5</span><span><b>Phrase rows.</b> The highlighted row is the next one to be timed. <b>−</b> and <b>+</b> move a cue 0.1 seconds earlier or later.</span></li>
-          <li><span class="num">6</span><span><b>Play / Pause.</b> Starts or pauses the song (the YouTube video plays at the top of the screen).</span></li>
-          <li><span class="num">7</span><span><b>From the start.</b> Jumps back to the beginning of the track and plays from there.</span></li>
-          <li><span class="num">8</span><span><b>Clock.</b> The current position in the track.</span></li>
-          <li><span class="num">9</span><span><b>Tap button.</b> While the song plays, tap it as each phrase or word starts. The app allows for your reaction time and moves on to the next cue.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A12.</b> The Time words screen. Phrases that have not been timed yet are dimmed. If a song has no words after it yet, a notice explains that you may need to move or delete a “Music stops” marker.</figcaption>
-    </figure>
-  </div>
-
-  <h4>Step by step: adding a song</h4>
-  <ol class="steps">
-    <li><b>Check the lines first.</b> Make sure the sung lines are marked as sung (capitals are detected automatically; otherwise tick <b>Sung</b> in the line editor) and that spoken lines between verses are separate lines.</li>
-    <li><b>Add the music.</b> Open the page, tap <b>Add music</b> at the bottom (or <b>⋮ → Add music below</b> on the line before the song), then choose an audio file or paste a YouTube link and tap <b>Add video</b>.</li>
-    <li><b>End it early if needed.</b> If the song should stop before the section ends, open <b>⋮</b> on the line after which it should stop and choose <b>Stop music below</b>. A <b>♪ Music stops</b> row appears; it can be deleted from its own menu.</li>
-    <li><b>Time the words.</b> Tap <b>Time words</b> on the music row, choose <b>By phrase</b> or <b>By word</b>, press <b>Play</b> or <b>From the start</b>, and tap the big button as each cue begins. Fine-tune with <b>−</b> / <b>+</b> if needed, then <b>Save</b>.</li>
-    <li><b>Rehearse.</b> In rehearsal setup leave <b>Play music</b> ticked so the song plays; see <a href="#rehearse">Chapter 7</a> for how singing and dialogue inside a song behave.</li>
-  </ol>
-
-  <div class="notyet"><span class="tag">Not on iOS yet</span><b>Music on iOS.</b> There is no way to add or time a song on iOS, and no backing-track or YouTube playback. If you import a play exported from Android, its music lines still appear in the script (with the purple rail, <b>♫ end of music</b> and <b>♪</b> markers), and rehearsal pauses on each music marker and on each sung-with-music line with a <b>Next ▶</b> button. The <b>Play backing music</b> switch is shown in Settings but has no effect yet; <b>Skip songs without backing music</b> does skip sung lines that are not inside a music block.</div>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="cast">
-  <h2><span class="chapno">Chapter 5</span>Cast, parts and voices</h2>
-  <p class="intro">Cast members are created automatically from the names in your script. On Cast you correct names, choose the voice each other part will speak with, and decide which part (or parts) you are practising.</p>
-
-  <h3>Android: Cast</h3>
-  <div class="figures">
-    <figure class="fig" id="fig-a-cast">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Cast — voices and names</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/cast.png"><img src="images/android/cast.png" alt="Annotated Android Cast screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>What this screen is for:</b> correct names, join different spellings of the same person, and select voices.</span></li>
-          <li><span class="num">2</span><span><b>Cast card.</b> Shows the name, how many lines they have and which voice they use. People with the most lines are listed first.</span></li>
-          <li><span class="num">3</span><span><b>Select voice.</b> Opens the voice picker for that person (see below).</span></li>
-          <li><span class="num">4</span><span><b>Member menu (⋮).</b> <b>Rename</b>, <b>Same person as…</b> (join two spellings), and <b>Delete</b> when the person has no lines.</span></li>
-          <li><span class="num">5</span><span><b>The part you are practising.</b> Marked “being practised”; it has no voice picker because you speak its lines yourself.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A13.</b> Cast on Android. Shared names are described specially: <b>ALL</b> shows “Said by whoever is in the scene” and names such as “TOM and KATE” show “Said by the two people talking”.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-parts">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Who are you practising?</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/parts.png"><img src="images/android/parts.png" alt="Annotated Android Who are you practising screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Shared lines are included.</b> Lines such as “Tom and Kate” or “All” count towards each person’s own lines.</span></li>
-          <li><span class="num">2</span><span><b>TOM</b> — not ticked: 3 lines, with a <b>Progress</b> link.</span></li>
-          <li><span class="num">3</span><span><b>KATHERINE</b> — ticked: 2 lines, and a summary of progress by scene (“Scenes: 1 of 1 practised, 0 known”).</span></li>
-          <li><span class="num">4</span><span><b>Progress.</b> Opens the Progress screen for that person, whether or not they are the one being practised.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A14.</b> Choosing who you are practising on Android. You can tick more than one person; the card at the top of the script then reads “Practising KATHERINE and TOM”.</figcaption>
-    </figure>
-  </div>
-
-  <h4>Voices on Android</h4>
-  <p>Tap <b>Select voice</b> on a cast card to open <b>“&lt;Name&gt;’s voice”</b>. The picker lists <b>Automatic: &lt;suggested voice&gt;</b> followed by the <b>24 bundled Kokoro voices</b>, with <b>Pitch</b> and <b>Speed</b> sliders and a <b>Hear it</b> button that speaks “Hello. This is how I will sound in the play.” Tap <b>Save</b> to keep the choice.</p>
-  <table>
-    <thead><tr><th>Group</th><th>Voices</th></tr></thead>
-    <tbody>
-      <tr><td><b>Female (11)</b></td><td>Emma, Poppy, Lily, Alice, Rose, Ruby, Clara, Ivy, Martha, Daisy, Grace</td></tr>
-      <tr><td><b>Narrator</b></td><td>Isabella — reads prompts, corrections and stage directions; only given to a part if you choose it</td></tr>
-      <tr><td><b>Male (12)</b></td><td>George, Fable, Lewis, Daniel, Jasper, Henry, Arthur, Victor, Walter, Theo, Hugo, Frank</td></tr>
-    </tbody>
-  </table>
-  <ul>
-    <li><b>Automatic voices.</b> Each part is given a voice to suit it, taken in turn from the unused voices, with a different pitch once they have all been used. Parts mostly keep their voices as the cast grows.</li>
-    <li><b>Voices are prepared in advance.</b> Kokoro voices are generated on the phone and cached, so a line can take longer to make than to play the first time. Rehearsal setup starts preparing the lines you will need, and keeps them for next time (up to about 500 MB of sounds, oldest removed first).</li>
-    <li><b>Recordings.</b> If you record yourself reading a line (line editor → <b>Record</b>), that recording plays instead of a synthetic voice whenever the line would have been spoken by the app.</li>
-  </ul>
-
-  <div class="tip"><b>Joining two spellings.</b> If the script calls the same character “KATHERINE” in one place and “KAT” in another, Cast lists them separately. On the extra name choose <b>⋮ → Same person as…</b> and pick the main name, or tap <b>Yes, use KATHERINE</b> when the app notices similar names and asks <em>“Are ‘KAT’ and ‘KATHERINE’ the same person?”</em> Their lines are then combined under one part. <b>Rename</b> changes a single spelling; <b>Same person as…</b> merges the whole part.</div>
-
-  <h3>iOS: Cast</h3>
-  <div class="figures">
-    <figure class="fig" id="fig-i-cast">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Cast — system voices and practice settings</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/cast.png"><img src="images/ios/cast.png" alt="Annotated iOS Cast screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>How voices work on iOS.</b> Voices come from the iPhone’s installed English voices; pitch and speed are applied when speaking.</span></li>
-          <li><span class="num">2</span><span><b>Cast card.</b> One card per person, with a <b>Practising</b> pill on the part you are learning.</span></li>
-          <li><span class="num">3</span><span><b>Practise this part.</b> Ticks this person as the part being practised. Shown only for single-person parts (not “ALL” or “TOM AND KATE”).</span></li>
-          <li><span class="num">4</span><span><b>Voice.</b> <b>System default</b> or any English voice installed on the device (here Daniel (en-GB) and Kate (en-GB)).</span></li>
-          <li><span class="num">5</span><span><b>Pitch</b> and <b>Speed</b> sliders (0.50–2.00 in steps of 0.05).</span></li>
-          <li><span class="num">6</span><span><b>Test voice</b> speaks “&lt;Name&gt;. Hello, this is how I sound.”; <b>Rename</b> changes the person’s name.</span></li>
-          <li><span class="num">7</span><span><b>+ Add a person.</b> Adds a cast member by name, for example someone mentioned in the script but not yet recognised.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I11.</b> Cast on iOS. The practising part can also be changed from the <b>Practising</b> dropdown on the script screen; ticking a different person replaces the current choice.</figcaption>
-    </figure>
-  </div>
-
-  <div class="cols">
-    <div class="panel android">
-      <h4><span class="dot android"></span>Cast on Android</h4>
-      <ul>
-        <li>24 bundled Kokoro voices plus narrator, with <b>Select voice</b>, Pitch, Speed and <b>Hear it</b>.</li>
-        <li>Merge spellings: <b>Same person as…</b> and automatic “Are X and Y the same person?” suggestions.</li>
-        <li>Rename; delete a person who has no lines.</li>
-        <li>Tick several parts to practise at once.</li>
-        <li>“Who’s in this scene” decides who says <b>ALL</b> lines in each section.</li>
-      </ul>
+<section class="guide-home-section soft" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:28px;">
+      <p class="eyebrow">How a rehearsal works</p>
+      <h2 id="how-title">Five simple steps from script to stage.</h2>
     </div>
-    <div class="panel ios">
-      <h4><span class="dot ios"></span>Cast on iOS</h4>
-      <ul>
-        <li>System installed English voices only; <b>System default</b>, pitch and speed, <b>Test voice</b>.</li>
-        <li><b>Rename</b> and <b>+ Add a person</b>; one practising part at a time.</li>
-        <li>No voice picker for the practising part (you speak its lines).</li>
-        <li>No merging of similar spellings or deleting cast members yet.</li>
-        <li><span class="badge no">Not on iOS yet</span> Bundled Kokoro voices and voice-readiness preparation.</li>
-      </ul>
+    <ol class="guide-steps">
+      <li><strong>Add a play and its pages.</strong> Each act or scene is a <em>section</em>; each scanned, imported or typed page is a <em>page</em> holding lines.</li>
+      <li><strong>Check the pages.</strong> Reading text from a photo is never perfect, so new scanned pages are marked “Needs checking”. Correct the text and mark the page ready.</li>
+      <li><strong>Choose who you are practising.</strong> Lines for your part are highlighted; shared lines (“TOM and KATE”, “ALL”) are included too. Pick voices for the other parts on Cast.</li>
+      <li><strong>Rehearse.</strong> The app reads the other parts, pauses for you, listens (or lets you mark yourself), prompts when you are stuck and reads the right words back when you go wrong.</li>
+      <li><strong>See how it went.</strong> The summary lists the lines that needed help; Progress tracks which lines you know and which are tricky.</li>
+    </ol>
+    <div class="note-box"><strong>About the demo content.</strong> Every screenshot in this guide uses the fictional play <em>The Lighthouse</em> (characters TOM and KATHERINE), with a made-up song called “Lamp song”. No real or licensed script text appears in this guide.</div>
+  </div>
+</section>
+
+<section class="guide-home-section" aria-labelledby="chapters-title">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:30px;">
+      <p class="eyebrow">What’s in the guide</p>
+      <h2 id="chapters-title">Pick the chapter you need.</h2>
+      <p class="section-lede">Each feature is explained once, with matching Android and iPhone screens shown side by side.</p>
+    </div>
+    <div class="guide-card-grid">
+      <a class="guide-card" href="getting-started.html">
+        <span class="step-num">01</span>
+        <h3>Getting started</h3>
+        <p>Your library, adding a play, and keeping scripts safe with backups you control.</p>
+        <span class="card-link">Open chapter →</span>
+      </a>
+      <a class="guide-card" href="scripts.html">
+        <span class="step-num">02</span>
+        <h3>Script &amp; pages</h3>
+        <p>Add pages, check scanned text, edit lines, and organise scenes and pages.</p>
+        <span class="card-link">Open chapter →</span>
+      </a>
+      <a class="guide-card" href="cast.html">
+        <span class="step-num">03</span>
+        <h3>Cast &amp; voices</h3>
+        <p>Choose your part, give other characters voices, and merge different spellings.</p>
+        <span class="card-link">Open chapter →</span>
+      </a>
+      <a class="guide-card" href="music.html">
+        <span class="step-num">04</span>
+        <h3>Music &amp; musicals</h3>
+        <p>Add backing tracks or YouTube videos, time the lyrics, and rehearse songs.</p>
+        <span class="card-link">Open chapter →</span>
+      </a>
+      <a class="guide-card" href="reading.html">
+        <span class="step-num">05</span>
+        <h3>Reading the script</h3>
+        <p>Read the whole play with your lines highlighted and jump between scenes.</p>
+        <span class="card-link">Open chapter →</span>
+      </a>
+      <a class="guide-card" href="rehearsing.html">
+        <span class="step-num">06</span>
+        <h3>Rehearsing</h3>
+        <p>The three rehearsal modes, prompts, corrections, and singing along.</p>
+        <span class="card-link">Open chapter →</span>
+      </a>
+      <a class="guide-card" href="progress.html">
+        <span class="step-num">07</span>
+        <h3>Progress &amp; settings</h3>
+        <p>Track known and tricky lines, review a rehearsal, manage settings and backups.</p>
+        <span class="card-link">Open chapter →</span>
+      </a>
+      <a class="guide-card" href="help.html">
+        <span class="step-num">08</span>
+        <h3>Help &amp; availability</h3>
+        <p>What’s available on Android and iPhone, privacy, and answers to common questions.</p>
+        <span class="card-link">Open chapter →</span>
+      </a>
     </div>
   </div>
-
-  <div class="notyet"><span class="tag">Not on iOS yet</span><b>Missing from iOS Cast:</b> bundled Kokoro/ONNX voices, “Same person as…” merging and similar-name suggestions, deleting a cast member, choosing several practising parts, and “Who’s in this scene”. If a name is split into two spellings on iOS, rename the lines to one spelling (or edit the extra cast member with <b>Rename</b>) so they are treated as one part.</div>
 </section>
 
-<!-- ===================================================================== -->
-<section class="chapter" id="read">
-  <h2><span class="chapno">Chapter 6</span>Reading the script</h2>
-  <p class="intro">Reading mode shows the whole play as a clean script: your part highlighted, other parts plain, hidden lines dimmed, notes and music in place, and notices wherever pages are missing or still being read.</p>
-
-  <h3>Android: Read</h3>
-  <p>Tap <b>Read</b> in the top bar of the play screen (or <b>Script</b> during rehearsal). The title shows the current section. Your lines are highlighted with a bar, the heading you are at is outlined, and the jump bar at the bottom moves between sections and between your lines.</p>
-
-  <div class="figures">
-    <figure class="fig" id="fig-a-read">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Read — whole script with notices</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/read.png"><img src="images/android/read.png" alt="Annotated Android Read screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Section title</b> and back arrow. When opened from rehearsal, the script starts at the line you were on.</span></li>
-          <li><span class="num">2</span><span><b>Current heading.</b> The heading you are at is outlined so you can find your place.</span></li>
-          <li><span class="num">3</span><span><b>Line menu (⋮).</b> Practise from here, edit, note, insert, hide or show (Figure A9).</span></li>
-          <li><span class="num">4</span><span><b>One of your lines.</b> Highlighted, with its note shown underneath (✎). Other parts are plain.</span></li>
-          <li><span class="num">5</span><span><b>Hidden line.</b> Dimmed and labelled <b>Hidden</b>; it is left out of rehearsal but stays visible in the script.</span></li>
-          <li><span class="num">6</span><span><b>Missing pages notice</b> where the page numbers jump.</span></li>
-          <li><span class="num">7</span><span><b>Processing notice</b> where a page is still being read.</span></li>
-          <li><span class="num">8</span><span><b>Empty section notice</b> where a section has no pages yet.</span></li>
-          <li><span class="num">9</span><span><b>Jump bar.</b> <b>Section ◀ ▶</b> moves to the previous or next section; <b>My lines ◀ ▶</b> jumps between the lines you are practising. Buttons are greyed out when there is nowhere to go.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A15.</b> Android’s Read screen. After an edit, <b>Undo &lt;action&gt;</b> appears in the top bar. If a speech crosses a page break, its parts are shown together as one line.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-read-music">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Read — a song in the script</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/read-music.png"><img src="images/android/read-music.png" alt="Annotated Android Read screen with a song"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Music rail.</b> A vertical line down the left of every line that falls inside the song.</span></li>
-          <li><span class="num">2</span><span><b>Music heading.</b> “♪ Lamp song” sits at the start of the song; it is outlined when it is the current item. Its menu has the music actions (practise from here, hide, etc.).</span></li>
-          <li><span class="num">3</span><span><b>Sung line.</b> Shown with <b>♪</b> beside the speaker; it is not checked during rehearsal.</span></li>
-          <li><span class="num">4</span><span><b>Spoken line inside the song.</b> Still checked like any other line of your part.</span></li>
-          <li><span class="num">5</span><span><b>♪ Music stops</b> marks the end of the song (either after the last sung line or where a stop marker was added).</span></li>
-          <li><span class="num">6</span><span><b>Jump bar</b> — Section and My lines, as in Figure A15.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A16.</b> Reading a page with a song on Android. Notes and hidden lines keep their usual styling inside the rail.</figcaption>
-    </figure>
-  </div>
-
-  <h3>iOS: the script view is the reading view</h3>
-  <p>iOS does not have a separate Read screen: the script view (Figure I5) always shows every line of every page. Tap any line for its menu — <b>Practise from here</b>, <b>Edit words or speaker</b>, <b>Add/Edit note</b>, insert a line, hide or show — and scroll freely through the play. Notes appear under the line with a ✎, hidden lines are struck through and tagged <b>HIDDEN SPEECH</b>, and imported music blocks show the purple rail and <b>♫ end of music</b>.</p>
-
-  <div class="notyet"><span class="tag">Not on iOS yet</span><b>Missing from iOS reading:</b> the highlighted “your lines” styling and outlined current heading, the <b>Section / My lines</b> jump bar, and the Undo button. On iOS, use the <b>Practising</b> dropdown and scroll, or start rehearsal from a line with <b>Practise from here</b>.</div>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="rehearse">
-  <h2><span class="chapno">Chapter 7</span>Rehearsing</h2>
-  <p class="intro">This is the heart of RehearseMyPart. You choose how to practise, the app reads the other parts, stops for your lines, listens or waits for your mark, prompts and corrects you — and then shows you how it went.</p>
-
-  <h3>The three ways to practise</h3>
-  <table>
-    <thead><tr><th>Mode</th><th>What it does</th><th>Counted in progress?</th></tr></thead>
-    <tbody>
-      <tr><td><b>Listen and correct</b></td><td>Reads each of your lines aloud from your microphone input, prompts when you pause or get stuck, reads back the right words after a mistake, and moves on when you get there. On Android this uses on-device speech recognition; on iOS it uses the system’s speech recognition and falls back to self-marking if listening fails.</td><td>Yes — a line is “right first time” only with no prompts and an acceptable match for the strictness.</td></tr>
-      <tr><td><b>Run through</b></td><td>Leaves a set time for each of your lines (or waits for your tap with <b>Until I tap</b>) and carries on. Nothing is listened to or marked.</td><td>No — “Nothing is listened to, marked or counted as progress.”</td></tr>
-      <tr><td><b>Mark it yourself</b></td><td>Waits after each of your lines for you to say how it went: <b>Got it</b> / <b>Not quite</b> on Android, <b>I said it right</b> / <b>Not quite</b> on iOS. On Android it also speaks the right words after “Not quite”.</td><td>Yes — self-marked.</td></tr>
-    </tbody>
-  </table>
-
-  <h3>Android: the Rehearse screen</h3>
-  <p>From the play screen tap <b>Rehearse</b>. Everything about how to practise is chosen here and remembered for next time. The screen scrolls; the <b>Start</b> button stays at the bottom.</p>
-
-  <div class="figures">
-    <figure class="fig" id="fig-a-setup">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Rehearse setup — modes, scenes and strictness</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/setup.png"><img src="images/android/setup.png" alt="Annotated Android Rehearse setup screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Practising card.</b> Who is being practised; <b>Change</b> opens <b>Who are you practising?</b>.</span></li>
-          <li><span class="num">2</span><span><b>Unchecked pages warning.</b> “1 page here hasn’t been checked yet.” — shown when a page in the chosen scenes still needs checking.</span></li>
-          <li><span class="num">3</span><span><b>Listen and correct.</b> The default mode: “Listens to each line, prompts, and corrects mistakes.”</span></li>
-          <li><span class="num">4</span><span><b>Run through.</b> Leaves time to say each line, then carries on; nothing is listened to, marked or counted.</span></li>
-          <li><span class="num">5</span><span><b>Mark it yourself.</b> “Waits after each line for you to say how it went.”</span></li>
-          <li><span class="num">6</span><span><b>Scenes.</b> <b>All</b> and <b>None</b> buttons, a checkbox per scene (with how many lines you have to say, whether there is music, and your level), and <b>Only</b> to tick just that scene. Your choice is remembered per play.</span></li>
-          <li><span class="num">7</span><span><b>Tricky lines only.</b> Rehearses just the lines that needed help last time, with their cues (“None yet” until there are some).</span></li>
-          <li><span class="num">8</span><span><b>Her lines on screen.</b> <b>Shown</b>, <b>First letters</b> or <b>Hidden</b>.</span></li>
-          <li><span class="num">9</span><span><b>How close is close enough?</b> <b>Got the gist</b>, <b>Nearly right</b> or <b>Word perfect</b> (Listen and correct only).</span></li>
-          <li><span class="num">10</span><span><b>Start.</b> Enabled once a part is chosen and at least one scene has something to practise.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A17.</b> The top of the Android Rehearse screen in Listen and correct mode. While voices are being prepared a progress line (“Getting voices ready: 12 of 140…”) appears just above <b>Start</b>.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-setup-options">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Rehearse setup — scrolled to the listening options</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/setup-options.png"><img src="images/android/setup-options.png" alt="Annotated Android Rehearse setup screen scrolled down"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Her lines on screen.</b> <b>Shown</b>, <b>First letters</b> (first letter of each word, rest as underscores) or <b>Hidden</b> (dots). The current line can be tapped to reveal it.</span></li>
-          <li><span class="num">2</span><span><b>How close is close enough?</b> <b>Got the gist</b> accepts a rough match; <b>Nearly right</b> expects almost every word with no long run of mistakes; <b>Word perfect</b> expects the line exactly.</span></li>
-          <li><span class="num">3</span><span><b>Patience.</b> “Prompt after N seconds of silence”, adjustable from 2 to 12 seconds.</span></li>
-          <li><span class="num">4</span><span><b>Cues only.</b> “Hear just the end of the speech before each line” — only the last few words of the cue line are read.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A18.</b> Lower down the same screen. Just below <b>Cues only</b> is <b>Read stage directions aloud</b>. If the device needs a one-off British English speech-recognition download, or cannot recognise speech on its own, a notice appears above the strictness options with a <b>Download</b> button or advice to choose another mode.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-setup-run">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Rehearse setup — Run through and pace</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/setup-run.png"><img src="images/android/setup-run.png" alt="Annotated Android Rehearse setup in Run through mode"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Run through</b> selected.</span></li>
-          <li><span class="num">2</span><span><b>What Run through does:</b> leaves time to say each line, then carries on; nothing is listened to, marked or counted as progress.</span></li>
-          <li><span class="num">3</span><span><b>Time for each line.</b> <b>Quick</b>, <b>Steady</b>, <b>Slow</b>, or <b>Until I tap</b> (wait for you to press the button).</span></li>
-          <li><span class="num">4</span><span><b>Scenes.</b> Only ticked scenes are run through.</span></li>
-          <li><span class="num">5</span><span><b>Tricky lines only</b> is still available in Run through.</span></li>
-          <li><span class="num">6</span><span><b>Start.</b></span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A19.</b> Choosing Run through swaps the listening options for the pace buttons. In this mode there is no microphone prompt and no strictness setting.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-voices">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">“The voices aren’t ready yet” dialog</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/voices.png"><img src="images/android/voices.png" alt="Annotated Android voices not ready dialog"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Warning title.</b> Shown when you tap <b>Start</b> and the lines for this rehearsal are not all prepared yet.</span></li>
-          <li><span class="num">2</span><span><b>Why wait.</b> Starting early means long waits between lines; the bar and count show how many lines are ready (here 12 of 140).</span></li>
-          <li><span class="num">3</span><span><b>Start when they’re ready.</b> Changes to “Getting the voices ready — practice will start by itself when they’re done. Keep the app open.”, then begins automatically.</span></li>
-          <li><span class="num">4</span><span><b>Start now anyway.</b> Begins immediately; lines are prepared as you go.</span></li>
-          <li><span class="num">5</span><span><b>Cancel.</b> Stays on the setup screen. Tapping outside the dialog does not dismiss it.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A20.</b> Android’s voice-readiness dialog. Prepared lines are cached and reused next time, so later rehearsals of the same scenes usually start straight away.</figcaption>
-    </figure>
-  </div>
-
-  <h4>What each Android setting means</h4>
-  <ul>
-    <li><b>Scenes remembered.</b> After you press Start, the ticked scenes are saved for this play; next time the Rehearse screen opens with them already selected. If a play has never been rehearsed, all scenes where you have lines are ticked.</li>
-    <li><b>Only.</b> Ticks that scene and clears the others, so one scene is one tap.</li>
-    <li><b>Tricky lines only.</b> Uses lines that were recently wrong or needed a prompt, together with the cue line just before each one, so you still hear what leads into your line.</li>
-    <li><b>First letters.</b> Each word is shown as its first letter followed by underscores (for example <code>I_ t__ s____ c____ b_____…</code>); punctuation is kept. <b>Hidden</b> shows dots. Tapping the current line while it is masked reveals the whole line.</li>
-    <li><b>Cues only.</b> Instead of reading the whole preceding speech, the app reads only its last few words.</li>
-    <li><b>Read stage directions aloud.</b> Stage directions in brackets are spoken by the narrator voice instead of being silently skipped.</li>
-    <li><b>Play music</b> / <b>Skip songs without music.</b> Shown only when the script contains music or sung lines respectively.</li>
-    <li><b>Microphone permission.</b> Listen and correct asks for the microphone when you press Start. If you decline, the rehearsal still starts in <b>Mark it yourself</b> mode.</li>
-  </ul>
-
-  <h3>Android: during rehearsal</h3>
-  <div class="figures">
-    <figure class="fig" id="fig-a-rehearsal">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Rehearsing — Listen and correct, first letters shown</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/rehearsal.png"><img src="images/android/rehearsal.png" alt="Annotated Android Rehearsing screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Current line.</b> Your line is highlighted and enlarged. With <b>First letters</b> or <b>Hidden</b> chosen, it is masked; tap it to reveal the whole line.</span></li>
-          <li><span class="num">2</span><span><b>Line menu (⋮).</b> The same line menu as in Read: edit, note, insert, hide, <b>Practise from here</b>.</span></li>
-          <li><span class="num">3</span><span><b>Gap notice.</b> Missing or unreadable pages and empty sections appear in place, so you know why the script jumps.</span></li>
-          <li><span class="num">4</span><span><b>What comes next.</b> Other parts and later lines are dimmed; the list scrolls to keep your place.</span></li>
-          <li><span class="num">5</span><span><b>Status line.</b> Shows what is happening: “Listen for your cue”, “Your turn”, what was heard, “Prompt: …”, “It’s: …”, “Your turn. How did it go?”, “♪ Lamp song”, “Some of the script is missing here”, “Paused”.</span></li>
-          <li><span class="num">6</span><span><b>Main controls.</b> Here: <b>Prompt</b> (hear the next words), <b>I said it right</b> (overrule the recogniser) and <b>Pause</b>.</span></li>
-          <li><span class="num">7</span><span><b>Back a line</b> / <b>Skip</b>.</span></li>
-          <li><span class="num">8</span><span><b>Jump bar.</b> <b>Section ◀ ▶</b> and <b>My lines ◀ ▶</b> work as in Read, so you can jump anywhere without losing your place.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A21.</b> Rehearsing on Android. The title bar shows the current section; <b>Script</b> opens the whole script paused (edits and “Practise from here” work there), and <b>Undo</b> appears if you change something during rehearsal.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-singing">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Rehearsing a song — karaoke highlight</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/singing.png"><img src="images/android/singing.png" alt="Annotated Android rehearsal screen with a song playing"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Music rail.</b> Marks every line inside the song.</span></li>
-          <li><span class="num">2</span><span><b>Current sung line.</b> Shown in full; the words being sung right now are highlighted as the track plays.</span></li>
-          <li><span class="num">3</span><span><b>Next sung line.</b> Dimmed until the song reaches it. Sung lines with music are not checked and do not count towards progress.</span></li>
-          <li><span class="num">4</span><span><b>Song status.</b> Shows “♪ Lamp song”.</span></li>
-          <li><span class="num">5</span><span><b>Next</b> moves on to the next item; <b>Pause</b> stops the music.</span></li>
-          <li><span class="num">6</span><span><b>Back a line</b> / <b>Skip</b> work as usual.</span></li>
-          <li><span class="num">7</span><span><b>Jump bar.</b> <b>My lines</b> may be greyed out while a song is playing if there are no lines of yours to jump to.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A22.</b> Singing along on Android. While the music plays the app does not listen to you; spoken lines between verses (like “Louder!”) are checked normally with the music ducked.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-a-following">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Following the song with a tall video panel</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/following-400.png"><img src="images/android/following-400.png" alt="Annotated Android rehearsal screen following a song under a tall video"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Video panel.</b> A YouTube video plays at the top of the rehearsal screen (blank in this test screenshot).</span></li>
-          <li><span class="num">2</span><span><b>Music rail.</b></span></li>
-          <li><span class="num">3</span><span><b>Sung line held in view.</b> Even with a tall video, the script scrolls itself so the words being sung stay visible; a little of the next lines is kept below too.</span></li>
-          <li><span class="num">4</span><span><b>Next / Pause.</b> Stop the song early or let it run.</span></li>
-          <li><span class="num">5</span><span><b>Jump bar.</b> Buttons are disabled when there is no other section or line to jump to.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A23.</b> The script follows the song as it plays — including going back to an earlier line — so the karaoke highlight is never off screen.</figcaption>
-    </figure>
-  </div>
-
-  <h4>Android rehearsal controls by phase</h4>
-  <table>
-    <thead><tr><th>When</th><th>Buttons</th></tr></thead>
-    <tbody>
-      <tr><td><b>Reading</b> — “Listen for your cue”</td><td><b>Pause</b></td></tr>
-      <tr><td><b>Listening</b> — “Your turn” or the words heard so far</td><td><b>Prompt</b>, <b>I said it right</b>, <b>Pause</b></td></tr>
-      <tr><td><b>Prompting</b> — “Prompt: …”</td><td><b>Pause</b> (the prompt is spoken aloud)</td></tr>
-      <tr><td><b>Correcting</b> — “It’s: …”</td><td><b>I said it right</b>, <b>Pause</b></td></tr>
-      <tr><td><b>Mark it yourself</b> — “Your turn. How did it go?”</td><td><b>Got it</b>, <b>Not quite</b>, <b>Prompt</b></td></tr>
-      <tr><td><b>Run through</b> — “Your turn”</td><td><b>Next</b>, <b>Hear the line</b>, <b>Pause</b></td></tr>
-      <tr><td><b>Music</b> — “♪ title”</td><td><b>Next</b>, <b>Pause</b></td></tr>
-      <tr><td><b>Gap</b> — “Some of the script is missing here”</td><td><b>Carry on after the gap</b></td></tr>
-      <tr><td><b>Paused</b></td><td><b>Carry on</b></td></tr>
-      <tr><td><b>Always</b></td><td><b>Back a line</b>, <b>Skip</b>, and the <b>Section / My lines</b> jump bar</td></tr>
-    </tbody>
-  </table>
-
-  <ul>
-    <li><b>How prompts grow.</b> If you pause or ask for a prompt, the app first says the next two words, then the rest of the phrase, then the whole line. After repeated trouble the line is recorded as not yet known and rehearsal moves on to the next one.</li>
-    <li><b>Corrections.</b> When your words don’t match closely enough, the app says the part that went wrong (“It’s: …”) and gives you another go (up to three tries).</li>
-    <li><b>Overruling.</b> If the recogniser misheard you, tap <b>I said it right</b> while listening or after a correction; the line counts as right and rehearsal moves on.</li>
-    <li><b>Leaving.</b> The back arrow exits rehearsal; anything you got right is already saved.</li>
-  </ul>
-
-  <h3>iOS: the Rehearse screen</h3>
-  <div class="figures">
-    <figure class="fig" id="fig-i-rehearse-setup">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Rehearse setup — all options on one screen</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/rehearse-setup.png"><img src="images/ios/rehearse-setup.png" alt="Annotated iOS Rehearse screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Practising: KATHERINE.</b> Change it on the script screen or on Cast.</span></li>
-          <li><span class="num">2</span><span><b>Mode.</b> Listen and correct, Run through, or Mark it yourself.</span></li>
-          <li><span class="num">3</span><span><b>Strictness.</b> Got the gist, Nearly right or Word perfect.</span></li>
-          <li><span class="num">4</span><span><b>Words shown on my lines.</b> Shown, First letters or Hidden.</span></li>
-          <li><span class="num">5</span><span><b>Patience while listening (seconds).</b> A number box (1–30 on iOS).</span></li>
-          <li><span class="num">6</span><span><b>Checkboxes:</b> <b>Only give the cue before my line</b>, <b>Read stage directions aloud</b>, <b>Skip songs without backing music</b>, <b>Play backing music</b>.</span></li>
-          <li><span class="num">7</span><span><b>Run-through pace.</b> Quick, Steady, Slow or Till I tap.</span></li>
-          <li><span class="num">8</span><span><b>▶ Start practising.</b> Disabled until a part is chosen.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I12.</b> The iOS Rehearse screen. These are the same values as in Settings. There is no scene selector, no “Tricky lines only” and no voice-readiness check: rehearsal starts as soon as you tap <b>Start practising</b>.</figcaption>
-    </figure>
-  </div>
-
-  <div class="notyet"><span class="tag">Not on iOS yet</span><b>Missing from iOS rehearsal setup:</b> choosing which scenes to rehearse (iOS rehearses the whole play, or starts at a line chosen with <b>Practise from here</b>), <b>Tricky lines only</b>, the waiting dialog while voices are prepared, and the Android 2–12 second patience slider (iOS uses a 1–30 second number box). <b>Play backing music</b> has no effect yet because iOS has no music playback.</div>
-
-  <h3>iOS: during rehearsal</h3>
-  <p>On iOS the rehearsal screen shows one large card at a time with the current speaker, a phase badge and the words (or dots), with the page scrolling behind it. The header shows <b>‹ Exit</b>, <b>Practising</b> and your position in the run (for example <b>1 / 14</b>).</p>
-
-  <div class="figures">
-    <figure class="fig" id="fig-i-rehearsal">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Practising — Listen and correct, listening</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/rehearsal.png"><img src="images/ios/rehearsal.png" alt="Annotated iOS Practising screen in the Listening state"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>‹ Exit.</b> Leaves rehearsal; attempts already made are saved.</span></li>
-          <li><span class="num">2</span><span><b>Position.</b> Which item you are on out of the whole run.</span></li>
-          <li><span class="num">3</span><span><b>Line card.</b> Speaker name, phase badge (<b>Listening…</b>) and the words area — here dots because <b>Hidden</b> is chosen for your lines. The live transcript appears as “Heard: …” while you speak.</span></li>
-          <li><span class="num">4</span><span><b>Listen-state buttons.</b> <b>Help me</b> gives a prompt; <b>I said it right</b> overrules the recogniser and moves on. While a prompt or correction is playing, a <b>More help</b> button appears instead.</span></li>
-          <li><span class="num">5</span><span><b>Always available:</b> <b>◀ Back</b>, <b>Prompt</b>, <b>Skip ▶</b> and <b>⏸ Pause</b> (which becomes <b>▶ Resume</b> when paused).</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I13.</b> Listening on iOS. If the system recogniser returns an error, the app says “Listening is unavailable, so mark this line yourself.” and carries on in mark-yourself mode for the rest of the run — nothing is lost.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-i-rehearsal-mark">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Practising — Mark it yourself / fallback</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/rehearsal-mark.png"><img src="images/ios/rehearsal-mark.png" alt="Annotated iOS Practising screen in the mark-yourself state"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Line card.</b> Shows the speaker and your words according to “Words shown on my lines”.</span></li>
-          <li><span class="num">2</span><span><b>“Your turn” badge.</b> The app is waiting for your mark. (This is also how the card looks in Mark it yourself mode and after the automatic fallback.)</span></li>
-          <li><span class="num">3</span><span><b>I said it right</b> records the line as correct and moves on; <b>Not quite</b> speaks the line, shows it and records it as not right.</span></li>
-          <li><span class="num">4</span><span><b>Back / Prompt / Skip / Pause</b> work as in Listen mode. <b>Prompt</b> speaks your line and shows it on the card.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I14.</b> Marking your own line on iOS. In Run through mode the buttons change to <b>Done ▶</b> (or <b>I said it ▶</b> when the pace is “Till I tap”), with <b>Prompt</b> to hear the line; nothing is marked or counted.</figcaption>
-    </figure>
-  </div>
-
-  <h4>iOS rehearsal: what to expect in each mode</h4>
-  <table>
-    <thead><tr><th>Mode</th><th>What you see and do</th></tr></thead>
-    <tbody>
-      <tr><td><b>Listen and correct</b></td><td>The card shows the speaker, a <b>Listening…</b> badge and the words (or dots for Hidden). Speak your line; the app shows “Heard: …”. It prompts when you pause for longer than the patience setting, or when you tap <b>Help me</b> / <b>Prompt</b>. If the line doesn’t match closely enough it shows the correction, speaks the part to repeat, and gives you another go. Buttons: <b>Help me</b>, <b>I said it right</b>, <b>More help</b> (during prompts/corrections), <b>◀ Back</b>, <b>Prompt</b>, <b>Skip ▶</b>, <b>⏸ Pause</b> / <b>▶ Resume</b>.</td></tr>
-      <tr><td><b>Mark it yourself</b></td><td>The card shows <b>Your turn</b> with <b>I said it right</b> and <b>Not quite</b>. Tapping <b>Not quite</b> switches the badge to <b>Correction</b>, speaks the line and shows it, then records the line as not right and moves on. Same <b>Back / Prompt / Skip / Pause</b> row.</td></tr>
-      <tr><td><b>Run through</b></td><td>The card shows <b>Your line</b> with <b>Done ▶</b> (or <b>I said it ▶</b> for “Till I tap”). The app moves on by itself after a time based on the pace and the number of words. <b>Prompt</b> speaks the line; nothing is listened to or counted.</td></tr>
-    </tbody>
-  </table>
-
-  <ul>
-    <li><b>Prompts.</b> As on Android, prompts start with the next two words, then the rest of the phrase, then the whole line; after repeated trouble the line is recorded as not right and the run moves on.</li>
-    <li><b>Hidden words while listening.</b> When “Words shown on my lines” is Hidden, the card shows dots while the app listens; during a prompt or correction the words appear so you can read them.</li>
-    <li><b>Imported music.</b> A music marker shows “♫ title · YouTube id” with a <b>Next ▶</b> button; <b>Music ends</b> is shown as its own card. A sung line inside the music shows “♪ Sung with the backing track” with <b>Next ▶</b>. No audio or video plays on iOS yet. Sung lines outside music are skipped with “♪ Song skipped” when <b>Skip songs without backing music</b> is ticked.</li>
-    <li><b>Gaps.</b> Missing or empty parts of the script appear as a warning card with <b>Next ▶</b>.</li>
-    <li><b>What iOS does not have during rehearsal:</b> the Section / My lines jump bar, the <b>Script</b> button and line menu for editing mid-rehearsal, and the scrolling list of upcoming lines. Use <b>◀ Back</b>, <b>Skip ▶</b> and <b>Prompt</b> instead, and edit lines from the script screen.</li>
-  </ul>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="summary">
-  <h2><span class="chapno">Chapter 8</span>How it went: the summary</h2>
-  <p class="intro">When a rehearsal finishes, RehearseMyPart shows a summary of the lines that did not go cleanly, so you can see exactly what to work on next.</p>
-
-  <div class="figures">
-    <figure class="fig" id="fig-a-summary">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">“How it went” — Android summary</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/summary.png"><img src="images/android/summary.png" alt="Annotated Android How it went summary screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>How it went.</b> Back returns to the script; the summary is also shown in dark colours.</span></li>
-          <li><span class="num">2</span><span><b>Headline.</b> “X of Y lines right first time”, or “All N right. Brilliant!”; Run through says “That’s the end. Well done!”; an empty run says “No lines were practised.”</span></li>
-          <li><span class="num">3</span><span><b>What went wrong, word by word.</b> Wrong words are shown with what you said (<code>[you said “map”]</code>), missed words are underlined (<code>[missed: gone.]</code>) and extra words are struck through with a <code>+</code>. Small notes show “1 prompt” or “Small slip” (right, but with a prompt or slight slip).</span></li>
-          <li><span class="num">4</span><span><b>Practise these.</b> Starts a new rehearsal of just the lines that were not clean, with their cue lines. Hidden when everything was right.</span></li>
-          <li><span class="num">5</span><span><b>Start again.</b> Rehearses the same plan from the beginning.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A24.</b> The Android summary. Only lines that needed help are listed; lines that were right first time are counted in the headline.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-i-summary">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Finished — iOS summary</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/summary.png"><img src="images/ios/summary.png" alt="Annotated iOS Finished summary screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Result card.</b> Shown in place of the line card when the run ends.</span></li>
-          <li><span class="num">2</span><span><b>Finished.</b></span></li>
-          <li><span class="num">3</span><span><b>Score.</b> “X of Y lines right.” or “Nothing was checked in this run.” (for example in Run through).</span></li>
-          <li><span class="num">4</span><span><b>Back to script.</b> Returns to the script view.</span></li>
-          <li><span class="num">5</span><span><b>Practise again.</b> Starts the same rehearsal again from the beginning.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I16.</b> The iOS summary shows totals only. There is no per-line list and no “Practise these” button yet — see Chapter 12 for workarounds.</figcaption>
-    </figure>
-  </div>
-
-  <div class="notyet"><span class="tag">Not on iOS yet</span><b>Detailed feedback.</b> iOS does not yet list the individual lines that went wrong, show what you said or missed, or offer a one-tap rehearsal of just those lines. Use the <b>Tricky lines</b> list on Progress and <b>Practise from here</b> on a line to revisit them.</div>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="progress">
-  <h2><span class="chapno">Chapter 9</span>Progress</h2>
-  <p class="intro">Progress answers two questions: how much of my part do I know in each scene, and which lines still trip me up? A line becomes “known” after a run of correct tries without prompts.</p>
-
-  <h3>How “known” is worked out</h3>
-  <ul>
-    <li><b>Correct tries in a row.</b> By default a line is known once it has been right <b>2 times in a row without a prompt</b>. The threshold can be set from 1 to 10 in Settings and applies to every play, including practice already done.</li>
-    <li><b>Songs are not counted.</b> Sung lines with music are left out of progress; spoken lines inside a song are counted like any other line.</li>
-    <li><b>What counts as right.</b> In Listen and correct, a line is right when your words match closely enough for the chosen strictness and you did not need a prompt. In Mark it yourself, your own “Got it” is the mark. Run through is never counted.</li>
-    <li><b>Levels.</b> Each section is <b>Not practised</b>, <b>Started</b> (some lines tried), <b>Getting there</b> (at least half of your lines known) or <b>Known</b> (all of them).</li>
-    <li><b>Tricky lines.</b> Lines whose latest attempt was wrong or needed a prompt.</li>
-  </ul>
-
-  <div class="figures">
-    <figure class="fig" id="fig-a-progress">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Progress — by part and section</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/progress.png"><img src="images/android/progress.png" alt="Annotated Android Progress screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Part.</b> Choose which part to look at (shown when the play has more than one person).</span></li>
-          <li><span class="num">2</span><span><b>Total.</b> “1 of 2 lines known” for the chosen part across the play.</span></li>
-          <li><span class="num">3</span><span><b>Change.</b> Jumps to Settings to change how many correct tries make a line known.</span></li>
-          <li><span class="num">4</span><span><b>Section progress.</b> Level (“Getting there”), progress bar, how many lines are known / learning / not tried, and when the section was last practised.</span></li>
-          <li><span class="num">5</span><span><b>Tricky lines</b> and <b>Practise these</b>, which starts a rehearsal of exactly those lines with their cues (shown when this is the part you are practising).</span></li>
-          <li><span class="num">6</span><span><b>A tricky line.</b> The lines that were wrong or needed a prompt last time.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A25.</b> Progress on Android. If nobody is being practised yet, the screen says “Choose who is being practised to see progress.” with a <b>Choose a part</b> button.</figcaption>
-    </figure>
-
-    <figure class="fig" id="fig-i-progress">
-      <div class="fig-head"><span class="badge ios">iOS</span><span class="fig-state">Progress — current practising part</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/ios/progress.png"><img src="images/ios/progress.png" alt="Annotated iOS Progress screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>Part and rule.</b> “Part: KATHERINE. A line is known after 2 correct tries in a row.” The part is whichever is being practised; change it on the script screen.</span></li>
-          <li><span class="num">2</span><span><b>Section card.</b> Status pill (<b>Known</b>, <b>Getting there</b>, <b>Started</b> or <b>Not practised</b>), bar, and counts of known, learning and total lines.</span></li>
-          <li><span class="num">3</span><span><b>Another section</b> with no lines of yours practised yet (“Not practised”).</span></li>
-          <li><span class="num">4</span><span><b>A third section</b>, listed even when empty.</span></li>
-          <li><span class="num">5</span><span><b>Tricky lines</b> heading.</span></li>
-          <li><span class="num">6</span><span><b>Tricky line.</b> Up to 20 lines that were recently wrong or needed a prompt.</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure I15.</b> Progress on iOS. If no part has been chosen, the screen asks you to choose one on the script screen first.</figcaption>
-    </figure>
-  </div>
-
-  <div class="notyet"><span class="tag">Not on iOS yet</span><b>Missing from iOS Progress:</b> the <b>Part</b> selector for looking at someone else’s progress, the “last practised” date, the not-tried count (iOS shows the total line count instead) and the <b>Practise these</b> button. To practise tricky lines on iOS, open the script and use <b>Practise from here</b> on each line, or set <b>Mode</b> to Mark it yourself and rehearse the section again.</div>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="settings">
-  <h2><span class="chapno">Chapter 10</span>Settings, backups and moving between phones</h2>
-  <p class="intro">Settings holds the one rule that applies to every play — how many correct tries make a line “known” — and the backup commands. On iOS it also repeats the practice options and adds a self-test tool.</p>
-
-  <h3>Android Settings</h3>
-  <div class="figures">
-    <figure class="fig wide" id="fig-a-settings">
-      <div class="fig-head"><span class="badge android">Android</span><span class="fig-state">Settings — known rule and backup</span></div>
-      <div class="fig-body">
-        <a class="shot" href="images/android/settings.png"><img src="images/android/settings.png" alt="Annotated Android Settings screen"></a>
-        <ol class="fig-legend">
-          <li><span class="num">1</span><span><b>When is a line known?</b></span></li>
-          <li><span class="num">2</span><span><b>The rule in words.</b> “A line is known once it’s been right 2 times in a row without a prompt.” (or “once” when set to 1).</span></li>
-          <li><span class="num">3</span><span><b>− and +</b> change the number between 1 and 10.</span></li>
-          <li><span class="num">4</span><span><b>Applies to every play</b>, including practice already done — progress is recalculated straight away.</span></li>
-          <li><span class="num">5</span><span><b>Backup.</b></span></li>
-          <li><span class="num">6</span><span><b>What backup does.</b> Saves every play, with everything you’ve added, in one file. To export just one play, use its <b>⋮</b> menu on the first screen.</span></li>
-          <li><span class="num">7</span><span><b>Back up all plays.</b> Opens the export dialog (Figure A2) with <b>Include who’s being practised, and progress</b> already ticked. The button is greyed out when there are no plays (as in this test screenshot).</span></li>
-        </ol>
-      </div>
-      <figcaption><b>Figure A26.</b> Android Settings. How to rehearse (mode, strictness, scenes and so on) is chosen on the Rehearse screen instead, and remembered there.</figcaption>
-    </figure>
-  </div>
-
-  <h3>Backing up and sharing</h3>
-  <table>
-    <thead><tr><th>Task</th><th>Android</th><th>iOS</th></tr></thead>
-    <tbody>
-      <tr><td><b>Export one play</b></td><td>Library → play card <b>⋮ → Export</b>. Choose whether to include who’s being practised and progress (off by default), then <b>Choose where to save</b>.</td><td>Library → <b>Export</b> on the play card, or <b>More… → Export this play</b>. Choose a file name and tap <b>Export</b>. Saved to the app’s Documents folder. Always includes who’s practising and progress.</td></tr>
-      <tr><td><b>Back up everything</b></td><td><b>Settings → Back up all plays</b> → <b>Choose where to save</b>. The checkbox is on by default.</td><td><b>Settings → Backups → Export all plays</b>. Saved as <code>scriptmeister-backup-YYYY-MM-DD.scriptmeister</code> in the app’s Documents folder.</td></tr>
-      <tr><td><b>Import</b></td><td>Library → <b>Import</b>, or open a <code>.scriptmeister</code> file from another app. Plays are added; existing plays are not changed.</td><td>Library → <b>Import a show file</b>: choose a file, pick from the app’s Documents folder, or paste base64. Plays are added.</td></tr>
-      <tr><td><b>Where files go</b></td><td>Anywhere Android’s file picker allows (Downloads, Drive, SD card…).</td><td>Files → On My iPhone → RehearseMyPart (the app’s Documents folder); share from there with the Files app.</td></tr>
-    </tbody>
-  </table>
-
-  <div class="note"><b>Progress in exports.</b> On Android, ticking <b>Include who’s being practised, and progress</b> carries your chosen part, voices and practice history; leaving it unticked shares just the script and your edits (notes, photos, recordings, music and timings). On iOS there is no checkbox yet: both single-play exports and “Export all plays” include who is practising and progress.</div>
-
-  <h3>Moving a play between phones (and between platforms)</h3>
-  <ol class="steps">
-    <li><b>Export on the old phone.</b> Use the single-play export or the full backup. On iOS the file lands in the app’s Documents folder; open Files → On My iPhone → RehearseMyPart to share it. On Android choose a location you can reach from the other phone.</li>
-    <li><b>Import on the new phone.</b> On Android tap <b>Import</b> (or open the file directly). On iOS tap <b>Import a show file</b> and pick the file, or copy it into the RehearseMyPart folder and choose <b>From the app’s Documents folder</b>.</li>
-    <li><b>Check the cast and voices.</b> Android voices are bundled Kokoro voices; iOS uses the phone’s installed English voices. A voice chosen on one platform is not available on the other, so choose voices again on Cast.</li>
-    <li><b>Know what iOS cannot use yet.</b> Page photos, recordings, music files and timings travel inside the file, but iOS cannot yet show page photos, play recordings or play backing tracks. Music lines still appear as markers and pause rehearsal for <b>Next</b>; lines and progress work normally.</li>
-  </ol>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="matrix">
-  <h2><span class="chapno">Chapter 11</span>Android vs iOS: feature comparison</h2>
-  <p class="intro">Android has the complete feature set described in this guide. The iOS app is a port of the core: scripts, editing, cast, all three rehearsal modes, progress and backups work, but a number of Android features are not on iOS yet.</p>
-  <div class="legend-inline">
-    <span><span class="yes">✓</span> available</span>
-    <span><span class="no">Not on iOS yet</span> missing from iOS</span>
-    <span><span class="part">Partly</span> works differently or with limits</span>
-  </div>
-  <table class="matrix">
-    <thead><tr><th>Feature</th><th>Android</th><th>iOS</th></tr></thead>
-    <tbody>
-      <tr><td colspan="3" style="background:#f1eef7;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#5e596b">Library, imports and backups</td></tr>
-      <tr><td>Add a play</td><td><span class="yes">✓</span> Name dialog</td><td><span class="yes">✓</span> Name sheet</td></tr>
-      <tr><td>Rename a play</td><td><span class="yes">✓</span> Play card <b>⋮ → Rename</b></td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Delete a play</td><td><span class="yes">✓</span> Play card <b>⋮ → Delete</b></td><td><span class="yes">✓</span> <b>Delete</b> on the card</td></tr>
-      <tr><td>Export one play</td><td><span class="yes">✓</span> File picker; checkbox to include practising part and progress</td><td><span class="part">Partly</span> Saved to the app’s Documents folder; always includes practising part and progress</td></tr>
-      <tr><td>Back up all plays</td><td><span class="yes">✓</span> Settings → <b>Back up all plays</b>; checkbox on by default</td><td><span class="yes">✓</span> Settings → <b>Export all plays</b> to the app’s Documents folder</td></tr>
-      <tr><td>Import <code>.scriptmeister</code> without replacing existing plays</td><td><span class="yes">✓</span> <b>Import</b>, and files opened from other apps</td><td><span class="yes">✓</span> File picker, app Documents folder, or paste base64</td></tr>
-      <tr><td>Choose whether backups include practising part and progress</td><td><span class="yes">✓</span></td><td><span class="no">Not on iOS yet</span> always included</td></tr>
-      <tr><td>Parser &amp; matcher self-test</td><td>—</td><td><span class="yes">✓</span> Settings → Test tools</td></tr>
-
-      <tr><td colspan="3" style="background:#f1eef7;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#5e596b">Adding and preparing pages</td></tr>
-      <tr><td>Scan pages with the camera</td><td><span class="yes">✓</span> ML Kit document scanner, multi-page, gallery import</td><td><span class="yes">✓</span> Camera scanner with Vision OCR</td></tr>
-      <tr><td>Choose photos of pages</td><td><span class="yes">✓</span> Up to 50 at once</td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Choose pages from a PDF</td><td><span class="yes">✓</span> With a page range</td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Type or paste text</td><td><span class="yes">✓</span> <code>NAME:</code> and bracketed directions</td><td><span class="yes">✓</span> One page at a time</td></tr>
-      <tr><td>Compare text with the page photo (pinch-zoom, hide/show)</td><td><span class="yes">✓</span> Check page screen</td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Rescan / Replace with a photo / Read again</td><td><span class="yes">✓</span></td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Set printed page number</td><td><span class="yes">✓</span></td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Missing-page and page-order warnings</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span> Missing-page and order warnings</td></tr>
-      <tr><td>Drag pages/sections to reorder; Move up/down</td><td><span class="yes">✓</span></td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Add page before/after; add section before/after</td><td><span class="yes">✓</span></td><td><span class="part">Partly</span> add a section at the end; add pages only at the end of a section</td></tr>
-      <tr><td>Join to section above; suggested section splits</td><td><span class="yes">✓</span></td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Who’s in this scene (who says “ALL”)</td><td><span class="yes">✓</span></td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Mark pages ready / needs checking</td><td><span class="yes">✓</span> On the Check page screen</td><td><span class="yes">✓</span> Page… menu, or <b>Check page statuses</b> for all pages</td></tr>
-
-      <tr><td colspan="3" style="background:#f1eef7;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#5e596b">Editing lines and music</td></tr>
-      <tr><td>Edit line kind, speaker, words, note</td><td><span class="yes">✓</span> Speaker can be cast, “Continues from the page before” or “Someone new”</td><td><span class="yes">✓</span> Speaker by name/cast list; kinds include Music and End of music</td></tr>
-      <tr><td>Mark a line sung</td><td><span class="yes">✓</span> Sung checkbox (capitals detected automatically)</td><td><span class="yes">✓</span> Sung? Automatic / Yes / No</td></tr>
-      <tr><td>Hide / show a line</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-      <tr><td>Insert a line above/below; add a note</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-      <tr><td>Add line below / Join to line above / Start a section here (Check page menu)</td><td><span class="yes">✓</span></td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Record a line</td><td><span class="yes">✓</span> Record, Re-record, Play, Remove</td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Add music from MP3/audio file or YouTube</td><td><span class="yes">✓</span></td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Play backing track/YouTube, duck music for dialogue</td><td><span class="yes">✓</span></td><td><span class="no">Not on iOS yet</span> imported markers pause for <b>Next</b></td></tr>
-      <tr><td>Time words (Time words screen)</td><td><span class="yes">✓</span> By phrase / By word</td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Karaoke highlight and following the song</td><td><span class="yes">✓</span></td><td><span class="no">Not on iOS yet</span></td></tr>
-
-      <tr><td colspan="3" style="background:#f1eef7;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#5e596b">Cast, parts and voices</td></tr>
-      <tr><td>Bundled Kokoro voices</td><td><span class="yes">✓</span> 24 voices plus narrator</td><td><span class="no">Not on iOS yet</span> system voices only</td></tr>
-      <tr><td>Pitch and speed</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span> Sliders 0.50–2.00</td></tr>
-      <tr><td>Hear it / Test voice</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-      <tr><td>Rename a cast member</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-      <tr><td>Merge different spellings of the same person</td><td><span class="yes">✓</span> <b>Same person as…</b> and suggestions</td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Delete an unused cast member / add a person</td><td><span class="yes">✓</span> Delete from menu; add via “Someone new”</td><td><span class="part">Partly</span> <b>+ Add a person</b>; no delete</td></tr>
-      <tr><td>Choose the practising part</td><td><span class="yes">✓</span> One or more parts</td><td><span class="yes">✓</span> One part at a time</td></tr>
-      <tr><td>Shared lines (“ALL”, “TOM and KATE”)</td><td><span class="yes">✓</span> included for each person</td><td><span class="yes">✓</span> included for each person</td></tr>
-
-      <tr><td colspan="3" style="background:#f1eef7;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#5e596b">Reading and rehearsal</td></tr>
-      <tr><td>Whole-script Read screen with jump bar</td><td><span class="yes">✓</span> Section / My lines jumps, highlighted lines, hidden lines, notices</td><td><span class="part">Partly</span> script view shows everything; no jump bar</td></tr>
-      <tr><td>Line menu while reading</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span> tap a line</td></tr>
-      <tr><td>Line menu and Script button during rehearsal</td><td><span class="yes">✓</span></td><td><span class="no">Not on iOS yet</span></td></tr>
-      <tr><td>Listen and correct</td><td><span class="yes">✓</span> on-device speech recognition</td><td><span class="yes">✓</span> system speech recognition; automatic fallback to self-marking</td></tr>
-      <tr><td>Run through with Quick / Steady / Slow / Until I tap</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span> (shown as “Till I tap”)</td></tr>
-      <tr><td>Mark it yourself</td><td><span class="yes">✓</span> Got it / Not quite, speaks line after “Not quite”</td><td><span class="yes">✓</span> I said it right / Not quite, speaks line after “Not quite”</td></tr>
-      <tr><td>Strictness, words shown, patience, cues only, read directions</td><td><span class="yes">✓</span> patience slider 2–12 s</td><td><span class="yes">✓</span> patience number box 1–30 s</td></tr>
-      <tr><td>Choose scenes; Tricky lines only</td><td><span class="yes">✓</span> last scenes remembered per play</td><td><span class="no">Not on iOS yet</span> rehearses the whole play</td></tr>
-      <tr><td>Wait for voices to be ready</td><td><span class="yes">✓</span> wait, start now anyway, or cancel</td><td><span class="no">Not on iOS yet</span> starts immediately</td></tr>
-      <tr><td>Microphone permission handling</td><td><span class="yes">✓</span> denied → switches to Mark it yourself</td><td><span class="yes">✓</span> system permission; failure falls back to marking yourself</td></tr>
-      <tr><td>Prompt, overrule (“I said it right”), pause, back, skip, jump</td><td><span class="yes">✓</span> Prompt, I said it right, Pause/Carry on, Back a line, Skip, jump bar</td><td><span class="part">Partly</span> Help me / More help, I said it right, Prompt, Back, Skip, Pause/Resume; no jump bar</td></tr>
-      <tr><td>Run-through controls</td><td><span class="yes">✓</span> Next, Hear the line, Pause</td><td><span class="yes">✓</span> Done ▶ / I said it ▶, Prompt, Pause</td></tr>
-      <tr><td>Summary: per-line corrections</td><td><span class="yes">✓</span> what you said, what was missed, prompts</td><td><span class="no">Not on iOS yet</span> totals only</td></tr>
-      <tr><td>Summary: Practise these / Start again</td><td><span class="yes">✓</span></td><td><span class="part">Partly</span> Practise again / Back to script; no “Practise these”</td></tr>
-
-      <tr><td colspan="3" style="background:#f1eef7;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#5e596b">Progress and settings</td></tr>
-      <tr><td>Known threshold 1–10, applied to all plays</td><td><span class="yes">✓</span> Settings − / +</td><td><span class="yes">✓</span> Settings number box</td></tr>
-      <tr><td>Progress for a chosen part (selector)</td><td><span class="yes">✓</span> any part</td><td><span class="part">Partly</span> current practising part only</td></tr>
-      <tr><td>Section status, bar and known/learning counts</td><td><span class="yes">✓</span> plus not-tried count and last-practised date</td><td><span class="yes">✓</span> known / learning / total lines; no date</td></tr>
-      <tr><td>Tricky lines list</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span> up to 20</td></tr>
-      <tr><td>Practise tricky lines in one tap</td><td><span class="yes">✓</span> <b>Practise these</b></td><td><span class="no">Not on iOS yet</span></td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="ios">
-  <h2><span class="chapno">Chapter 12</span>Not on iOS yet — and what to do instead</h2>
-  <p class="intro">The iOS app is honest about being a work in progress. Everything below works on Android but is not implemented on iOS yet. For each gap there is usually a simple way to get the same result on an iPhone or iPad.</p>
-
-  <div class="warn"><b>Please note.</b> Features marked “not on iOS yet” are absent from the iOS interface, not merely hidden. In particular, iOS has no music or backing-track playback at all (even though the “Play backing music” switch is shown), and no bundled Kokoro voices or line recordings.</div>
-
-  <table>
-    <thead><tr><th style="width:22%">Area</th><th style="width:39%">Not on iOS yet</th><th>What to do instead</th></tr></thead>
-    <tbody>
-      <tr><td><b>Voices</b></td><td>24 bundled Kokoro voices and narrator; voice-readiness waiting; merging similar spellings; deleting cast members</td><td>Pick the best installed English voice on Cast and adjust Pitch and Speed; use <b>Test voice</b>. Rename a wrongly split character with <b>Rename</b>, then edit any lines still assigned to the other spelling.</td></tr>
-      <tr><td><b>Recordings</b></td><td>Record / Re-record / Play / Remove a line</td><td>None on the phone. If you need a recorded cue, prepare it on Android and export the play; the recording travels in the file (though iOS will not play it yet).</td></tr>
-      <tr><td><b>Music and timing</b></td><td>Adding MP3 or YouTube, playback and ducking, karaoke highlight, following the song, Time words editor</td><td>Imported music markers and sung-with-music lines pause rehearsal with <b>Next ▶</b>, so you can play the track on another device and tap Next as each part starts. Spoken lines between songs are rehearsed normally. Use Android for timed karaoke.</td></tr>
-      <tr><td><b>Importing pages</b></td><td>Choose photos; choose pages from a PDF</td><td>Scan the pages with the camera, or paste/type the text (<b>Paste or type a page</b>). Scanning works best in good light with the page flat.</td></tr>
-      <tr><td><b>Checking pages</b></td><td>Side-by-side photo with pinch-zoom; Rescan; Replace with a photo; Read again; Set page number; Read unchecked pages again</td><td>Read the text in the script view and correct lines by tapping them; mark the page ready from <b>Page…</b> or mark all pages ready with <b>More… → Check page statuses</b>. Without page numbers, missing-page warnings rely on the numbers recognised from the scan.</td></tr>
-      <tr><td><b>Rearranging</b></td><td>Drag handles, Move up/down, Add page before/after, Add section before/after, Join to section above, suggested section splits</td><td>Add sections and pages in the order you want them (new sections and pages are added at the end), or use <b>Start a new section here</b> on Android first and export the play to iOS. A round trip through Android can reorder pages and sections; the file format is shared.</td></tr>
-      <tr><td><b>“ALL” lines</b></td><td>Who’s in this scene</td><td>Shared lines for “ALL” or “TOM and KATE” are included for each person automatically; only the fine-tuning of who is in a scene is missing.</td></tr>
-      <tr><td><b>Rehearsal setup</b></td><td>Choosing scenes; Tricky lines only; waiting for voices to be ready</td><td>Rehearsal runs the whole play (or from a chosen line). To focus on part of the play, use <b>Practise from here</b> on the first line you want, and <b>Skip ▶</b> to move past anything you do not want. Keep rehearsals short by starting from a line.</td></tr>
-      <tr><td><b>During rehearsal</b></td><td>Section / My lines jump bar; Script button and line menu during rehearsal; karaoke/following; scrolling list of upcoming lines</td><td>Use <b>◀ Back</b>, <b>Skip ▶</b> and <b>Prompt</b>; leave rehearsal to edit a line, then use <b>Practise from here</b> to resume from it.</td></tr>
-      <tr><td><b>Summary and progress</b></td><td>Per-line corrections, “Practise these”, part selector on Progress, last-practised date, not-tried count</td><td>Check <b>Tricky lines</b> on Progress and tap lines in the script to use <b>Practise from here</b>. Change the practising part on the script screen or Cast to see another part’s progress.</td></tr>
-      <tr><td><b>Backups</b></td><td>Choosing whether to include the practising part and progress; renaming a play</td><td>Exports always include the practising part and progress — keep them private if that matters. Play names cannot be changed on iOS yet; the name is only used for the title and export file name.</td></tr>
-    </tbody>
-  </table>
-
-  <div class="tip"><b>A good cross-platform workflow.</b> Prepare the script on Android if you have an Android device (scan/photos/PDF, fix pages, reorder, merge cast spellings, add music and timing), export it, and import it on iOS for rehearsing on the iPhone. Rehearsal, progress and tricky lines work on both; just expect iOS to use its own system voices and to pause at music markers.</div>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="privacy">
-  <h2><span class="chapno">Chapter 13</span>Privacy and your data</h2>
-  <p class="intro">RehearseMyPart is built to keep your script and your practice on your phone. There is no account to create and nothing to sync.</p>
-
-  <div class="cols">
-    <div class="panel">
-      <h4>Stays on your device</h4>
-      <ul>
-        <li>Plays, sections, pages and lines, including your corrections and notes.</li>
-        <li>Page photos, line recordings, imported audio and music timings.</li>
-        <li>Cast, voice choices, and the cache of prepared voice lines (Android).</li>
-        <li>Practice history, progress and tricky lines.</li>
-        <li>Exported <code>.scriptmeister</code> files — until you choose to share them.</li>
-      </ul>
+<section class="guide-home-section soft" aria-labelledby="availability-title">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:6px;">
+      <p class="eyebrow">Android &amp; iPhone</p>
+      <h2 id="availability-title">Coming soon to both app stores.</h2>
+      <p class="section-lede">Both apps include the full rehearsal toolkit. Voices come from bundled character voices on Android and the installed English voices on iPhone.</p>
     </div>
-    <div class="panel">
-      <h4>When the internet is used</h4>
-      <ul>
-        <li><b>Android YouTube videos.</b> A song added as a YouTube link streams each time it is played, so it needs a connection.</li>
-        <li><b>Android scanning and listening.</b> The page scanner and speech recognition are provided by Android and Google Play services; the British English speech pack may need a one-off download.</li>
-        <li><b>iOS voices and listening.</b> Speech synthesis and recognition are provided by iOS; depending on your device and settings, recognition may be handled on device or by Apple’s servers.</li>
-        <li><b>No tracking in the text reader.</b> Google’s usage reporting in the text reader used for checking pages has been removed.</li>
-      </ul>
+    <div class="availability-grid">
+      <article class="availability-card">
+        <h3>Android</h3>
+        <p class="status">Coming soon to Google Play</p>
+        <ul class="ticks">
+          <li>Camera, photo, PDF and typed page import</li>
+          <li>24 bundled character voices plus a narrator, pitch and speed, and line recordings</li>
+          <li>MP3 and YouTube backing tracks with timed lyrics and karaoke highlighting</li>
+          <li>All three rehearsal modes, scene selection and tricky-line practice</li>
+          <li>Progress by part, word-by-word summaries and <code>.rehearsemypart</code> backups</li>
+        </ul>
+        <p>The full rehearsal toolkit, built for phones and tablets.</p>
+      </article>
+      <article class="availability-card">
+        <h3>iPhone</h3>
+        <p class="status">Coming soon to the App Store</p>
+        <ul class="ticks">
+          <li>Scripts, sections, pages and line editing</li>
+          <li>Camera, photo, PDF and typed page import</li>
+          <li>Installed English voices with pitch and speed, plus line recordings</li>
+          <li>MP3 and YouTube backing tracks with timed lyrics and karaoke highlighting</li>
+          <li>All three rehearsal modes, scene selection, tricky-line practice, progress and summaries</li>
+          <li>Backups in the same <code>.rehearsemypart</code> format</li>
+        </ul>
+        <p>The full rehearsal toolkit, using your iPhone’s installed voices. <a href="help.html">See availability →</a></p>
+      </article>
     </div>
-  </div>
-
-  <h4>Permissions the apps ask for</h4>
-  <table>
-    <thead><tr><th>Permission</th><th>Why</th></tr></thead>
-    <tbody>
-      <tr><td><b>Camera</b></td><td>Scanning pages (Android ML Kit scanner, iOS camera scanner).</td></tr>
-      <tr><td><b>Microphone / Speech recognition</b></td><td>Listen and correct; recording a line on Android. Android asks for the microphone when you start a Listen rehearsal or first record; if you decline, rehearsal switches to Mark it yourself. On iOS the system asks for microphone and speech-recognition access the first time they are needed; if listening fails, rehearsal falls back to marking yourself.</td></tr>
-      <tr><td><b>Internet</b></td><td>YouTube playback on Android, Play services for scanning and speech, and speech-language downloads.</td></tr>
-    </tbody>
-  </table>
-
-  <h4>Deleting things</h4>
-  <ul>
-    <li><b>Delete a play</b> removes its pages, lines, recordings, music, cast changes and progress. On Android it is in the play card’s <b>⋮</b> menu; on iOS it is the red <b>Delete</b> button on the card. Both ask for confirmation.</li>
-    <li><b>Delete a line, page or section</b> from its own menu. Removing a page removes its lines and their practice history.</li>
-    <li><b>Remove a recording</b> with <b>Remove</b> in the line editor (Android). <b>Clear</b> on the Time words screen removes timings for a song.</li>
-    <li><b>Prepared voices</b> on Android are only a cache; the app deletes the least recently used sounds when the cache exceeds about 500 MB.</li>
-  </ul>
-
-  <div class="note"><b>Sharing backups.</b> A <code>.scriptmeister</code> file contains the script text and media. On Android, leave <b>Include who’s being practised, and progress</b> unticked if you want to share the script without your own part and practice history. On iOS, exports always include them, so share files only with people you trust.</div>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="faq">
-  <h2><span class="chapno">Chapter 14</span>Troubleshooting and FAQ</h2>
-  <p class="intro">Answers to the things people ask most often, for both platforms.</p>
-
-  <details open>
-    <summary>A scanned page says “Needs checking” — do I have to check every page?</summary>
-    <div class="a">Text recognition is never perfect, so every scanned page starts as <b>Needs checking</b>. On Android open the page, compare the text with the photo (pinch to zoom) and correct any lines; then tap <b>Looks right, next page</b> to jump straight to the next unchecked page. On iOS read through the page in the script, fix any lines by tapping them, then choose <b>Page… → Mark as ready</b>, or mark every page ready with <b>More… → Check page statuses</b>. You can rehearse with unchecked pages — the app only warns you.</div>
-  </details>
-
-  <details>
-    <summary>Why does it say “Pages 5 to 6 seem to be missing”?</summary>
-    <div class="a">RehearseMyPart reads the printed page numbers from each scan and warns when the numbers jump inside a section. Either add the missing pages, or the recognised number is wrong: on Android use <b>Set page number</b> in the page’s <b>⋮</b> menu (enter 0 if the page has no printed number). On iOS the number comes from the scan; you can ignore the warning if the script really is complete. Out-of-order numbers give “Page 8 comes after page 5. Is the order right?” instead.</div>
-  </details>
-
-  <details>
-    <summary>Android: rehearsal is slow at first, or says “The voices aren’t ready yet”</summary>
-    <div class="a">The bundled Kokoro voices are generated on the phone. Rehearsal setup starts preparing the lines you will need in the background; the first time you rehearse a scene this can take a while. Choose <b>Start when they’re ready</b> and keep the app open — practice starts by itself when the lines are done, and prepared lines are kept for next time. <b>Start now anyway</b> works, but expect pauses between lines while the remaining voices are made.</div>
-  </details>
-
-  <details>
-    <summary>Android: “British English speech recognition needs a one-off download”</summary>
-    <div class="a">Listen and correct uses the phone’s on-device English speech recognition. If the British English pack is not installed, the Rehearse screen shows a notice with a <b>Download</b> button; tap it, wait for the download to finish and try again. If the device says it cannot recognise British English speech at all, choose <b>Mark it yourself</b> or <b>Run through</b> instead.</div>
-  </details>
-
-  <details>
-    <summary>The app misheard me — can I tell it I was right?</summary>
-    <div class="a">Yes. While it is listening, or after it has shown a correction, tap <b>I said it right</b>. The line is counted as right and rehearsal moves on. You can also choose a more forgiving strictness (<b>Got the gist</b> or <b>Nearly right</b>), or tap <b>Prompt</b> / <b>Help me</b> to hear the next words.</div>
-  </details>
-
-  <details>
-    <summary>iOS: listening stopped working and it now asks me to mark each line</summary>
-    <div class="a">When iOS speech recognition returns an error (for example no permission, no speech detected service, or a busy recogniser), the app shows “Listening is unavailable, so mark this line yourself.” and continues in mark-yourself mode for the rest of the run: tap <b>I said it right</b> or <b>Not quite</b> after each of your lines. Check iOS Settings → Privacy &amp; Security → Speech Recognition and Microphone for RehearseMyPart, and make sure Siri &amp; Dictation / keyboard dictation are available. Then start the rehearsal again to retry listening. <b>Mark it yourself</b> is always available as a mode of its own.</div>
-  </details>
-
-  <details>
-    <summary>Android: I denied the microphone — how do I get Listen and correct back?</summary>
-    <div class="a">A denied microphone simply switches that rehearsal to <b>Mark it yourself</b>. To use listening again, allow the microphone for RehearseMyPart in Android’s Settings → Apps → RehearseMyPart → Permissions, then start a Listen and correct rehearsal.</div>
-  </details>
-
-  <details>
-    <summary>iOS: I ticked “Play backing music” but nothing plays</summary>
-    <div class="a">Music playback is not on iOS yet. If the play was imported from Android, its music lines and sung-with-music lines still appear and pause rehearsal with a <b>Next ▶</b> button so you can play the track on another device and tap along. <b>Skip songs without backing music</b> does work: sung lines outside a music block are skipped.</div>
-  </details>
-
-  <details>
-    <summary>Android: my exported backup doesn’t have my progress on another phone</summary>
-    <div class="a">In the export dialog, tick <b>Include who’s being practised, and progress</b> before choosing where to save. Single-play exports leave it unticked by default; <b>Settings → Back up all plays</b> ticks it by default. On iOS there is no checkbox — exports always include both.</div>
-  </details>
-
-  <details>
-    <summary>I imported a play from another phone and the voices or music are different</summary>
-    <div class="a">Android and iOS use different voice systems: Android’s bundled Kokoro voices do not exist on iOS, and iOS system voices do not exist on Android. After importing, open <b>Cast</b> and choose voices again. Recordings and music files travel inside the file, but iOS cannot play them yet; music lines still show as markers. Progress, tricky lines, notes and edits are kept.</div>
-  </details>
-
-  <details>
-    <summary>How do I find a file exported on iOS?</summary>
-    <div class="a">Exports are saved in the app’s Documents folder. Open the Files app → <b>On My iPhone</b> (or <b>On My iPad</b>) → <b>RehearseMyPart</b>. From there you can share or move the <code>.scriptmeister</code> file. To import one, you can also copy it into that folder and choose <b>Import a show file → From the app’s Documents folder</b>.</div>
-  </details>
-
-  <details>
-    <summary>Can I use RehearseMyPart offline?</summary>
-    <div class="a">On Android, your scripts, notes, photos, recordings, bundled voices, MP3 songs and their timings all work without a connection. YouTube songs need internet each time they play, and the page scanner and speech recognition are provided by Google Play services (the speech pack can be downloaded for offline use). On iOS, scripts, voices, editing and rehearsal work on the device; speech recognition may use Apple’s servers depending on your device and settings, and there is no music playback yet.</div>
-  </details>
-
-  <details>
-    <summary>How do I merge two spellings of a character (Android), or fix one (iOS)?</summary>
-    <div class="a">On Android open <b>Cast</b>. If the app spots similar names it asks “Are ‘KAT’ and ‘KATHERINE’ the same person?” — tap <b>Yes, use KATHERINE</b>. Otherwise open <b>⋮ → Same person as…</b> on the spelling you want to absorb and pick the main name. On iOS there is no merge yet: use <b>Rename</b> on the cast card and edit any lines that still use the other spelling (tap the line → <b>Edit words or speaker</b>).</div>
-  </details>
-
-  <details>
-    <summary>Why does a line keep showing up as tricky even when I get it right?</summary>
-    <div class="a">“Tricky” is based on the most recent attempt: a line stays tricky until its latest attempt is correct with no prompt. Lines also only count as “known” after the set number of clean tries in a row (default 2), so keep rehearsing — and use <b>Practise these</b> on Android (or <b>Practise from here</b> on iOS) to target them. Sung lines with music never count towards progress.</div>
-  </details>
-</section>
-
-<!-- ===================================================================== -->
-<section class="chapter" id="screenshots">
-  <h2><span class="chapno">Chapter 15</span>About the screenshots</h2>
-  <p class="intro">Every picture in this guide is a real screen of the app drawn or captured with the same fictional demo play, <em>The Lighthouse</em>, then annotated with numbered callouts.</p>
-
-  <h3>How the images were made</h3>
-  <table>
-    <thead><tr><th>Platform</th><th>Source</th><th>How to regenerate</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><b>Android</b></td>
-        <td>Drawn from the real Compose screens by <code>app/src/test/java/uk/co/rnwood/scriptmeister/ScreenTest.kt</code> using Robolectric (411 × 891 dp at xhdpi = 822 × 1782 px). No device frame or status bar is included.</td>
-        <td><code>gradlew testDebugUnitTest --tests "uk.co.rnwood.scriptmeister.ScreenTest"</code> writes PNGs to <code>app/build/screenshots</code>. The line editor, Add music and Run-through setup screenshots are produced by the same test class.</td>
-      </tr>
-      <tr>
-        <td><b>iOS</b></td>
-        <td>Captured from the iOS demo build running the web UI at 430 × 932 CSS points @2× (860 × 1864 px), with the same demo play. Raw captures are kept in <code>docs/guide/images/ios/raw</code>.</td>
-        <td>Re-capture the screens from the iOS build, replace the files in <code>docs/guide/images/ios/raw</code>, then re-run the annotation script.</td>
-      </tr>
-      <tr>
-        <td><b>Annotations</b></td>
-        <td>Numbered blue badges and rounded highlight boxes drawn with Pillow 13 by <code>docs/guide/tools/annotate.py</code>. Callout positions for every figure are listed at the top of that script.</td>
-        <td><code>python docs/guide/tools/annotate.py</code> rewrites <code>docs/guide/images/android</code> and <code>docs/guide/images/ios</code> and updates <code>images/manifest.json</code>.</td>
-      </tr>
-      <tr>
-        <td><b>This document</b></td>
-        <td><code>docs/guide/index.html</code> is a single self-contained page (inline CSS, local images).</td>
-        <td>Open it in a browser, or render <code>docs/guide/RehearseMyPart-User-Guide.pdf</code> with <code>python docs/guide/tools/render_pdf.py</code> (Playwright Chromium).</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div class="note"><b>Credits.</b> All app screens, icons, layout and demo script text shown in the screenshots were created for the RehearseMyPart project. The demo play <em>The Lighthouse</em>, its characters and “Lamp song” are fictional and written only for testing and documentation. The annotations, guide text and PDF were generated for this repository.</div>
-
-  <h3>Figure index</h3>
-  <div class="cols">
-    <div class="panel android">
-      <h4><span class="dot android"></span>Android figures (A1–A26)</h4>
-      <ul class="small">
-        <li><a href="#fig-a-library">A1</a> Library · <a href="#fig-a-export">A2</a> Export dialog</li>
-        <li><a href="#fig-a-script">A3</a> Play screen · <a href="#fig-a-add-page">A4</a> Add pages dialog</li>
-        <li><a href="#fig-a-section-menu">A5</a> Section menu · <a href="#fig-a-page-menu">A6</a> Page menu</li>
-        <li><a href="#fig-a-check">A7</a> Check page · <a href="#fig-a-line-editor">A8</a> Edit line</li>
-        <li><a href="#fig-a-line-menu">A9</a> Line menu · <a href="#fig-a-check-music">A10</a> Page with a song</li>
-        <li><a href="#fig-a-add-music">A11</a> Add music · <a href="#fig-a-timing">A12</a> Time words</li>
-        <li><a href="#fig-a-cast">A13</a> Cast · <a href="#fig-a-parts">A14</a> Who are you practising?</li>
-        <li><a href="#fig-a-read">A15</a> Read · <a href="#fig-a-read-music">A16</a> Read with a song</li>
-        <li><a href="#fig-a-setup">A17</a> Rehearse setup · <a href="#fig-a-setup-options">A18</a> Listening options · <a href="#fig-a-setup-run">A19</a> Run through</li>
-        <li><a href="#fig-a-voices">A20</a> Voices not ready · <a href="#fig-a-rehearsal">A21</a> Rehearsing</li>
-        <li><a href="#fig-a-singing">A22</a> Singing · <a href="#fig-a-following">A23</a> Following the song</li>
-        <li><a href="#fig-a-summary">A24</a> Summary · <a href="#fig-a-progress">A25</a> Progress · <a href="#fig-a-settings">A26</a> Settings</li>
-      </ul>
-    </div>
-    <div class="panel ios">
-      <h4><span class="dot ios"></span>iOS figures (I1–I16)</h4>
-      <ul class="small">
-        <li><a href="#fig-i-library">I1</a> Library · <a href="#fig-i-add-play">I2</a> Add a play · <a href="#fig-i-import">I3</a> Import a show</li>
-        <li><a href="#fig-i-settings">I4</a> Settings</li>
-        <li><a href="#fig-i-script">I5</a> Script view · <a href="#fig-i-section-menu">I6</a> Section menu</li>
-        <li><a href="#fig-i-more">I7</a> More options · <a href="#fig-i-page-menu">I8</a> Page options</li>
-        <li><a href="#fig-i-line-menu">I9</a> Line options · <a href="#fig-i-line-editor">I10</a> Edit line</li>
-        <li><a href="#fig-i-cast">I11</a> Cast · <a href="#fig-i-rehearse-setup">I12</a> Rehearse setup</li>
-        <li><a href="#fig-i-rehearsal">I13</a> Practising (listening) · <a href="#fig-i-rehearsal-mark">I14</a> Practising (mark yourself)</li>
-        <li><a href="#fig-i-progress">I15</a> Progress · <a href="#fig-i-summary">I16</a> Summary</li>
-      </ul>
-    </div>
+    <p class="small-note" style="margin-top:20px;">The App Store and Google Play buttons on the <a href="../index.html">main site</a> show a “Coming soon” note until the listings are live.</p>
   </div>
 </section>
 
 </main>
-
-<footer class="doc">
-  <p>RehearseMyPart User Guide · Android &amp; iOS · Screenshots use the fictional demo play “The Lighthouse”. Annotated images and this document were generated from the repository at <code>docs/guide</code>.</p>
+  <footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="https://rnwood.co.uk" aria-label="rnwood.co.uk">
+        <img src="../assets/rnwood-logo.png" alt="rnwood.co.uk" width="230" height="40">
+      </a>
+      <p>RehearseMyPart is made by rnwood.co.uk. A private, on-device rehearsal partner for actors, built with care for phones and tablets.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#how-it-works">How it works</a>
+      <a href="../index.html#platforms">Android &amp; iPhone</a>
+      <a href="../index.html#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>User guide</h4>
+      <a href="index.html">Guide home</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="rehearsing.html">Rehearsing</a>
+      <a href="help.html">Help &amp; availability</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="https://github.com/rnwood/RehearseMyPart" rel="noopener">This site on GitHub</a>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <span>© 2026 rnwood.co.uk · RehearseMyPart</span>
+    <span>Android &amp; iPhone · coming soon</span>
+  </div>
 </footer>
 </body>
 </html>
