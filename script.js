@@ -5,13 +5,13 @@
   if (!dialog) return;
 
   const messages = {
-    'App Store': 'RehearseMyPart for iPhone isn’t in the App Store yet. We’re finishing the app — check back soon for the launch link.',
-    'Google Play': 'RehearseMyPart for Android isn’t on Google Play yet. We’re putting the finishing touches on it — check back soon for the launch link.'
+    'App Store': 'RehearseMyPart isn’t in the App Store yet, but it’s nearly ready. Check back soon!',
+    'Google Play': 'RehearseMyPart isn’t on Google Play yet, but it’s nearly ready. Check back soon!'
   };
 
   function showComingSoon(store) {
     title.textContent = 'Coming soon';
-    text.textContent = messages[store] || 'RehearseMyPart isn’t available in the app stores yet. Check back soon!';
+    text.textContent = messages[store] || 'RehearseMyPart isn’t in the app stores yet, but it’s nearly ready. Check back soon!';
     if (typeof dialog.showModal === 'function') {
       if (!dialog.open) dialog.showModal();
     } else {

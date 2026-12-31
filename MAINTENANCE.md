@@ -12,14 +12,14 @@ This public repository is the single source of truth for the RehearseMyPart mark
 | `docs/index.html` | User guide home / overview |
 | `docs/getting-started.html` | First-run tour, demo play, practice library, adding/importing a play, backups, cast packs and moving phones |
 | `docs/scripts.html` | Script & pages: add/check pages, import formats, sections, page tools, editing lines, search/find-replace/jump and line-classification notes |
-| `docs/cast.html` | Cast, parts, voices, styles, pronunciation dictionary and coach notes |
-| `docs/music.html` | Music, lyrics and timing |
+| `docs/cast.html` | Cast, parts, choosing and downloading voices, accents, expression, styles, pronunciation dictionary and coach notes |
+| `docs/music.html` | Music, what to do with songs (sing, speak or skip) and timing |
 | `docs/reading.html` | Reading the script and teleprompter |
-| `docs/rehearsing.html` | Rehearsal setup, five modes, cue beep, loop/range, background playback, controls, prompts, singing and self-tape |
-| `docs/progress.html` | Progress, trends, daily goal and streak, summaries, settings, display/accessibility, languages, privacy and deleting data |
+| `docs/rehearsing.html` | Rehearsal setup, five modes, getting voices ready, live marking, cue beep, loop/range, background playback, controls, prompts, singing and self-tape |
+| `docs/progress.html` | Progress, trends, daily goal and streak, summaries, settings, display/accessibility, privacy and deleting data |
 | `docs/help.html` | Single detailed Android/iPhone availability summary, voice differences + troubleshooting FAQ |
 | `docs/guide.css` | Guide layout, sidebar, shared figure cards and responsive rules |
-| `docs/images/ios/` | Final shared annotated screenshots used by the guide (24; Android and iPhone share the same web UI) |
+| `docs/images/ios/` | Final shared annotated screenshots used by the guide (26; Android and iPhone share the same web UI) |
 | `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll` | Static hosting support |
 
 There is **no PDF guide** and no PDF download link. Do not add one.
@@ -36,14 +36,14 @@ There is **no PDF guide** and no PDF download link. Do not add one.
 
 1. **Explain each feature once.** Each feature has one home chapter; avoid repeating the same instructions in multiple pages.
 2. **Use one shared screenshot set.** Android and iPhone share the same web UI layout, so use `.figure-single` cards (`.figure-card`) and the shared annotated set under `docs/images/ios/`. Every annotated screenshot should be used once.
-3. **One availability summary.** Keep the detailed Android/iPhone availability picture on `docs/help.html`. Feature pages may say “Available on Android”/“On both platforms” briefly, but avoid repeated “Not on iOS yet” badges or tables. iOS is kept equivalent to Android; document only genuine platform differences (e.g. Android’s 24 bundled character voices plus installed phone voices vs iPhone using the voices installed on the device, and the platform services used for scanning and speech). Android voices are spoken on demand; do not describe a voice-preparation/readiness dialog or “prepared voice lines”.
+3. **One availability summary.** Keep the detailed Android/iPhone availability picture on `docs/help.html`. Feature pages may say “Available on Android”/“On both platforms” briefly, but avoid repeated “Not on iOS yet” badges or tables. iOS is kept equivalent to Android, with the same built-in voices; document only genuine platform differences (where extra voices download from, iPhones with 2 GB of memory having only installed voices, and the platform services used for scanning and speech). Say “dozens of voices” rather than a number, as some may be dropped.
 4. **Demo content only.** All screenshots and examples use the fictional musical “The Lighthouse” (TOM, KATHERINE, “Lamp song”). Never publish licensed show scripts, lyrics or media.
-5. **Callouts must match.** Every numbered blue badge on an annotated screenshot needs a matching numbered legend item; rewrite legends in customer language when the app UI changes. The published screenshots are pre-P0 annotated captures of the shared interface; refresh them from the app repo's annotated set when newer captures are available, and drop any obsolete figure and its image so no orphan files remain.
+5. **Callouts must match.** Every numbered blue badge on an annotated screenshot needs a matching numbered legend item; rewrite legends in customer language when the app UI changes. Drop any obsolete figure and its image so no orphan files remain.
 
 ## When the app changes
 
 1. Update the app on both Android and iOS (see the private app repo's `MAINTENANCE.md`).
-2. Update affected screenshots in the app repo (the shared annotated set under `docs/guide/images` and raw iOS captures), then copy the final annotated screenshots into this repo's `docs/images/ios/`. Do not publish raw captures or the manifest.
+2. Retake the screenshots with `docs/guide/tools/capture.py` in the app repo, then copy the numbered ones into this repo's `docs/images/ios/`, and the plain cast, library, progress, rehearsal, script and summary ones to `assets/screenshots/ios-*.png`. Do not publish the manifest.
 3. Update the guide copy in `docs/*.html` (and `guide.css` if layout changes). Keep figure cards, legends, sidebar and previous/next links consistent.
 4. Update `index.html` feature cards, platform cards, FAQ and docs section; update `privacy.html` if permissions/data handling change.
 5. Update `sitemap.xml` if pages are added/removed and keep `privacy.html` in step with permissions/data handling.

@@ -33,7 +33,7 @@ The user guide is a branded, multi-page guide under `docs/`:
 - `docs/music.html` — music, lyrics and timing
 - `docs/reading.html` — reading the script and teleprompter
 - `docs/rehearsing.html` — the five rehearsal modes, cue beep, loop/range, background playback, controls and self-tape
-- `docs/progress.html` — progress, trends, daily goal and streak, settings, display/accessibility, languages and privacy
+- `docs/progress.html` — progress, trends, daily goal and streak, settings, display/accessibility and privacy
 - `docs/help.html` — platform availability, voice differences, troubleshooting and FAQ
 
 There is no PDF guide. Every page uses the site header/footer branding, and one shared set of Android/iPhone screenshots is shown in single-column figure cards. Android and iPhone share the same web UI layout. Screenshots use the made-up demo musical "The Lighthouse"; no licensed show scripts or third-party show media are included in this repository.
