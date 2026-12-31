@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script src="../phone.js"></script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="guide.css">
 </head>
@@ -31,6 +32,10 @@
       <a href="../index.html#platforms">Platforms</a>
       <a href="index.html" aria-current="page">User guide</a>
     </nav>
+    <div class="phone-switch" role="group" aria-label="Show the app on">
+      <button type="button" data-phone-choice="android" aria-pressed="true">Android</button>
+      <button type="button" data-phone-choice="iphone" aria-pressed="false">iPhone</button>
+    </div>
     <a class="nav-cta" href="../index.html">Back to site</a>
   </div>
 </header>
@@ -55,19 +60,19 @@
     </div>
     <div class="home-preview-grid">
       <figure class="home-preview">
-        <div class="mini-phone"><img src="../assets/screenshots/ios-library.png" alt="Library screen for The Lighthouse"></div>
+        <div class="mini-phone"><img class="on-android" src="../assets/screenshots/android-library.png" alt="Library screen for The Lighthouse" width="860" height="1864"><img class="on-iphone" src="../assets/screenshots/ios-library.png" alt="Library screen for The Lighthouse" width="860" height="1864"></div>
         <figcaption>Library</figcaption>
       </figure>
       <figure class="home-preview">
-        <div class="mini-phone"><img src="../assets/screenshots/ios-cast.png" alt="Cast screen for The Lighthouse"></div>
+        <div class="mini-phone"><img class="on-android" src="../assets/screenshots/android-cast.png" alt="Cast screen for The Lighthouse" width="860" height="2080"><img class="on-iphone" src="../assets/screenshots/ios-cast.png" alt="Cast screen for The Lighthouse" width="860" height="2080"></div>
         <figcaption>Cast</figcaption>
       </figure>
       <figure class="home-preview">
-        <div class="mini-phone"><img src="../assets/screenshots/ios-script.png" alt="Script view for The Lighthouse"></div>
+        <div class="mini-phone"><img class="on-android" src="../assets/screenshots/android-script.png" alt="Script view for The Lighthouse" width="860" height="1864"><img class="on-iphone" src="../assets/screenshots/ios-script.png" alt="Script view for The Lighthouse" width="860" height="1864"></div>
         <figcaption>Script view</figcaption>
       </figure>
       <figure class="home-preview">
-        <div class="mini-phone"><img src="../assets/screenshots/ios-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken"></div>
+        <div class="mini-phone"><img class="on-android" src="../assets/screenshots/android-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken" width="860" height="1864"><img class="on-iphone" src="../assets/screenshots/ios-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken" width="860" height="1864"></div>
         <figcaption>Rehearsing</figcaption>
       </figure>
     </div>

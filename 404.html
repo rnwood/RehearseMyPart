@@ -6,6 +6,7 @@
   <title>Page not found — RehearseMyPart</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <script src="phone.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,6 +15,10 @@
       <a class="brand" href="index.html" aria-label="RehearseMyPart home">
         <img src="assets/rehearsemypart-logo.png" alt="RehearseMyPart" width="280" height="42">
       </a>
+      <div class="phone-switch" role="group" aria-label="Show the app on">
+        <button type="button" data-phone-choice="android" aria-pressed="true">Android</button>
+        <button type="button" data-phone-choice="iphone" aria-pressed="false">iPhone</button>
+      </div>
       <a class="nav-cta" href="index.html">Back home</a>
     </div>
   </header>

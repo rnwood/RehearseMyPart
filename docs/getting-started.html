@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script src="../phone.js"></script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="guide.css">
 </head>
@@ -31,6 +32,10 @@
       <a href="../index.html#platforms">Platforms</a>
       <a href="index.html" aria-current="page">User guide</a>
     </nav>
+    <div class="phone-switch" role="group" aria-label="Show the app on">
+      <button type="button" data-phone-choice="android" aria-pressed="true">Android</button>
+      <button type="button" data-phone-choice="iphone" aria-pressed="false">iPhone</button>
+    </div>
     <a class="nav-cta" href="../index.html">Back to site</a>
   </div>
 </header>
@@ -64,12 +69,13 @@
 <div class="figure-single">
 <figure class="figure-card" id="fig-i_library">
   <div class="figure-head"><span class="figure-state">Library</span></div>
-  <a class="figure-shot" href="images/ios/library.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="images/ios/library.png" alt="Library screen with one play, The Lighthouse, and buttons to add a play, import, try the demo and open the practice library"></a>
+  <a class="figure-shot on-android" href="images/android/library.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/android/library.png" alt="Library screen with one play, The Lighthouse, and ways to add a play, import, try the demo and open the practice library" width="860" height="1864"></a>
+  <a class="figure-shot on-iphone" href="images/ios/library.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/ios/library.png" alt="Library screen with one play, The Lighthouse, and ways to add a play, import, try the demo and open the practice library" width="860" height="1864"></a>
   <p class="figure-caption">Your library.</p>
   <ol class="figure-legend">
-<li><span class="num">1</span><span><b>Settings.</b> Practice options, voices, display and backups.</span></li>
+<li><span class="num">1</span><span><b>Settings</b> (the gear). Practice options, voices, display and backups.</span></li>
 <li><span class="num">2</span><span><b>Play card.</b> Shows the title, its size and who you’re practising. Tap to open.</span></li>
-<li><span class="num">3</span><span><b>⋮ menu.</b> <b>Export</b> a backup, <b>Rename</b> the play or <b>Delete</b> it.</span></li>
+<li><span class="num">3</span><span><b class="menu-dots"><span class="on-android">⋮</span><span class="on-iphone">⋯</span> menu.</b> <b>Export</b> a backup, <b>Rename</b> the play or <b>Delete</b> it.</span></li>
 <li><span class="num">4</span><span><b>+ Add a play.</b> Start a new play.</span></li>
 <li><span class="num">5</span><span><b>Import.</b> Bring in a script file, a backup or a castmate’s recordings.</span></li>
 <li><span class="num">6</span><span><b>Try the demo.</b> A short play to explore.</span></li>
@@ -87,7 +93,8 @@
 <div class="figure-single">
 <figure class="figure-card" id="fig-i_add_play">
   <div class="figure-head"><span class="figure-state">Adding a play</span></div>
-  <a class="figure-shot" href="images/ios/add-play.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="images/ios/add-play.png" alt="Sheet for naming a new play"></a>
+  <a class="figure-shot on-android" href="images/android/add-play.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/android/add-play.png" alt="Box for naming a new play" width="860" height="1864"></a>
+  <a class="figure-shot on-iphone" href="images/ios/add-play.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/ios/add-play.png" alt="Box for naming a new play" width="860" height="1864"></a>
   <p class="figure-caption">Naming a new play.</p>
   <ol class="figure-legend">
 <li><span class="num">1</span><span><b>Name of the play.</b> Type the title here.</span></li>
@@ -105,8 +112,8 @@
 
 <h3 id="exporting-a-backup">Exporting a backup</h3>
 <ol class="guide-steps">
-  <li><strong>Choose what to export.</strong> Open the play’s <b>⋮</b> menu in your library and tap <b>Export</b>, or use <b>Settings → Back up all plays</b>.</li>
-  <li><strong>Decide about your progress.</strong> Tick <b>Include who’s being practised, and progress</b> to take your part and practice history with you. It starts unticked for a single play and ticked for a full backup.</li>
+  <li><strong>Choose what to export.</strong> Open the play’s <b class="menu-dots"><span class="on-android">⋮</span><span class="on-iphone">⋯</span></b> menu in your library and tap <b>Export</b>, or use <b>Settings → Back up all plays</b>.</li>
+  <li><strong>Decide about your progress.</strong> Turn on <b>Include who’s being practised, and progress</b> to take your part and practice history with you. It starts off for a single play and on for a full backup.</li>
   <li><strong>Save and share.</strong> Tap <b>Export</b>, then <b>Share</b> to send the file wherever you like. A copy stays in the app’s <b>Exports</b> folder.</li>
 </ol>
 
@@ -115,7 +122,8 @@
 <div class="figure-single">
 <figure class="figure-card" id="fig-i_import_menu">
   <div class="figure-head"><span class="figure-state">Importing a backup</span></div>
-  <a class="figure-shot" href="images/ios/import-menu.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="images/ios/import-menu.png" alt="Import sheet with options for a new play, restoring a backup and adding castmates’ recordings"></a>
+  <a class="figure-shot on-android" href="images/android/import-menu.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/android/import-menu.png" alt="Import sheet with options for a new play, restoring a backup and adding castmates’ recordings" width="860" height="1864"></a>
+  <a class="figure-shot on-iphone" href="images/ios/import-menu.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/ios/import-menu.png" alt="Import sheet with options for a new play, restoring a backup and adding castmates’ recordings" width="860" height="1864"></a>
   <p class="figure-caption">Everything you can import.</p>
   <ol class="figure-legend">
 <li><span class="num">1</span><span><b>New play from a script.</b> From a file, a scan, photos, a PDF or pasted text.</span></li>
@@ -129,7 +137,7 @@
 <h2 id="send-a-cast-pack-to-scene-partners">Send a cast pack to scene partners</h2>
 <p>Want to rehearse with your castmates’ real voices? A cast pack shares the script without your part or progress, so they can record their lines for you.</p>
 <ol class="guide-steps">
-  <li><strong>Send it.</strong> Open the play’s <b>⋮</b> menu, tap <b>Export</b>, then <b>Export cast pack</b>, and share the file.</li>
+  <li><strong>Send it.</strong> Open the play’s <b class="menu-dots"><span class="on-android">⋮</span><span class="on-iphone">⋯</span></b> menu, tap <b>Export</b>, then <b>Export cast pack</b>, and share the file.</li>
   <li><strong>Your partner records.</strong> They import the pack, tap a line to edit it and tap <b>Record</b>.</li>
   <li><strong>They send it back.</strong> They export the play and share it with you.</li>
   <li><strong>You merge it.</strong> Choose <b>Import → Merge recordings into existing play…</b> and pick their file. Only recordings are added; the rest of your play stays as it is.</li>

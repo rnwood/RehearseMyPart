@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script src="../phone.js"></script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="guide.css">
 </head>
@@ -31,6 +32,10 @@
       <a href="../index.html#platforms">Platforms</a>
       <a href="index.html" aria-current="page">User guide</a>
     </nav>
+    <div class="phone-switch" role="group" aria-label="Show the app on">
+      <button type="button" data-phone-choice="android" aria-pressed="true">Android</button>
+      <button type="button" data-phone-choice="iphone" aria-pressed="false">iPhone</button>
+    </div>
     <a class="nav-cta" href="../index.html">Back to site</a>
   </div>
 </header>
@@ -60,11 +65,12 @@
 <p class="intro">The cast list fills itself in from the names in your script. Pick the part you’re learning, tidy up any names and choose how everyone else should sound.</p>
 
 <h2 id="choose-who-you-are-practising">Choose who you are practising</h2>
-<p>Tap <b>Change</b> on the Practising card, or tick <b>Practise this part</b> on Cast. Playing more than one role? Tick them all.</p>
+<p>Tap <b>Change</b> on the Practising card, or turn on <b>Practise this part</b> on Cast. Playing more than one role? Choose them all.</p>
 <div class="figure-single">
 <figure class="figure-card" id="fig-i_parts">
   <div class="figure-head"><span class="figure-state">Choosing your part</span></div>
-  <a class="figure-shot" href="images/ios/parts.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="images/ios/parts.png" alt="Who are you practising screen with KATHERINE ticked and TOM unticked"></a>
+  <a class="figure-shot on-android" href="images/android/parts.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/android/parts.png" alt="Who are you practising screen with KATHERINE ticked and TOM unticked" width="860" height="1864"></a>
+  <a class="figure-shot on-iphone" href="images/ios/parts.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/ios/parts.png" alt="Who are you practising screen with KATHERINE ticked and TOM unticked" width="860" height="1864"></a>
   <p class="figure-caption">Choosing your part. Lines you share, such as “Tom and Kate” or “All”, are included.</p>
   <ol class="figure-legend">
 <li><span class="num">1</span><span><b>KATHERINE, ticked.</b> With a line count and progress by scene.</span></li>
@@ -73,19 +79,20 @@
   </ol>
 </figure>
 </div>
-<p>If the wrong people are saying “ALL” lines, open the section’s <b>⋮</b> menu and use <b>Who’s in this scene</b>.</p>
+<p>If the wrong people are saying “ALL” lines, open the section’s <b class="menu-dots"><span class="on-android">⋮</span><span class="on-iphone">⋯</span></b> menu and use <b>Who’s in this scene</b>.</p>
 
 <h2 id="cast-and-voices">Cast and voices</h2>
 <p>Tap <b>Cast</b> at the bottom of the play screen. The biggest parts come first.</p>
 <div class="figure-single">
 <figure class="figure-card" id="fig-i_cast">
   <div class="figure-head"><span class="figure-state">Cast</span></div>
-  <a class="figure-shot" href="images/ios/cast.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="images/ios/cast.png" alt="Cast screen with character cards, a voice button, Test voice, voice adjustments and Add a person"></a>
+  <a class="figure-shot on-android" href="images/android/cast.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/android/cast.png" alt="Cast screen with character cards, a voice button, Test voice, voice adjustments and Add a person" width="860" height="2080"></a>
+  <a class="figure-shot on-iphone" href="images/ios/cast.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/ios/cast.png" alt="Cast screen with character cards, a voice button, Test voice, voice adjustments and Add a person" width="860" height="2080"></a>
   <p class="figure-caption">The Cast screen.</p>
   <ol class="figure-legend">
 <li><span class="num">1</span><span><b>Notes.</b> Your <a href="#character-and-scene-coach-notes">character and scene notes</a>.</span></li>
-<li><span class="num">2</span><span><b>Practise this part.</b> Tick the part you’re learning.</span></li>
-<li><span class="num">3</span><span><b>⋮ menu.</b> Rename, add a note, or join two spellings with <b>Same person as…</b>. You can delete someone who has no lines.</span></li>
+<li><span class="num">2</span><span><b>Practise this part.</b> Turn this on for the part you’re learning.</span></li>
+<li><span class="num">3</span><span><b class="menu-dots"><span class="on-android">⋮</span><span class="on-iphone">⋯</span> menu.</b> Rename, add a note, or join two spellings with <b>Same person as…</b>. You can delete someone who has no lines.</span></li>
 <li><span class="num">4</span><span><b>Voice.</b> <b>Automatic</b> picks one for you. Tap to choose your own.</span></li>
 <li><span class="num">5</span><span><b>Test voice.</b> Hear how they’ll sound.</span></li>
 <li><span class="num">6</span><span><b>Adjust voice.</b> Change the <b>Style</b>, <b>Pitch</b> and <b>Speed</b>.</span></li>
@@ -101,7 +108,8 @@
 <div class="figure-single">
 <figure class="figure-card" id="fig-i_voices">
   <div class="figure-head"><span class="figure-state">Choosing a voice</span></div>
-  <a class="figure-shot" href="images/ios/voices.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="images/ios/voices.png" alt="Voice picker for TOM with an accent filter, Automatic, and a list of voices with quality labels and play buttons"></a>
+  <a class="figure-shot on-android" href="images/android/voices.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/android/voices.png" alt="Voice picker for TOM with an accent filter, Automatic, and a list of voices with quality labels and play buttons" width="860" height="1864"></a>
+  <a class="figure-shot on-iphone" href="images/ios/voices.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/ios/voices.png" alt="Voice picker for TOM with an accent filter, Automatic, and a list of voices with quality labels and play buttons" width="860" height="1864"></a>
   <p class="figure-caption">Choosing a voice for TOM.</p>
   <ol class="figure-legend">
 <li><span class="num">1</span><span><b>Language or accent.</b> Show just the voices you want.</span></li>
@@ -132,13 +140,13 @@
 </ul>
 
 <h3 id="joining-two-spellings-of-a-character">Joining two spellings of a character</h3>
-<p>If KATHERINE is sometimes KAT, she may appear twice. The app often notices and asks; tap <b>Yes, use KATHERINE</b>. Otherwise, open the extra name’s <b>⋮</b> menu, tap <b>Same person as…</b> and pick the right one. To correct a name without joining, use <b>Rename</b>.</p>
+<p>If KATHERINE is sometimes KAT, she may appear twice. The app often notices and asks; tap <b>Yes, use KATHERINE</b>. Otherwise, open the extra name’s <b class="menu-dots"><span class="on-android">⋮</span><span class="on-iphone">⋯</span></b> menu, tap <b>Same person as…</b> and pick the right one. To correct a name without joining, use <b>Rename</b>.</p>
 
 <h2 id="pronunciation-dictionary">Pronunciation dictionary</h2>
 <p>Does the app say a name wrongly? Open <b>More… → Pronunciation dictionary</b> and tap <b>Add a replacement</b>. Enter the word as written, such as “Worcester”, and how to say it, such as “Wooster”. The script on screen doesn’t change.</p>
 
 <h2 id="character-and-scene-coach-notes">Character and scene coach notes</h2>
-<p>Keep thoughts on a character’s motives or a scene’s mood right beside the script. Open <b>Notes</b> on Cast, or <b>More… → Character &amp; scene notes</b>. To see them while you read and rehearse, tick <b>Show character and scene notes in Read and rehearsal</b> in Settings.</p>
+<p>Keep thoughts on a character’s motives or a scene’s mood right beside the script. Open <b>Notes</b> on Cast, or <b>More… → Character &amp; scene notes</b>. To see them while you read and rehearse, turn on <b>Show character and scene notes in Read and rehearsal</b> in Settings.</p>
 
 
       <nav class="guide-pager" aria-label="Chapter navigation">

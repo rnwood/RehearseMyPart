@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script src="phone.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -32,6 +33,10 @@
         <a href="#platforms">Platforms</a>
         <a href="docs/index.html">User guide</a>
       </nav>
+      <div class="phone-switch" role="group" aria-label="Show the app on">
+        <button type="button" data-phone-choice="android" aria-pressed="true">Android</button>
+        <button type="button" data-phone-choice="iphone" aria-pressed="false">iPhone</button>
+      </div>
       <a class="nav-cta" href="#platforms">Get the app</a>
     </div>
   </header>
@@ -63,15 +68,15 @@
           <a class="text-link" href="docs/index.html">See how it works in the user guide <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="hero-art" aria-label="Preview of the RehearseMyPart app, shared by Android and iPhone">
+        <div class="hero-art" aria-label="Preview of the RehearseMyPart app">
           <div class="art-halo"></div>
           <div class="phone phone-back">
             <div class="phone-top"><span></span></div>
-            <img src="assets/screenshots/ios-script.png" alt="Shared script screen showing The Lighthouse with cast and page status">
+            <img class="on-android" src="assets/screenshots/android-script.png" alt="Script screen showing The Lighthouse with cast and page status" width="860" height="1864"><img class="on-iphone" src="assets/screenshots/ios-script.png" alt="Script screen showing The Lighthouse with cast and page status" width="860" height="1864">
           </div>
           <div class="phone phone-front">
             <div class="phone-top"><span></span></div>
-            <img src="assets/screenshots/ios-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken">
+            <img class="on-android" src="assets/screenshots/android-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken" width="860" height="1864"><img class="on-iphone" src="assets/screenshots/ios-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken" width="860" height="1864">
           </div>
           <div class="float-chip chip-one"><span class="chip-dot"></span> Listens to your lines</div>
           <div class="float-chip chip-two"><span class="chip-check">✓</span> Prompt when you're stuck</div>
@@ -243,23 +248,23 @@
         <div class="section-head section-head-center">
           <p class="eyebrow">A look inside</p>
           <h2>Clear, focused, stage-ready screens.</h2>
-          <p class="section-lede">The app looks the same on Android and iPhone. The play shown is our made-up demo, “The Lighthouse”.</p>
+          <p class="section-lede">At home on Android and iPhone: use the switch at the top of the page to see either one. The play shown is our made-up demo, “The Lighthouse”.</p>
         </div>
         <div class="gallery">
           <figure class="shot">
-            <div class="mini-phone"><img src="assets/screenshots/ios-rehearsal.png" alt="Rehearsing screen with the words said so far in green and what the app heard below"></div>
+            <div class="mini-phone"><img class="on-android" src="assets/screenshots/android-rehearsal.png" alt="Rehearsing screen with the words said so far in green and what the app heard below" width="860" height="1864"><img class="on-iphone" src="assets/screenshots/ios-rehearsal.png" alt="Rehearsing screen with the words said so far in green and what the app heard below" width="860" height="1864"></div>
             <figcaption>Rehearsing with prompts</figcaption>
           </figure>
           <figure class="shot">
-            <div class="mini-phone"><img src="assets/screenshots/ios-cast.png" alt="Cast screen for choosing your part and everyone’s voices"></div>
+            <div class="mini-phone"><img class="on-android" src="assets/screenshots/android-cast.png" alt="Cast screen for choosing your part and everyone’s voices" width="860" height="2080"><img class="on-iphone" src="assets/screenshots/ios-cast.png" alt="Cast screen for choosing your part and everyone’s voices" width="860" height="2080"></div>
             <figcaption>Cast and voices</figcaption>
           </figure>
           <figure class="shot">
-            <div class="mini-phone"><img src="assets/screenshots/ios-script.png" alt="Script view showing The Lighthouse, cast, page status and hidden lines"></div>
+            <div class="mini-phone"><img class="on-android" src="assets/screenshots/android-script.png" alt="Script view showing The Lighthouse, cast, page status and hidden lines" width="860" height="1864"><img class="on-iphone" src="assets/screenshots/ios-script.png" alt="Script view showing The Lighthouse, cast, page status and hidden lines" width="860" height="1864"></div>
             <figcaption>Script, casting and page status</figcaption>
           </figure>
           <figure class="shot">
-            <div class="mini-phone"><img src="assets/screenshots/ios-progress.png" alt="Progress screen showing section status and tricky lines"></div>
+            <div class="mini-phone"><img class="on-android" src="assets/screenshots/android-progress.png" alt="Progress screen showing section status and tricky lines" width="860" height="1864"><img class="on-iphone" src="assets/screenshots/ios-progress.png" alt="Progress screen showing section status and tricky lines" width="860" height="1864"></div>
             <figcaption>Progress and tricky lines</figcaption>
           </figure>
         </div>
@@ -333,8 +338,8 @@
           </div>
         </div>
         <figure class="docs-preview">
-          <div class="paper-card paper-back"><img src="docs/images/ios/rehearsal.png" alt="Illustrated user guide page showing the shared rehearsal screen with numbered annotations"></div>
-          <div class="paper-card paper-front"><img src="docs/images/ios/rehearse-setup.png" alt="Illustrated user guide page showing the shared rehearsal setup screen with numbered annotations"></div>
+          <div class="paper-card paper-back"><img class="on-android" src="docs/images/android/rehearsal.png" alt="Illustrated user guide page showing the rehearsal screen with numbered annotations" width="860" height="1864"><img class="on-iphone" src="docs/images/ios/rehearsal.png" alt="Illustrated user guide page showing the rehearsal screen with numbered annotations" width="860" height="1864"></div>
+          <div class="paper-card paper-front"><img class="on-android" src="docs/images/android/rehearse-setup.png" alt="Illustrated user guide page showing the rehearsal setup screen with numbered annotations" width="860" height="2220"><img class="on-iphone" src="docs/images/ios/rehearse-setup.png" alt="Illustrated user guide page showing the rehearsal setup screen with numbered annotations" width="860" height="2220"></div>
         </figure>
       </div>
     </section>

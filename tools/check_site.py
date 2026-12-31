@@ -5,7 +5,8 @@ Checks:
 - no old brand name or old backup extension in HTML/README/MAINTENANCE
 - no PDF guide file or PDF download link
 - every local href/src exists
-- every annotated image under docs/images is referenced
+- every annotated image under docs/images is referenced, and has a twin for the other phone on the same page
+- every page has the Android / iPhone switch
 """
 import os, re, sys, glob
 from html.parser import HTMLParser
@@ -65,6 +66,16 @@ def main():
             problems.append(f"guide image referenced on multiple pages {pages}: {img}")
         elif refs_all and not any(rel for rel, refs in docs_refs_by_page if img in refs):
             problems.append(f"guide image not linked: {img}")
+        phone, name = img.split("/")[2:]
+        twin = f"docs/images/{'ios' if phone == 'android' else 'android'}/{name}"
+        if [rel for rel, refs in docs_refs_by_page if twin in refs] != pages:
+            problems.append(f"guide image has no twin on the same page: {img}")
+    for path in html_files:
+        text = open(path, encoding="utf-8").read()
+        if "phone.js" not in text or text.count("data-phone-choice") != 2:
+            problems.append(f"{os.path.relpath(path, ROOT)}: no Android / iPhone switch")
+        if text.count("screenshots/android-") != text.count("screenshots/ios-"):
+            problems.append(f"{os.path.relpath(path, ROOT)}: screenshots don't pair up")
     # no PDF files anywhere
     for p in glob.glob(os.path.join(ROOT, "**", "*.pdf"), recursive=True):
         problems.append(f"PDF file present: {os.path.relpath(p, ROOT)}")

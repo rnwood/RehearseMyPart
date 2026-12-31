@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script src="../phone.js"></script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="guide.css">
 </head>
@@ -31,6 +32,10 @@
       <a href="../index.html#platforms">Platforms</a>
       <a href="index.html" aria-current="page">User guide</a>
     </nav>
+    <div class="phone-switch" role="group" aria-label="Show the app on">
+      <button type="button" data-phone-choice="android" aria-pressed="true">Android</button>
+      <button type="button" data-phone-choice="iphone" aria-pressed="false">iPhone</button>
+    </div>
     <a class="nav-cta" href="../index.html">Back to site</a>
   </div>
 </header>
@@ -64,12 +69,13 @@
 <div class="figure-single">
 <figure class="figure-card" id="fig-i_read">
   <div class="figure-head"><span class="figure-state">Read</span></div>
-  <a class="figure-shot" href="images/ios/read.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="images/ios/read.png" alt="Read screen with the current heading outlined, highlighted lines, a hidden line, a song and the jump bar"></a>
+  <a class="figure-shot on-android" href="images/android/read.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/android/read.png" alt="Read screen with the current heading outlined, highlighted lines, a hidden line, a song and the jump bar" width="860" height="1864"></a>
+  <a class="figure-shot on-iphone" href="images/ios/read.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/ios/read.png" alt="Read screen with the current heading outlined, highlighted lines, a hidden line, a song and the jump bar" width="860" height="1864"></a>
   <p class="figure-caption">The Read screen.</p>
   <ol class="figure-legend">
-<li><span class="num">1</span><span><b>Find.</b> <a href="scripts.html#search-find-and-replace-and-jump">Search the script</a>.</span></li>
+<li><span class="num">1</span><span><b>Find</b> (the magnifying glass). <a href="scripts.html#search-find-and-replace-and-jump">Search the script</a>.</span></li>
 <li><span class="num">2</span><span><b>Where you are.</b> Outlined so you can keep your place.</span></li>
-<li><span class="num">3</span><span><b>⋮ menu.</b> Edit the line, add a note, practise from here and <a href="scripts.html#line-menu">more</a>.</span></li>
+<li><span class="num">3</span><span><b class="menu-dots"><span class="on-android">⋮</span><span class="on-iphone">⋯</span> menu.</b> Edit the line, add a note, practise from here and <a href="scripts.html#line-menu">more</a>.</span></li>
 <li><span class="num">4</span><span><b>One of your lines.</b> Highlighted, with any note underneath.</span></li>
 <li><span class="num">5</span><span><b>Hidden line.</b> Dimmed, and skipped in rehearsal.</span></li>
 <li><span class="num">6</span><span><b>Song.</b> The purple bar shows which lines it covers.</span></li>

@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script src="../phone.js"></script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="guide.css">
 </head>
@@ -31,6 +32,10 @@
       <a href="../index.html#platforms">Platforms</a>
       <a href="index.html" aria-current="page">User guide</a>
     </nav>
+    <div class="phone-switch" role="group" aria-label="Show the app on">
+      <button type="button" data-phone-choice="android" aria-pressed="true">Android</button>
+      <button type="button" data-phone-choice="iphone" aria-pressed="false">iPhone</button>
+    </div>
     <a class="nav-cta" href="../index.html">Back to site</a>
   </div>
 </header>
@@ -115,7 +120,7 @@
   </details>
   <details>
     <summary>My progress didn’t move to my new phone</summary>
-    <p>Export again from your old phone with <b>Include who’s being practised, and progress</b> ticked. Cast packs never include progress.</p>
+    <p>Export again from your old phone with <b>Include who’s being practised, and progress</b> turned on. Cast packs never include progress.</p>
   </details>
   <details>
     <summary>The voices changed when I moved a play</summary>
@@ -138,7 +143,7 @@
 <h2 id="send-a-debug-file">Send us a debug file</h2>
 <p>If we’re helping you with a problem, a debug file shows us what happened.</p>
 <ol class="guide-steps">
-  <li><strong>Turn it on.</strong> Tick <b>Debug mode</b> in <b>Settings → Troubleshooting</b>.</li>
+  <li><strong>Turn it on.</strong> Turn on <b>Debug mode</b> in <b>Settings → Troubleshooting</b>.</li>
   <li><strong>Repeat the problem.</strong> For example, start a Listen and correct rehearsal.</li>
   <li><strong>Send the file.</strong> Tap <b>Export debug file</b> and share it with us.</li>
 </ol>

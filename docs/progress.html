@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <script src="../phone.js"></script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="guide.css">
 </head>
@@ -31,6 +32,10 @@
       <a href="../index.html#platforms">Platforms</a>
       <a href="index.html" aria-current="page">User guide</a>
     </nav>
+    <div class="phone-switch" role="group" aria-label="Show the app on">
+      <button type="button" data-phone-choice="android" aria-pressed="true">Android</button>
+      <button type="button" data-phone-choice="iphone" aria-pressed="false">iPhone</button>
+    </div>
     <a class="nav-cta" href="../index.html">Back to site</a>
   </div>
 </header>
@@ -64,7 +69,8 @@
 <div class="figure-single">
 <figure class="figure-card" id="fig-i_progress">
   <div class="figure-head"><span class="figure-state">Progress</span></div>
-  <a class="figure-shot" href="images/ios/progress.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="images/ios/progress.png" alt="Progress screen with part selector, total known, section cards and a tricky line"></a>
+  <a class="figure-shot on-android" href="images/android/progress.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/android/progress.png" alt="Progress screen with part selector, total known, section cards and a tricky line" width="860" height="1864"></a>
+  <a class="figure-shot on-iphone" href="images/ios/progress.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/ios/progress.png" alt="Progress screen with part selector, total known, section cards and a tricky line" width="860" height="1864"></a>
   <p class="figure-caption">The Progress screen. Scroll down for the rest of <b>Trends</b>.</p>
   <ol class="figure-legend">
 <li><span class="num">1</span><span><b>Part.</b> Choose whose progress to see.</span></li>
@@ -93,7 +99,8 @@
 <div class="figure-single">
 <figure class="figure-card" id="fig-i_summary">
   <div class="figure-head"><span class="figure-state">Summary</span></div>
-  <a class="figure-shot" href="images/ios/summary.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="images/ios/summary.png" alt="How it went summary with the score, a line showing the wrong words, Practise these and Start again"></a>
+  <a class="figure-shot on-android" href="images/android/summary.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/android/summary.png" alt="How it went summary with the score, a line showing the wrong words, Practise these and Start again" width="860" height="1864"></a>
+  <a class="figure-shot on-iphone" href="images/ios/summary.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/ios/summary.png" alt="How it went summary with the score, a line showing the wrong words, Practise these and Start again" width="860" height="1864"></a>
   <p class="figure-caption">A rehearsal summary.</p>
   <ol class="figure-legend">
 <li><span class="num">1</span><span><b>Your result.</b></span></li>
@@ -105,11 +112,12 @@
 </div>
 
 <h2 id="settings">Settings</h2>
-<p>Open <b>Settings</b> from the library. Practice and display options apply to every play.</p>
+<p>Tap the gear in your library. Practice and display options apply to every play.</p>
 <div class="figure-single">
 <figure class="figure-card" id="fig-i_settings">
   <div class="figure-head"><span class="figure-state">Settings</span></div>
-  <a class="figure-shot" href="images/ios/settings.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img src="images/ios/settings.png" alt="Settings screen with practice, practice options, daily goal, voices and display"></a>
+  <a class="figure-shot on-android" href="images/android/settings.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/android/settings.png" alt="Settings screen with practice, practice options, daily goal, voices and display" width="860" height="1864"></a>
+  <a class="figure-shot on-iphone" href="images/ios/settings.png" target="_blank" rel="noopener" title="Open full-size screenshot"><img loading="lazy" src="images/ios/settings.png" alt="Settings screen with practice, practice options, daily goal, voices and display" width="860" height="1864"></a>
   <p class="figure-caption">Settings. Scroll down for more.</p>
   <ol class="figure-legend">
 <li><span class="num">1</span><span><b>When is a line known?</b> How many correct tries in a row, from 1 to 10.</span></li>
@@ -129,11 +137,11 @@
 
 <h2 id="privacy-and-your-data">Privacy and your data</h2>
 <p>Your scripts, recordings, videos and progress are stored on your phone. There’s no account, and we don’t collect any of it. The app only goes online to play YouTube tracks or to download extra voices. Your phone’s own speech recognition may use the internet too, depending on your device and settings. The <a href="../privacy.html">privacy policy</a> has the details.</p>
-<div class="note-box"><strong>Sharing a backup?</strong> It contains your script, photos and recordings, so only send it to people you trust. Leave <b>Include who’s being practised, and progress</b> unticked to keep your practice history to yourself.</div>
+<div class="note-box"><strong>Sharing a backup?</strong> It contains your script, photos and recordings, so only send it to people you trust. Leave <b>Include who’s being practised, and progress</b> off to keep your practice history to yourself.</div>
 
 <h3 id="deleting-things">Deleting things</h3>
 <ul>
-  <li><strong>A play.</strong> Tap <b>Delete</b> in its <b>⋮</b> menu. Its pages, recordings, music, notes and progress go too.</li>
+  <li><strong>A play.</strong> Tap <b>Delete</b> in its <b class="menu-dots"><span class="on-android">⋮</span><span class="on-iphone">⋯</span></b> menu. Its pages, recordings, music, notes and progress go too.</li>
   <li><strong>A section, page, line or song.</strong> Use its own menu.</li>
   <li><strong>A recording.</strong> Tap <b>Remove</b> in the line editor.</li>
   <li><strong>Everything.</strong> Uninstalling the app removes all its data, including self-tapes. Export anything you want to keep first.</li>

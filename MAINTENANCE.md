@@ -7,6 +7,7 @@ This public repository is the single source of truth for the RehearseMyPart mark
 | Path | Purpose |
 |---|---|
 | `index.html`, `styles.css`, `script.js` | Marketing landing page; App Store/Google Play buttons show the “Coming soon” dialog |
+| `phone.js` | The Android / iPhone switch in every page’s header. It starts with the visitor’s own phone, and remembers what they pick |
 | `privacy.html` | Public privacy policy (used in App Store Connect and Play Console) |
 | `assets/` | Brand logos, favicon, social image and marketing screenshots |
 | `docs/index.html` | User guide home / overview |
@@ -19,7 +20,7 @@ This public repository is the single source of truth for the RehearseMyPart mark
 | `docs/progress.html` | Progress, trends, daily goal and streak, summaries, settings, display/accessibility, privacy and deleting data |
 | `docs/help.html` | Single detailed Android/iPhone availability summary, voice differences + troubleshooting FAQ |
 | `docs/guide.css` | Guide layout, sidebar, shared figure cards and responsive rules |
-| `docs/images/ios/` | Final shared annotated screenshots used by the guide (26; Android and iPhone share the same web UI) |
+| `docs/images/android/`, `docs/images/ios/` | The guide’s numbered screenshots, 26 for each phone with the same names and numbers |
 | `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll` | Static hosting support |
 
 There is **no PDF guide** and no PDF download link. Do not add one.
@@ -35,7 +36,7 @@ There is **no PDF guide** and no PDF download link. Do not add one.
 ## User guide rules
 
 1. **Explain each feature once.** Each feature has one home chapter; avoid repeating the same instructions in multiple pages.
-2. **Use one shared screenshot set.** Android and iPhone share the same web UI layout, so use `.figure-single` cards (`.figure-card`) and the shared annotated set under `docs/images/ios/`. Every annotated screenshot should be used once.
+2. **Show both phones, one at a time.** Every screenshot has an Android and an iPhone version side by side in the HTML, marked `on-android` and `on-iphone`; the header switch shows one. Use the same classes for the few words that differ, such as the ⋮ and ⋯ menus, and keep one legend for both. Give each image its width and height so the page doesn’t jump. Every numbered screenshot should be used once.
 3. **One availability summary.** Keep the detailed Android/iPhone availability picture on `docs/help.html`. Feature pages may say “Available on Android”/“On both platforms” briefly, but avoid repeated “Not on iOS yet” badges or tables. iOS is kept equivalent to Android, with the same built-in voices; document only genuine platform differences (where extra voices download from, iPhones with 2 GB of memory having only installed voices, and the platform services used for scanning and speech). Say “dozens of voices” rather than a number, as some may be dropped.
 4. **Demo content only.** All screenshots and examples use the fictional musical “The Lighthouse” (TOM, KATHERINE, “Lamp song”). Never publish licensed show scripts, lyrics or media.
 5. **Callouts must match.** Every numbered blue badge on an annotated screenshot needs a matching numbered legend item; rewrite legends in customer language when the app UI changes. Drop any obsolete figure and its image so no orphan files remain.
@@ -43,7 +44,7 @@ There is **no PDF guide** and no PDF download link. Do not add one.
 ## When the app changes
 
 1. Update the app on both Android and iOS (see the private app repo's `MAINTENANCE.md`).
-2. Retake the screenshots with `docs/guide/tools/capture.py` in the app repo, then copy the numbered ones into this repo's `docs/images/ios/`, and the plain cast, library, progress, rehearsal, script and summary ones to `assets/screenshots/ios-*.png`. Do not publish the manifest.
+2. Retake the screenshots with `docs/guide/tools/capture.py` in the app repo, then copy the numbered ones into this repo's `docs/images/android/` and `docs/images/ios/`, and the plain cast, library, progress, rehearsal, script and summary ones to `assets/screenshots/android-*.png` and `ios-*.png`. Do not publish the manifest.
 3. Update the guide copy in `docs/*.html` (and `guide.css` if layout changes). Keep figure cards, legends, sidebar and previous/next links consistent.
 4. Update `index.html` feature cards, platform cards, FAQ and docs section; update `privacy.html` if permissions/data handling change.
 5. Update `sitemap.xml` if pages are added/removed and keep `privacy.html` in step with permissions/data handling.
@@ -57,14 +58,14 @@ Run the quick static check first:
 & "C:\Users\rob\AppData\Local\Programs\Python\Python312\python.exe" -I -X utf8 tools/check_site.py
 ```
 
-It verifies no old brand/extension or PDF links, no broken local references, every guide image used once, and no PDF files.
+It verifies no old brand/extension or PDF links, no broken local references, every guide image used once beside its twin for the other phone, the switch on every page, and no PDF files.
 
 Then serve the site locally (for example `python -m http.server 8899 --directory .`) and run the Playwright site check. The check should verify:
 
 - Homepage loads with no broken images and both store buttons open the “Coming soon” dialog.
 - Every guide page returns 200, has branded header/footer, no broken images or internal links, no banned internal terms and no PDF links.
-- Shared figure cards display cleanly on desktop and mobile; sidebar navigation is visible on mobile.
-- All annotated screenshots in `docs/images/ios/` are referenced exactly once; no orphan files.
+- Figure cards display cleanly on desktop and mobile; sidebar navigation is visible on mobile.
+- The Android / iPhone switch changes every picture, is remembered on the next page, and fits the header at every width.
 - The old PDF URL returns 404.
 - Live site after push: homepage, guide pages, `privacy.html`, `robots.txt`, `sitemap.xml` all load.
 
