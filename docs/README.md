@@ -5,7 +5,7 @@ A branded, multi-page illustrated user guide for RehearseMyPart on Android and i
 - **Guide home:** [`index.html`](index.html)
 - **Chapters:** `getting-started.html`, `scripts.html`, `cast.html`, `music.html`, `reading.html`, `rehearsing.html`, `progress.html`, `help.html`
 - **Styles:** `guide.css` (layered on the main site’s `../styles.css`)
-- **Images:** `images/android/` and `images/ios/` - 26 numbered screenshots for each phone. The switch in the header (`../phone.js`) shows one set at a time
+- **Images:** `images/android/` and `images/ios/` - 26 numbered screenshots each, on a phone. The same 26 are in `android-fold/`, `ios-fold/`, `android-tablet/` and `ios-tablet/`. The Android / iPhone switch in the header and the Phone / Folding phone / Tablet switch on each figure (both `../phone.js`) show one set at a time
 
 There is no PDF edition. Every page is a standalone HTML page using the main site's RehearseMyPart header and rnwood.co.uk footer, with a shared sidebar, previous/next navigation and single-column figure cards that adapt on small screens.
 
@@ -26,13 +26,13 @@ All screenshots use the fictional demo play **“The Lighthouse”** (TOM, KATHE
 ## Customer-facing copy rules
 
 - Explain each feature once, in customer language.
-- Show both phones: each figure card holds an Android and an iPhone screenshot with the same numbers and one legend.
+- Show every version: each figure card holds six screenshots (Android and iPhone, each on a phone, an open folding phone and a tablet) with the same numbers and one legend.
 - Keep platform availability honest with one detailed summary on the Help & availability page and short "On both platforms"/"Available on Android" notes where needed. Avoid repeated "Not on iOS yet" badges or tables. iOS is kept equivalent to Android; document only genuine platform differences such as older iPhones that only have installed voices, and the platform services used for scanning and speech.
 - Do not include internal or developer terminology, build or test references, code paths, screenshot-generation notes, figure indexes, or a PDF link in the public guide.
 
 ## Screenshots
 
-Each figure has a screen-state label, an image that opens full size when clicked, a short caption and a numbered legend matching the blue callouts on both phones’ images. They are taken by a script in the private app repository; see its `docs/guide/README.md`.
+Each figure has a screen-state label, an image that opens full size when clicked, a short caption and a numbered legend matching the blue callouts on every version. They are taken by a script in the private app repository; see its `docs/guide/README.md`.
 
 ## Maintenance
 
@@ -42,5 +42,5 @@ See [`../MAINTENANCE.md`](../MAINTENANCE.md) for the full website/guide maintena
 
 - Check every guide page for broken local image or link references and no PDF links.
 - Check desktop and mobile layouts: branded header/footer, sidebar, single-column shared figure cards that adapt on small screens.
-- Check that every numbered screenshot is used once and that each legend number matches its callout on both phones.
+- Check that every numbered screenshot is used once and that each legend number matches its callout in all six versions.
 - Check that the public HTML contains no internal/developer terminology, build or test references, or screenshot-generation notes.

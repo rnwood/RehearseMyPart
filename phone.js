@@ -1,31 +1,39 @@
-// Which phone the site shows: the visitor's last choice, or a guess from the device they're using.
+// Which phone the site shows, and at what size in the guide: the visitor's last choice, or a guess from the device they're using.
 // Loaded in <head>, before the page is drawn, so the right pictures appear straight away.
 (() => {
-  const root = document.documentElement, key = 'phone';
-  let saved = null;
-  try { saved = localStorage.getItem(key); } catch (e) { /* Storage can be turned off; the switch still works. */ }
+  const root = document.documentElement;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const choices = {
+    phone: { all: ['android', 'iphone'], guess: () => /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? 'iphone' : 'android' },
+    size: { all: ['phone', 'fold', 'tablet'], guess: () => touch && Math.min(screen.width, screen.height) >= 720 ? 'tablet' : 'phone' },
+  };
 
-  function show(phone) {
-    root.dataset.phone = phone;
-    document.querySelectorAll('[data-phone-choice]').forEach(button =>
-      button.setAttribute('aria-pressed', String(button.dataset.phoneChoice === phone)));
+  function show(kind, value) {
+    root.dataset[kind] = value;
+    document.querySelectorAll(`[data-${kind}-choice]`).forEach(button =>
+      button.setAttribute('aria-pressed', String(button.dataset[`${kind}Choice`] === value)));
   }
 
-  show(saved === 'android' || saved === 'iphone' ? saved : /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? 'iphone' : 'android');
+  for (const [kind, { all, guess }] of Object.entries(choices)) {
+    let saved = null;
+    try { saved = localStorage.getItem(kind); } catch (e) { /* Storage can be turned off; the switches still work. */ }
+    show(kind, all.includes(saved) ? saved : guess());
+  }
 
-  document.addEventListener('DOMContentLoaded', () => show(root.dataset.phone));
+  document.addEventListener('DOMContentLoaded', () => Object.keys(choices).forEach(kind => show(kind, root.dataset[kind])));
   document.addEventListener('click', event => {
-    const button = event.target.closest('[data-phone-choice]');
+    const button = event.target.closest('[data-phone-choice], [data-size-choice]');
     if (!button) return;
-    // Pictures differ in height, so keep what's being read where it is.
-    const reading = [...document.querySelectorAll('main h2, main h3, main figure, main p')].find(el => el.getBoundingClientRect().top > 90);
+    const kind = button.dataset.phoneChoice ? 'phone' : 'size', value = button.dataset[`${kind}Choice`];
+    // Pictures differ in height, so keep what's being read, or the switch that was tapped, where it is.
+    const reading = kind === 'size' ? button : [...document.querySelectorAll('main h2, main h3, main figure, main p')].find(el => el.getBoundingClientRect().top > 90);
     const before = reading && reading.getBoundingClientRect().top;
     root.style.overflowAnchor = 'none'; // Some browsers would correct it a second time.
-    show(button.dataset.phoneChoice);
+    show(kind, value);
     if (reading) window.scrollBy({ top: reading.getBoundingClientRect().top - before, behavior: 'instant' });
     requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ''; }));
-    try { localStorage.setItem(key, button.dataset.phoneChoice); } catch (e) { /* As above. */ }
+    try { localStorage.setItem(kind, value); } catch (e) { /* As above. */ }
   });
   // Another tab changed it.
-  window.addEventListener('storage', event => { if (event.key === key && event.newValue) show(event.newValue); });
+  window.addEventListener('storage', event => { if (choices[event.key] && choices[event.key].all.includes(event.newValue)) show(event.key, event.newValue); });
 })();
