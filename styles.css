@@ -71,7 +71,7 @@ html[data-phone] .phone-switch { display: inline-flex; }
 html:not([data-phone="iphone"]) [data-phone-choice="android"], html[data-phone="iphone"] [data-phone-choice="iphone"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(10,49,56,.22); }
 html:not([data-phone="iphone"]) .on-iphone, html[data-phone="iphone"] .on-android { display: none !important; }
 @media (max-width: 1080px) { html[data-phone] .nav-cta { display: none; } }
-@media (max-width: 900px) { .site-nav { display: none; } .phone-switch { margin-left: auto; } }
+@media (max-width: 920px) { .site-nav { display: none; } .phone-switch { margin-left: auto; } }
 
 /* ---------- shared ---------- */
 .eyebrow {
@@ -216,6 +216,25 @@ h3 { font-size: 22px; line-height: 1.15; margin: 0 0 10px; }
 .usp-card p { margin: 0; color: #486267; font-size: 15.5px; line-height: 1.57; }
 .usp-card code { font-size: .88em; }
 .usp-footnote { text-align: center; margin: 30px 0 0; color: var(--teal-dark); font-weight: 800; font-size: 15px; }
+
+/* ---------- comparison ---------- */
+.compare-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
+.compare { width: 100%; min-width: 1060px; border-collapse: separate; border-spacing: 0; font-size: 14.5px; line-height: 1.45; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: 15px 14px; border-bottom: 1px solid var(--line); color: #486267; }
+.compare tbody tr:last-child > * { border-bottom: 0; }
+.compare th { color: var(--ink); font-weight: 750; }
+.compare thead th { font-size: 15.5px; white-space: nowrap; }
+.compare tr > :first-child { position: sticky; left: 0; z-index: 1; width: 150px; background: #fff; border-right: 1px solid var(--line); }
+.compare tr > :nth-child(2) { background: var(--mint-soft); color: var(--ink); }
+.compare b { color: var(--teal-dark); }
+.compare .nm { color: var(--muted); }
+.compare-hint { display: none; margin: 10px 0 0; color: var(--muted); font-size: 13.5px; }
+.compare-note { margin: 16px 0 22px; color: var(--muted); font-size: 14px; }
+.compare-hero { padding: 58px 0 48px; }
+.compare-hero h1 { font-size: clamp(38px, 5vw, 62px); }
+.compare-section { padding: 58px 0; }
+@media (max-width: 1100px) { .compare-hint { display: block; } }
+@media (max-width: 540px) { .compare { font-size: 14px; } .compare tr > :first-child { width: 112px; min-width: 112px; } .compare th, .compare td { padding: 13px 11px; } }
 
 /* ---------- steps ---------- */
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 0; margin: 0; counter-reset: step; }

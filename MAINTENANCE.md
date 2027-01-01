@@ -8,6 +8,7 @@ This public repository is the single source of truth for the RehearseMyPart mark
 |---|---|
 | `index.html`, `styles.css`, `script.js` | Marketing landing page; App Store/Google Play buttons show the “Coming soon” dialog |
 | `phone.js` | The Android / iPhone switch in every page’s header. It starts with the visitor’s own phone, and remembers what they pick |
+| `compare.html` | Comparison with other line-learning apps, with sources. A shorter table is in `index.html`: change both together, recheck every app’s own pages before each release, and update the “checked” date. Say “Not mentioned” unless the app’s own pages say no |
 | `privacy.html` | Public privacy policy (used in App Store Connect and Play Console) |
 | `assets/` | Brand logos, favicon, social image and marketing screenshots |
 | `docs/index.html` | User guide home / overview |
