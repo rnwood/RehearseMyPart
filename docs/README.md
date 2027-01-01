@@ -26,7 +26,7 @@ All screenshots use the fictional demo play **“The Lighthouse”** (TOM, KATHE
 ## Customer-facing copy rules
 
 - Explain each feature once, in customer language.
-- Show every version: each figure card holds six screenshots (Android and iPhone, each on a phone, an open folding phone and a tablet) with the same numbers and one legend.
+- Show every version: each figure card holds six screenshots (Android and iPhone, each on a phone, a half-open folding phone and a tablet) with the same numbers and one legend.
 - Keep platform availability honest with one detailed summary on the Help & availability page and short "On both platforms"/"Available on Android" notes where needed. Avoid repeated "Not on iOS yet" badges or tables. iOS is kept equivalent to Android; document only genuine platform differences such as older iPhones that only have installed voices, and the platform services used for scanning and speech.
 - Do not include internal or developer terminology, build or test references, code paths, screenshot-generation notes, figure indexes, or a PDF link in the public guide.
 
