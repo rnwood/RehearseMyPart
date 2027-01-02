@@ -17,11 +17,11 @@ This public repository is the single source of truth for the RehearseMyPart mark
 | `docs/cast.html` | Cast, parts, choosing and downloading voices, accents, expression, styles, pronunciation dictionary and coach notes |
 | `docs/music.html` | Music, what to do with songs (sing, speak or skip) and timing |
 | `docs/reading.html` | Reading the script and teleprompter |
-| `docs/rehearsing.html` | Rehearsal setup, five modes, getting voices ready, live marking, cue beep, loop/range, background playback, controls, prompts, singing and self-tape |
+| `docs/rehearsing.html` | Rehearsal setup, six ways to practise, style quiz, typing, reviews, getting voices ready, live marking, cue beep, loop/range, background playback, controls, prompts, singing and self-tape |
 | `docs/progress.html` | Progress, trends, daily goal and streak, summaries, settings, display/accessibility, privacy and deleting data |
 | `docs/help.html` | Single detailed Android/iPhone availability summary, voice differences + troubleshooting FAQ |
 | `docs/guide.css` | Guide layout, sidebar, shared figure cards and responsive rules |
-| `docs/images/android/`, `ios/`, `android-fold/`, `ios-fold/`, `android-tablet/`, `ios-tablet/` | The guide’s numbered screenshots, the same 26 names and numbers in each |
+| `docs/images/android/`, `ios/`, `android-fold/`, `ios-fold/`, `android-tablet/`, `ios-tablet/` | The guide’s numbered screenshots, the same 30 names and numbers in each |
 | `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll` | Static hosting support |
 
 There is **no PDF guide** and no PDF download link. Do not add one.

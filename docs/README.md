@@ -5,7 +5,7 @@ A branded, multi-page illustrated user guide for RehearseMyPart on Android and i
 - **Guide home:** [`index.html`](index.html)
 - **Chapters:** `getting-started.html`, `scripts.html`, `cast.html`, `music.html`, `reading.html`, `rehearsing.html`, `progress.html`, `help.html`
 - **Styles:** `guide.css` (layered on the main site’s `../styles.css`)
-- **Images:** `images/android/` and `images/ios/` - 26 numbered screenshots each, on a phone. The same 26 are in `android-fold/`, `ios-fold/`, `android-tablet/` and `ios-tablet/`. The Android / iPhone switch in the header and the Phone / Folding phone / Tablet switch on each figure (both `../phone.js`) show one set at a time
+- **Images:** `images/android/` and `images/ios/` - 30 numbered screenshots each, on a phone. The same 30 are in `android-fold/`, `ios-fold/`, `android-tablet/` and `ios-tablet/`. The Android / iPhone switch in the header and the Phone / Folding phone / Tablet switch on each figure (both `../phone.js`) show one set at a time
 
 There is no PDF edition. Every page is a standalone HTML page using the main site's RehearseMyPart header and rnwood.co.uk footer, with a shared sidebar, previous/next navigation and single-column figure cards that adapt on small screens.
 
@@ -19,7 +19,7 @@ All screenshots use the fictional demo play **“The Lighthouse”** (TOM, KATHE
 4. **Cast & voices** — cast cards, built-in, extra and installed voices, styles, pitch and speed, pronunciation dictionary, character notes, merging spellings and choosing who you are practising.
 5. **Music & musicals** — adding audio or YouTube music, how songs behave, timing words and karaoke behaviour.
 6. **Reading the script** — Read screen, music in the script, teleprompter and notices.
-7. **Rehearsing** — the five modes, setup options, cue beep, loop and range, background playback, controls, prompts and corrections, marking yourself, singing, and self-tape.
+7. **Rehearsing** — the six ways to practise, style quiz, typing, reviews, setup options, cue beep, loop and range, background playback, controls, prompts and corrections, marking yourself, singing, and self-tape.
 8. **Progress & settings** — how “known” is calculated, progress screen, trends, daily goal and streak, summaries, settings, display/accessibility, privacy and deleting data.
 9. **Help & availability** — the single detailed Android/iPhone availability picture, voice differences, privacy and troubleshooting/FAQ.
 

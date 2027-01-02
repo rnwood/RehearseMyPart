@@ -32,7 +32,7 @@ The user guide is a branded, multi-page guide under `docs/`:
 - `docs/cast.html` — cast, parts, voices, styles, pronunciation dictionary and coach notes
 - `docs/music.html` — music, lyrics and timing
 - `docs/reading.html` — reading the script and teleprompter
-- `docs/rehearsing.html` — the five rehearsal modes, cue beep, loop/range, background playback, controls and self-tape
+- `docs/rehearsing.html` — the six ways to practise, reviews, cue beep, loop/range, background playback, controls and self-tape
 - `docs/progress.html` — progress, trends, daily goal and streak, settings, display/accessibility and privacy
 - `docs/help.html` — platform availability, voice differences, troubleshooting and FAQ
 
