@@ -7,7 +7,7 @@ function size(file) { const b = Buffer.alloc(24), f = fs.openSync(file); fs.read
 const SIZES = [['phone', '', 'Phone', ''], ['fold', '-fold', 'Folding phone', ', on a half-open folding phone'], ['tablet', '-tablet', 'Tablet', ', on a tablet']];
 
 export default function (config) {
-  for (const copy of ['src/assets', 'src/docs/images', 'src/**/*.css', 'src/*.js', 'src/robots.txt', 'src/.nojekyll']) config.addPassthroughCopy(copy);
+  for (const copy of ['src/assets', 'src/docs/images', 'src/**/*.css', 'src/{join,phone,script}.js', 'src/robots.txt', 'src/.nojekyll']) config.addPassthroughCopy(copy);
   config.addFilter('attr', esc);
   config.addFilter('find', (list, key, value) => list.find(x => x[key] === value));
   // A numbered screenshot: its id, picture, heading and description. Inside go the caption, a line with ---, and the <li> for each number.
