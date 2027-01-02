@@ -7,120 +7,40 @@ ogType: "article"
   <section class="guide-hero">
     <div class="wrap">
       <p class="eyebrow"><span class="eyebrow-dot"></span> User guide</p>
-      <h1>Everything you need to rehearse with confidence.</h1>
-      <p class="guide-lede">New to RehearseMyPart? Start here. Looking for something specific? Jump to a chapter below.</p>
-      <div class="guide-hero-actions" style="margin-top:0;">
-  <a class="btn btn-primary" href="getting-started.html">Get started</a>
-  <a class="btn btn-outline" href="help.html">Help &amp; availability</a>
-</div>
+      <h1>Watch how it’s done.</h1>
+      <p class="guide-lede">Short videos of everything you’ll want to do, each with the steps written beside it. There’s no sound, so you can watch anywhere. Use the switch at the top of the page to see your own phone or computer.</p>
+      <div class="guide-hero-actions">
+        <a class="btn btn-primary" href="getting-started.html">Get started</a>
+        <a class="btn btn-outline" href="#chapters-title">Find a chapter</a>
+        <a class="btn btn-outline" href="help.html">Help</a>
+      </div>
     </div>
   </section>
-  <section class="guide-home-section" aria-labelledby="preview-title">
-  <div class="wrap">
-    <div class="section-head" style="margin-bottom:18px;">
-      <p class="eyebrow">A look inside</p>
-      <h2 id="preview-title">One app, on your phone and your computer.</h2>
-      <p class="section-lede">It works the same way on all of them. Use the switch at the top of the page to see yours. These screens show our made-up demo musical, <em>The Lighthouse</em>.</p>
+{%- for group in videos %}
+  <section class="guide-home-section videos{% if loop.index is odd %} soft{% endif %}" aria-labelledby="videos-{{ loop.index }}">
+    <div class="wrap">
+      <h2 id="videos-{{ loop.index }}">{{ group.title }}</h2>
+      <div class="video-grid">
+{%- for v in group.videos %}
+        {% videoCard v.id %}
+{%- endfor %}
+      </div>
     </div>
-    <div class="home-preview-grid">
-      <figure class="home-preview">
-        <div class="mini-phone">{% screen "library", "Library screen for The Lighthouse" %}</div>
-        <figcaption>Library</figcaption>
-      </figure>
-      <figure class="home-preview">
-        <div class="mini-phone">{% screen "cast", "Cast screen for The Lighthouse" %}</div>
-        <figcaption>Cast</figcaption>
-      </figure>
-      <figure class="home-preview">
-        <div class="mini-phone">{% screen "script", "Script view for The Lighthouse" %}</div>
-        <figcaption>Script view</figcaption>
-      </figure>
-      <figure class="home-preview">
-        <div class="mini-phone">{% screen "rehearsal", "Rehearsal screen checking a line as it’s spoken", { computer: 'typing' } %}</div>
-        <figcaption>Rehearsing</figcaption>
-      </figure>
+  </section>
+{%- endfor %}
+  <section class="guide-home-section soft" aria-labelledby="chapters-title">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:30px;">
+        <h2 id="chapters-title">All the details, chapter by chapter.</h2>
+        <p class="section-lede">Every button and option is in here too. The play you’ll see throughout is our made-up musical, <em>The Lighthouse</em>.</p>
+      </div>
+      <div class="guide-card-grid">
+{%- for c in site.chapters %}{% if c.about %}
+        <a class="guide-card" href="{{ c.page }}.html">
+          <h3 id="{{ c.id or c.page }}">{{ c.title }}</h3>
+          <p>{{ c.about }}</p>
+        </a>
+{%- endif %}{% endfor %}
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="guide-home-section soft" aria-labelledby="how-title">
-  <div class="wrap">
-    <div class="section-head" style="margin-bottom:28px;">
-      <p class="eyebrow">How a rehearsal works</p>
-      <h2 id="how-title">Five simple steps from script to stage.</h2>
-    </div>
-    <ol class="guide-steps">
-      <li><strong>Add your script.</strong> Scan it, import it or type it in. No script yet? Try the demo.</li>
-      <li><strong>Check the pages.</strong> Fix anything the scanner misread.</li>
-      <li><strong>Choose your part.</strong> Pick voices for everyone else.</li>
-      <li><strong>Rehearse.</strong> Say your lines out loud and get help when you need it.</li>
-      <li><strong>See how it went.</strong> Then practise the lines that need more work.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="guide-home-section" aria-labelledby="chapters-title">
-  <div class="wrap">
-    <div class="section-head" style="margin-bottom:30px;">
-      <p class="eyebrow">What’s in the guide</p>
-      <h2 id="chapters-title">Pick the chapter you need.</h2>
-      <p class="section-lede">Each chapter covers one part of the app.</p>
-    </div>
-    <div class="guide-card-grid">
-      <a class="guide-card" href="getting-started.html">
-        <span class="step-num">01</span>
-        <h3 id="getting-started">Getting started</h3>
-        <p>Take the tour, add a play, and back up or share it.</p>
-        <span class="card-link">Open chapter →</span>
-      </a>
-      <a class="guide-card" href="scripts.html">
-        <span class="step-num">02</span>
-        <h3 id="script-and-pages">Script &amp; pages</h3>
-        <p>Add pages, check the text and edit lines.</p>
-        <span class="card-link">Open chapter →</span>
-      </a>
-      <a class="guide-card" href="cast.html">
-        <span class="step-num">03</span>
-        <h3 id="cast-and-voices">Cast &amp; voices</h3>
-        <p>Choose your part and give everyone else a voice.</p>
-        <span class="card-link">Open chapter →</span>
-      </a>
-      <a class="guide-card" href="music.html">
-        <span class="step-num">04</span>
-        <h3 id="music-and-musicals">Music &amp; musicals</h3>
-        <p>Add backing tracks, then sing or speak the words.</p>
-        <span class="card-link">Open chapter →</span>
-      </a>
-      <a class="guide-card" href="reading.html">
-        <span class="step-num">05</span>
-        <h3 id="reading-the-script">Reading the script</h3>
-        <p>Read the whole play or use the teleprompter.</p>
-        <span class="card-link">Open chapter →</span>
-      </a>
-      <a class="guide-card" href="rehearsing.html">
-        <span class="step-num">06</span>
-        <h3 id="rehearsing">Rehearsing</h3>
-        <p>Six ways to practise, reviews and self-tape.</p>
-        <span class="card-link">Open chapter →</span>
-      </a>
-      <a class="guide-card" href="progress.html">
-        <span class="step-num">07</span>
-        <h3 id="progress-and-settings">Progress &amp; settings</h3>
-        <p>See what you know and set the app up your way.</p>
-        <span class="card-link">Open chapter →</span>
-      </a>
-      <a class="guide-card" href="sharing.html">
-        <span class="step-num">08</span>
-        <h3 id="sharing-with-a-cast">Sharing with a cast</h3>
-        <p>Directors: send your script out, and keep everyone up to date.</p>
-        <span class="card-link">Open chapter →</span>
-      </a>
-      <a class="guide-card" href="help.html">
-        <span class="step-num">09</span>
-        <h3 id="help-and-availability">Help &amp; availability</h3>
-        <p>Quick fixes and common questions.</p>
-        <span class="card-link">Open chapter →</span>
-      </a>
-    </div>
-  </div>
-</section>
+  </section>

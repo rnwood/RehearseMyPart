@@ -24,6 +24,14 @@ layout: base.njk
       </div>
     </aside>
     <article class="guide-content">
+{%- set watch = [] %}{% for g in videos %}{% for v in g.videos %}{% if v.page == page.fileSlug %}{% set watch = (watch.push(v.id), watch) %}{% endif %}{% endfor %}{% endfor %}
+{%- if watch.length > 1 %}
+      <nav class="video-grid chapter-videos" aria-label="Videos in this chapter">
+{%- for id in watch %}
+        {% videoCard id, 'span' %}
+{%- endfor %}
+      </nav>
+{%- endif %}
 {{ content | safe }}
 {%- for c in site.chapters %}{% if c.page == page.fileSlug %}
 {%- set before = site.chapters[loop.index0 - 1] %}{% set after = site.chapters[loop.index0 + 1] or site.chapters[0] %}

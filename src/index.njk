@@ -36,12 +36,10 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
           <div class="art-halo"></div>
           <div class="window on-computer">{% screen "script", "Script screen on a computer, showing The Lighthouse with cast and page status" %}</div>
           <div class="phone phone-back on-phone">
-            <div class="phone-top"><span></span></div>
             {% screen "script", "Script screen showing The Lighthouse with cast and page status" %}
           </div>
           <div class="phone phone-front">
-            <div class="phone-top"><span></span></div>
-            <img class="on-android" src="assets/screenshots/android-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken" width="860" height="1864"><img class="on-iphone" src="assets/screenshots/ios-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken" width="860" height="1864">
+            {% clip "rehearse", { only: 'phone' } %}
           </div>
           <div class="float-chip chip-one on-phone"><span class="chip-dot"></span> Listens to your lines</div>
           <div class="float-chip chip-two on-phone"><span class="chip-check">✓</span> Prompt when you're stuck</div>
@@ -247,33 +245,33 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
           </ul>
           <a class="btn btn-primary" href="docs/sharing.html">See how sharing works</a>
         </div>
-        <div class="window"><img class="on-android" src="assets/screenshots/windows-share.png" alt="Sharing The Lighthouse with the cast, on a computer" width="1770" height="1170"><img class="on-iphone" src="assets/screenshots/mac-share.png" alt="Sharing The Lighthouse with the cast, on a computer" width="1770" height="1170"></div>
+        <div><div class="window">{% clip "share", { only: 'computer' } %}</div></div>
       </div>
     </section>
 
     <section class="section" id="screens">
       <div class="wrap">
         <div class="section-head section-head-center">
-          <p class="eyebrow">A look inside</p>
-          <h2>Clear, focused, stage-ready screens.</h2>
-          <p class="section-lede">At home on Android, iPhone, Windows and Mac: use the switch at the top of the page to see each one. The play shown is our made-up demo, “The Lighthouse”.</p>
+          <p class="eyebrow">See it in action</p>
+          <h2>From script to stage, step by step.</h2>
+          <p class="section-lede">Use the switch at the top of the page to see it on Android, iPhone, Windows or Mac. The play is our made-up demo, “The Lighthouse”.</p>
         </div>
-        <div class="gallery">
+        <div class="gallery" data-relay>
           <figure class="shot">
-            <div class="mini-phone">{% screen "rehearsal", "Rehearsing screen with the words said so far in green and what the app heard below", { computer: 'typing' } %}</div>
-            <figcaption><span class="on-phone">Rehearsing with prompts</span><span class="on-computer">Typing lines from memory</span></figcaption>
+            <div class="mini-phone">{% clip "add-script" %}</div>
+            <figcaption><a href="docs/getting-started.html#video-add-script">Add your script</a></figcaption>
           </figure>
           <figure class="shot">
-            <div class="mini-phone">{% screen "cast", "Cast screen for choosing your part and everyone’s voices" %}</div>
-            <figcaption>Cast and voices</figcaption>
+            <div class="mini-phone">{% clip "voices" %}</div>
+            <figcaption><a href="docs/cast.html#video-voices">Give everyone a voice</a></figcaption>
           </figure>
           <figure class="shot">
-            <div class="mini-phone">{% screen "script", "Script view showing The Lighthouse, cast, page status and hidden lines" %}</div>
-            <figcaption>Script, casting and page status</figcaption>
+            <div class="mini-phone">{% clip "type" %}</div>
+            <figcaption><a href="docs/rehearsing.html#video-type">Practise without a sound</a></figcaption>
           </figure>
           <figure class="shot">
-            <div class="mini-phone">{% screen "progress", "Progress screen showing section status and tricky lines" %}</div>
-            <figcaption>Progress and tricky lines</figcaption>
+            <div class="mini-phone">{% clip "tricky" %}</div>
+            <figcaption><a href="docs/progress.html#video-tricky">Work on your tricky lines</a></figcaption>
           </figure>
         </div>
       </div>
@@ -382,17 +380,18 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
       <div class="wrap docs-grid">
         <div class="docs-copy">
           <p class="eyebrow">User guide</p>
-          <h2>Every screen, explained.</h2>
-          <p>Our illustrated guide takes you from adding your first play to polishing your final scene.</p>
+          <h2>Watch how it’s done.</h2>
+          <p>Our guide has a short video for everything you’ll want to do, with the steps written beside it. Learn to add your first play, or just look up the bit you need.</p>
           <div class="docs-actions">
-            <a class="btn btn-primary" href="docs/index.html">Read the user guide</a>
+            <a class="btn btn-primary" href="docs/index.html">Watch the guide</a>
             <a class="btn btn-outline" href="docs/getting-started.html">Get started</a>
           </div>
         </div>
-        <figure class="docs-preview">
-          <div class="paper-card paper-back">{% screen "rehearsal", "Illustrated user guide page showing the rehearsal screen with numbered annotations", { guide: true, computer: 'script' } %}</div>
-          <div class="paper-card paper-front">{% screen "rehearse-setup", "Illustrated user guide page showing the rehearsal setup screen with numbered annotations", { guide: true } %}</div>
-        </figure>
+        <div class="video-grid docs-videos">
+          {% videoCard "check" %}
+          {% videoCard "sing" %}
+          {% videoCard "self-tape" %}
+        </div>
       </div>
     </section>
 

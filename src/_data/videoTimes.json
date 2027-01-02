@@ -1,0 +1,584 @@
+{
+ "android": {
+  "add-script": {
+   "seconds": 12.43,
+   "steps": [
+    0.0,
+    6.63,
+    9.03
+   ]
+  },
+  "backup": {
+   "seconds": 14.83,
+   "steps": [
+    0.0,
+    4.3,
+    10.3
+   ]
+  },
+  "changes": {
+   "seconds": 9.3,
+   "steps": [
+    0.0,
+    3.4,
+    6.0
+   ]
+  },
+  "check": {
+   "seconds": 15.87,
+   "steps": [
+    0.0,
+    3.5,
+    13.07
+   ]
+  },
+  "edit": {
+   "seconds": 15.47,
+   "steps": [
+    0.0,
+    2.9,
+    10.23
+   ]
+  },
+  "listen": {
+   "seconds": 14.63,
+   "steps": [
+    0.0,
+    4.53,
+    8.53
+   ]
+  },
+  "mark": {
+   "seconds": 14.8,
+   "steps": [
+    0.0,
+    5.1,
+    9.0
+   ]
+  },
+  "part": {
+   "seconds": 9.03,
+   "steps": [
+    0.0,
+    2.7,
+    4.5
+   ]
+  },
+  "print": {
+   "seconds": 12.6,
+   "steps": [
+    0.0,
+    4.3,
+    8.0
+   ]
+  },
+  "read": {
+   "seconds": 12.13,
+   "steps": [
+    0.0,
+    4.63,
+    6.33
+   ]
+  },
+  "rehearse": {
+   "seconds": 22.93,
+   "steps": [
+    0.0,
+    3.4,
+    6.63,
+    10.47
+   ]
+  },
+  "self-tape": {
+   "seconds": 12.8,
+   "steps": [
+    0.0,
+    2.7,
+    9.7
+   ]
+  },
+  "share": {
+   "seconds": 23.17,
+   "steps": [
+    0.0,
+    5.3,
+    9.6
+   ]
+  },
+  "sing": {
+   "seconds": 15.63,
+   "steps": [
+    0.0,
+    5.63
+   ]
+  },
+  "style": {
+   "seconds": 11.3,
+   "steps": [
+    0.0,
+    2.9,
+    8.5
+   ]
+  },
+  "timing": {
+   "seconds": 16.4,
+   "steps": [
+    0.0,
+    2.8,
+    13.4
+   ]
+  },
+  "tricky": {
+   "seconds": 9.47,
+   "steps": [
+    0.0,
+    3.2,
+    5.43
+   ]
+  },
+  "type": {
+   "seconds": 12.5,
+   "steps": [
+    0.0,
+    3.8,
+    7.0
+   ]
+  },
+  "voices": {
+   "seconds": 11.5,
+   "steps": [
+    0.0,
+    2.6,
+    8.7
+   ]
+  }
+ },
+ "ios": {
+  "add-script": {
+   "seconds": 12.43,
+   "steps": [
+    0.0,
+    6.63,
+    9.03
+   ]
+  },
+  "backup": {
+   "seconds": 14.83,
+   "steps": [
+    0.0,
+    4.3,
+    10.3
+   ]
+  },
+  "changes": {
+   "seconds": 9.3,
+   "steps": [
+    0.0,
+    3.4,
+    6.0
+   ]
+  },
+  "check": {
+   "seconds": 15.13,
+   "steps": [
+    0.0,
+    3.5,
+    12.33
+   ]
+  },
+  "edit": {
+   "seconds": 14.73,
+   "steps": [
+    0.0,
+    3.63,
+    10.23
+   ]
+  },
+  "listen": {
+   "seconds": 14.63,
+   "steps": [
+    0.0,
+    4.53,
+    8.53
+   ]
+  },
+  "mark": {
+   "seconds": 14.8,
+   "steps": [
+    0.0,
+    5.1,
+    9.0
+   ]
+  },
+  "part": {
+   "seconds": 9.03,
+   "steps": [
+    0.0,
+    2.7,
+    4.5
+   ]
+  },
+  "print": {
+   "seconds": 12.6,
+   "steps": [
+    0.0,
+    4.3,
+    8.0
+   ]
+  },
+  "read": {
+   "seconds": 12.13,
+   "steps": [
+    0.0,
+    4.63,
+    6.33
+   ]
+  },
+  "rehearse": {
+   "seconds": 22.93,
+   "steps": [
+    0.0,
+    3.4,
+    6.63,
+    10.47
+   ]
+  },
+  "self-tape": {
+   "seconds": 12.8,
+   "steps": [
+    0.0,
+    2.7,
+    9.7
+   ]
+  },
+  "share": {
+   "seconds": 22.43,
+   "steps": [
+    0.0,
+    5.3,
+    9.6
+   ]
+  },
+  "sing": {
+   "seconds": 15.63,
+   "steps": [
+    0.0,
+    5.63
+   ]
+  },
+  "style": {
+   "seconds": 11.3,
+   "steps": [
+    0.0,
+    2.9,
+    8.5
+   ]
+  },
+  "timing": {
+   "seconds": 16.4,
+   "steps": [
+    0.0,
+    2.8,
+    13.4
+   ]
+  },
+  "tricky": {
+   "seconds": 9.47,
+   "steps": [
+    0.0,
+    3.2,
+    5.43
+   ]
+  },
+  "type": {
+   "seconds": 12.5,
+   "steps": [
+    0.0,
+    3.8,
+    7.0
+   ]
+  },
+  "voices": {
+   "seconds": 11.5,
+   "steps": [
+    0.0,
+    2.6,
+    8.7
+   ]
+  }
+ },
+ "mac": {
+  "add-script": {
+   "seconds": 13.5,
+   "steps": [
+    0.0,
+    7.43,
+    10.1
+   ]
+  },
+  "backup": {
+   "seconds": 16.43,
+   "steps": [
+    0.0,
+    4.83,
+    11.63
+   ]
+  },
+  "changes": {
+   "seconds": 9.83,
+   "steps": [
+    0.0,
+    3.67,
+    6.27
+   ]
+  },
+  "check": {
+   "seconds": 16.0,
+   "steps": [
+    0.0,
+    3.77,
+    12.93
+   ]
+  },
+  "edit": {
+   "seconds": 16.33,
+   "steps": [
+    0.0,
+    3.17,
+    10.57
+   ]
+  },
+  "listen": {
+   "seconds": 15.97,
+   "steps": [
+    0.0,
+    5.07,
+    9.07
+   ]
+  },
+  "mark": {
+   "seconds": 16.13,
+   "steps": [
+    0.0,
+    5.63,
+    9.8
+   ]
+  },
+  "part": {
+   "seconds": 9.83,
+   "steps": [
+    0.0,
+    2.97,
+    5.03
+   ]
+  },
+  "print": {
+   "seconds": 13.93,
+   "steps": [
+    0.0,
+    4.83,
+    9.07
+   ]
+  },
+  "read": {
+   "seconds": 12.93,
+   "steps": [
+    0.0,
+    4.9,
+    6.87
+   ]
+  },
+  "share": {
+   "seconds": 25.1,
+   "steps": [
+    0.0,
+    6.1,
+    10.67
+   ]
+  },
+  "sing": {
+   "seconds": 16.43,
+   "steps": [
+    0.0,
+    6.43
+   ]
+  },
+  "style": {
+   "seconds": 12.63,
+   "steps": [
+    0.0,
+    3.17,
+    9.57
+   ]
+  },
+  "timing": {
+   "seconds": 18.53,
+   "steps": [
+    0.0,
+    3.07,
+    15.27
+   ]
+  },
+  "tricky": {
+   "seconds": 9.27,
+   "steps": [
+    0.0,
+    3.47,
+    5.7
+   ]
+  },
+  "type": {
+   "seconds": 13.3,
+   "steps": [
+    0.0,
+    4.33,
+    7.53
+   ]
+  },
+  "voices": {
+   "seconds": 12.83,
+   "steps": [
+    0.0,
+    2.87,
+    9.77
+   ]
+  }
+ },
+ "windows": {
+  "add-script": {
+   "seconds": 13.5,
+   "steps": [
+    0.0,
+    7.43,
+    10.1
+   ]
+  },
+  "backup": {
+   "seconds": 15.7,
+   "steps": [
+    0.0,
+    4.83,
+    11.63
+   ]
+  },
+  "changes": {
+   "seconds": 9.83,
+   "steps": [
+    0.0,
+    3.67,
+    6.27
+   ]
+  },
+  "check": {
+   "seconds": 16.73,
+   "steps": [
+    0.0,
+    3.77,
+    13.67
+   ]
+  },
+  "edit": {
+   "seconds": 17.07,
+   "steps": [
+    0.0,
+    3.17,
+    11.3
+   ]
+  },
+  "listen": {
+   "seconds": 15.97,
+   "steps": [
+    0.0,
+    5.07,
+    9.07
+   ]
+  },
+  "mark": {
+   "seconds": 16.13,
+   "steps": [
+    0.0,
+    5.63,
+    9.8
+   ]
+  },
+  "part": {
+   "seconds": 9.83,
+   "steps": [
+    0.0,
+    2.97,
+    5.03
+   ]
+  },
+  "print": {
+   "seconds": 13.93,
+   "steps": [
+    0.0,
+    4.83,
+    9.07
+   ]
+  },
+  "read": {
+   "seconds": 12.93,
+   "steps": [
+    0.0,
+    4.9,
+    6.87
+   ]
+  },
+  "share": {
+   "seconds": 25.83,
+   "steps": [
+    0.0,
+    6.1,
+    10.67
+   ]
+  },
+  "sing": {
+   "seconds": 16.43,
+   "steps": [
+    0.0,
+    6.43
+   ]
+  },
+  "style": {
+   "seconds": 12.63,
+   "steps": [
+    0.0,
+    3.17,
+    9.57
+   ]
+  },
+  "timing": {
+   "seconds": 18.53,
+   "steps": [
+    0.0,
+    3.07,
+    15.27
+   ]
+  },
+  "tricky": {
+   "seconds": 9.27,
+   "steps": [
+    0.0,
+    3.47,
+    5.7
+   ]
+  },
+  "type": {
+   "seconds": 13.3,
+   "steps": [
+    0.0,
+    4.33,
+    7.53
+   ]
+  },
+  "voices": {
+   "seconds": 12.83,
+   "steps": [
+    0.0,
+    2.87,
+    9.77
+   ]
+  }
+ }
+}

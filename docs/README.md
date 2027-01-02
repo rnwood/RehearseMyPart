@@ -5,6 +5,7 @@ A branded, multi-page illustrated user guide for RehearseMyPart on Android, iPho
 - **Guide home:** `index.njk`
 - **Chapters:** `getting-started`, `scripts`, `cast`, `music`, `reading`, `rehearsing`, `progress`, `sharing`, `help`
 - **Styles:** `guide.css` (layered on the main site’s `../styles.css`)
+- **Videos:** `videos/android/`, `ios/`, `windows/` and `mac/` - 19 short films without sound (17 on computers), one for each main task. Their words are in `../src/_data/videos.json`
 - **Images:** `images/android/` and `images/ios/` - 33 numbered screenshots each, on a phone. The same 33 are in `android-fold/`, `ios-fold/`, `android-tablet/` and `ios-tablet/`, and all but `rehearsal` in `windows/` and `mac/`. The Android / iPhone / Windows / Mac switch in the header and the Phone / Folding phone / Tablet switch on each figure (both `../phone.js`) show one set at a time
 
 There is no PDF edition. Every page is a standalone HTML page using the main site's RehearseMyPart header and rnwood.co.uk footer, with a shared sidebar, previous/next navigation and single-column figure cards that adapt on small screens.
@@ -13,7 +14,9 @@ All screenshots use the fictional demo play **“The Lighthouse”** (TOM, KATHE
 
 ## Chapters
 
-1. **Guide home** — overview, how a rehearsal works, chapter cards and a concise Android/iPhone availability summary.
+Each main task leads with its video and steps. The numbered pictures are tucked under “Every button on this screen”. The sidebar’s order is in `../src/_data/site.json`.
+
+1. **Guide home** — all the tutorial videos, in the order you’d need them, then chapter cards.
 2. **Getting started** — first-run tour, demo play, practice library, adding a play, importing script files, exporting, importing, backups, cast packs and moving between phones.
 3. **Script & pages** — play screen and script view, adding pages (camera, photos, PDF, typed text), importing Fountain/Markdown/Final Draft/Word scripts, sections and page menus, warnings, checking pages, editing lines, line menus, search/find-replace/jump and line-classification notes.
 4. **Cast & voices** — cast cards, built-in, extra and installed voices, styles, pitch and speed, pronunciation dictionary, character notes, merging spellings and choosing who you are practising.

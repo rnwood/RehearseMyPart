@@ -27,7 +27,7 @@
     if (!button) return;
     const kind = button.dataset.phoneChoice ? 'phone' : 'size', value = button.dataset[`${kind}Choice`];
     // Pictures differ in height, so keep what's being read, or the switch that was tapped, where it is.
-    const reading = kind === 'size' ? button : [...document.querySelectorAll('main h2, main h3, main figure, main p')].find(el => el.getBoundingClientRect().top > 90);
+    const reading = kind === 'size' ? button : [...document.querySelectorAll('main :is(h2, h3, figure, p):not(aside *)')].find(el => el.getBoundingClientRect().top > 90);
     const before = reading && reading.getBoundingClientRect().top;
     root.style.overflowAnchor = 'none'; // Some browsers would correct it a second time.
     show(kind, value);

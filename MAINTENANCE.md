@@ -12,22 +12,25 @@ Everything below is in `src/`. Addresses end in `.html`, so `docs/music.njk` is 
 | `_data/site.json` | The guide’s chapters, in order. Adding one here puts it in the sidebar and the previous/next links; add its card to `docs/index.njk` too |
 | `join.njk`, `join.js` | Where a director’s invite link opens. It hands the code after the # to the app and sends it nowhere. **Invites already sent use this address, so never move it** |
 | `index.njk`, `styles.css`, `script.js` | Marketing landing page; App Store, Google Play, Microsoft Store and Mac App Store buttons show the “Coming soon” dialog |
+| `_data/videos.json`, `_data/videoTimes.json` | The tutorial videos: their titles, steps, order on the guide’s home page and which chapter each is in. The times come from filming, so don’t edit those |
+| `films.js` | Plays the videos: one at a time, without sound, while in view. Lights up the steps, and goes to one when it’s tapped. Nothing moves by itself for people who’ve asked their device for less motion |
 | `phone.js` | The Android / iPhone / Windows / Mac switch in every page’s header. It starts with a phone, and remembers what they pick |
 | `compare.njk` | Comparison with other line-learning apps, with sources. A shorter table is in `index.njk`: change both together, recheck every app’s own pages before each release, and update the “checked” date. Say “Not mentioned” unless the app’s own pages say no |
 | `privacy.njk` | Public privacy policy (used in App Store Connect and Play Console) |
 | `assets/` | Brand logos, favicon, social image and marketing screenshots |
-| `docs/index.njk` | User guide home / overview |
+| `docs/index.njk` | User guide home: a wall of videos, then the chapters |
 | `docs/getting-started.njk` | First-run tour, demo play, practice library, adding/importing a play, backups, cast packs and moving phones |
 | `docs/scripts.njk` | Script & pages: add/check pages, import formats, sections, page tools, editing lines, search/find-replace/jump and line-classification notes |
 | `docs/cast.njk` | Cast, parts, choosing and downloading voices, accents, expression, styles, pronunciation dictionary and coach notes |
 | `docs/music.njk` | Music, what to do with songs (sing, speak or skip) and timing |
-| `docs/reading.njk` | Reading the script and teleprompter |
-| `docs/rehearsing.njk` | Rehearsal setup, six ways to practise, style quiz, typing, reviews, getting voices ready, live marking, cue beep, loop/range, background playback, controls, prompts, singing and self-tape |
+| `docs/reading.njk` | Reading the script, teleprompter and printing |
+| `docs/rehearsing.njk` | Rehearsal setup, six ways to practise, style quiz, typing, reviews, getting voices ready, live marking, cue beep, loop/range, background playback, controls, prompts, singing, in the car and self-tape |
 | `docs/progress.njk` | Progress, trends, daily goal and streak, summaries, settings, display/accessibility, privacy and deleting data |
 | `docs/sharing.njk` | For directors and casts: sharing by Google Drive, OneDrive or file, invites, publishing changes, joining and what’s changed |
 | `docs/help.njk` | Single detailed Android/iPhone/Windows/Mac availability summary, voice differences + troubleshooting FAQ |
 | `docs/guide.css` | Guide layout, sidebar, shared figure cards and responsive rules |
-| `docs/images/android/`, `ios/`, `android-fold/`, `ios-fold/`, `android-tablet/`, `ios-tablet/`, `windows/`, `mac/` | The guide’s numbered screenshots, the same 33 names and numbers in each. `windows` and `mac` have no `rehearsal`, as speech is only checked on a phone |
+| `docs/images/android/`, `ios/`, `android-fold/`, `ios-fold/`, `android-tablet/`, `ios-tablet/`, `windows/`, `mac/` | The guide’s numbered screenshots, the same 34 names and numbers in each. `windows` and `mac` have no `rehearsal`, as speech is only checked on a phone |
+| `docs/videos/android/`, `ios/`, `windows/`, `mac/` | The videos, each with a still. `rehearse` and `self-tape` are only on phones |
 | `404.njk`, `robots.txt`, `sitemap.njk`, `.nojekyll` | Static hosting support |
 
 There is **no PDF guide** and no PDF download link. Do not add one.
@@ -48,10 +51,14 @@ There is **no PDF guide** and no PDF download link. Do not add one.
 4. **Demo content only.** All screenshots and examples use the fictional musical “The Lighthouse” (TOM, KATHERINE, “Lamp song”). Never publish licensed show scripts, lyrics or media.
 5. **Callouts must match.** Every numbered blue badge on an annotated screenshot needs a matching numbered legend item; rewrite legends in customer language when the app UI changes. Drop any obsolete figure and its image so no orphan files remain.
 
+6. **Lead with the video.** Each main task starts with `{% video "id" %}` straight after its heading, and its steps are the instructions, so don’t write them out again below. What follows is only what the video doesn’t cover. Numbered pictures go inside `{% more %}`, which tucks them away under “Every button on this screen”.
+7. **Videos have no sound and no words of their own.** The words are the steps beside them, which are real text for screen readers and searching. Keep to one action a step.
+
 ## When the app changes
 
 1. Update the app on both Android and iOS (see the private app repo's `MAINTENANCE.md`).
 2. Retake the screenshots with `docs/guide/tools/capture.py` in the app repo, then copy the numbered ones into this repo's matching `src/docs/images/` folders (all eight), and the plain cast, library, progress, rehearsal, script and summary ones to `src/assets/screenshots/android-*.png` and `ios-*.png`. For `windows-*.png` and `mac-*.png`, it’s cast, library, progress, script, share, summary and typing. Do not publish the manifest.
+   If anything in a video looks different now, film it again with `docs/guide/tools/film.py` there. Copy its `.mp4` and `.jpg` files into `src/docs/videos/` and `times.json` to `src/_data/videoTimes.json`. On the website, `{% clip "id" %}` shows a video and `{% videoCard "id" %}` a still that goes to it in the guide.
 3. Update the guide copy in `src/docs/*.njk` (and `guide.css` if layout changes). Keep figure cards and legends consistent.
 4. Update `index.html` feature cards, platform cards, FAQ and docs section; update `privacy.html` if permissions/data handling change.
 5. The sitemap makes itself. Keep `privacy.html` in step with permissions/data handling.
@@ -72,6 +79,7 @@ Then serve the site locally (for example `python -m http.server 8899 --directory
 
 - Homepage loads with no broken images and all the store and download buttons open the “Coming soon” dialog.
 - Every guide page returns 200, has branded header/footer, no broken images or internal links, no banned internal terms and no PDF links.
+- Each video plays when scrolled to, on all four devices, and its steps light up. Use Edge or Chrome, as Playwright’s own browser can’t play them.
 - Figure cards display cleanly on desktop and mobile; sidebar navigation is visible on mobile.
 - The Android / iPhone / Windows / Mac switch changes every picture, is remembered on the next page, and fits the header at every width.
 - `join.html` with a code after the # offers to open the app, and without one says the link is incomplete.

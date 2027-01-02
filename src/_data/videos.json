@@ -1,0 +1,117 @@
+[
+  {
+    "title": "Get your script ready",
+    "videos": [
+      { "id": "add-script", "title": "Add your script", "page": "getting-started", "steps": [
+        ["Start a play.", "Tap <b>Add a play</b> and type its name."],
+        ["Bring in your pages.", "<span class=\"on-phone\">Scan them with your camera. You can also choose photos or a PDF, or paste the text.</span><span class=\"on-computer\">Choose photos or a PDF, or paste the text. Photos work best taken straight on, in good light.</span>"],
+        ["Let the app sort it out.", "It works out who says what, and which parts are stage directions."]
+      ] },
+      { "id": "check", "title": "Check a page", "page": "scripts", "steps": [
+        ["Open a page that needs checking.", "Your photo appears <span class=\"on-phone\">above</span><span class=\"on-computer\">beside</span> the words, so you can compare them."],
+        ["Fix what’s wrong.", "Tap the line, correct it and tap <b>Save</b>."],
+        ["Mark it as right.", "Tap <b>Looks right, next page</b> and keep going."]
+      ] },
+      { "id": "edit", "title": "Change or cut a line", "page": "scripts", "steps": [
+        ["Tap a line.", "Its menu has everything you can do with it."],
+        ["Change the words.", "Tap <b>Edit words or speaker</b>, type the new words and tap <b>Save</b>."],
+        ["Cut a line.", "<b>Hide when practising</b> keeps it in the script, but skips it in rehearsal."]
+      ] },
+      { "id": "part", "title": "Choose your part", "page": "cast", "steps": [
+        ["Tap Practising.", "It’s at the top of the play."],
+        ["Tick your part.", "Playing more than one role? Tick them all."],
+        ["Find your lines.", "Go back, and they’re highlighted all through the script."]
+      ] },
+      { "id": "voices", "title": "Give everyone a voice", "page": "cast", "steps": [
+        ["Open Cast.", "Everyone in the play is here, biggest parts first."],
+        ["Try some voices.", "Tap a character’s voice, then <b>▶</b> to hear each one."],
+        ["Pick your favourite.", "Tap a voice to choose it. The character uses it from now on."]
+      ] }
+    ]
+  },
+  {
+    "title": "Learn your lines",
+    "videos": [
+      { "id": "style", "title": "Find what suits you", "page": "rehearsing", "steps": [
+        ["Ask for help choosing.", "Tap <b>Help me choose</b> on the Rehearse screen."],
+        ["Answer a few questions.", "Such as where you’ll practise, and how well you know your lines."],
+        ["Use the suggestion.", "Tap <b>Use these</b> and it’s all set up for you."]
+      ] },
+      { "id": "rehearse", "title": "Rehearse out loud", "page": "rehearsing", "phonesOnly": true, "steps": [
+        ["Start rehearsing.", "With <b>Listen and correct</b> chosen, tap <b>Start</b>. The app reads the other parts."],
+        ["Say your line.", "Each word turns green as the app hears it."],
+        ["Get stuck.", "Stop for a moment and it gives you the next few words."],
+        ["Make a slip.", "It tells you what the words should be, and you have another go."]
+      ] },
+      { "id": "type", "title": "Practise without a sound", "page": "rehearsing", "steps": [
+        ["Choose Type it silently.", "Then tap <b>Start</b>, and read your cue."],
+        ["Type the first letters.", "Just one for each word of your line. Words appear as you get them."],
+        ["Stuck on one?", "Tap <b>Show the word</b>, then carry on."]
+      ] },
+      { "id": "mark", "title": "Mark yourself", "page": "rehearsing", "steps": [
+        ["Choose Mark it yourself.", "Then tap <b>Start</b>. The app reads your cue."],
+        ["Say it from memory.", "Then tap the line to see if you had it right."],
+        ["Say how it went.", "<b>Got it</b> moves on. <b>Not quite</b> reads you the line first."]
+      ] },
+      { "id": "listen", "title": "Listen to the play", "page": "rehearsing", "steps": [
+        ["Choose Listen along.", "Then tap <b>Start</b>."],
+        ["Sit back.", "You’ll hear every line, yours included, with the script following along."],
+        ["Take control.", "Pause, carry on or skip ahead whenever you like."]
+      ] },
+      { "id": "tricky", "title": "Work on your tricky lines", "page": "progress", "steps": [
+        ["Open Progress.", "See how well you know your part."],
+        ["Look for weak spots.", "Each scene has its own score, and lines that tripped you up are listed below."],
+        ["Practise just those.", "Tap <b>Practise these</b>. Each one comes with its cue."]
+      ] }
+    ]
+  },
+  {
+    "title": "Sing it, read it, film it",
+    "videos": [
+      { "id": "sing", "title": "Sing with the music", "page": "music", "steps": [
+        ["Go to the song.", "Tap one of its lines, then <b>Practise from here</b> and <b>Start</b>."],
+        ["Sing along.", "The words light up in time with the track."]
+      ] },
+      { "id": "timing", "title": "Match words to the music", "page": "music", "steps": [
+        ["Open the song.", "Tap <b>Time words</b> beside it."],
+        ["Tap along.", "Press <b>Play</b>, then tap the big button as each phrase begins. The app allows for your reaction time."],
+        ["Save.", "If one’s a little out, nudge it with <b>−</b> or <b>+</b> first."]
+      ] },
+      { "id": "read", "title": "Read and use the teleprompter", "page": "reading", "steps": [
+        ["Tap Read.", "See the whole play as one clean script."],
+        ["Open the teleprompter.", "The words fill the screen."],
+        ["Tap Start.", "The script scrolls by itself. Change the speed and text size to suit you."]
+      ] },
+      { "id": "print", "title": "Print the script", "page": "reading", "steps": [
+        ["Open More, then Print.", "It’s on the play screen."],
+        ["Choose what you’d like.", "Here, it’s just your lines and their cues, with yours left blank to fill in from memory."],
+        ["Print it.", "Send it to a printer, or keep it as a PDF."]
+      ] },
+      { "id": "self-tape", "title": "Film a self-tape", "page": "rehearsing", "phonesOnly": true, "steps": [
+        ["Get ready.", "Tap <b>Self-tape</b> on the Rehearse screen, and choose the <b>Front</b> or <b>Back</b> camera."],
+        ["Record.", "Tap <b>● Record</b>. The app reads the other parts, and shows your lines over the picture."],
+        ["Finish.", "Tap <b>■ Stop</b> to save it, then <b>Share</b> if you’d like to send it."]
+      ] }
+    ]
+  },
+  {
+    "title": "Work with your cast",
+    "videos": [
+      { "id": "share", "title": "Share a script with your cast", "page": "sharing", "steps": [
+        ["Share it.", "Open <b>More</b>, then <b>Share with cast</b>, and choose how."],
+        ["Invite everyone.", "They scan the code, or open the link you send."],
+        ["Keep it up to date.", "Edit as usual, then tap <b>Publish changes</b>. The whole cast gets the new words."]
+      ] },
+      { "id": "changes", "title": "Learn what’s changed", "page": "sharing", "steps": [
+        ["Spot the notice.", "When your director changes the script, tap <b>See what’s changed</b>."],
+        ["Look it over.", "New, reworded and cut lines are listed scene by scene."],
+        ["Learn the new words.", "Tap <b>Practise my changes</b> to go over just those."]
+      ] },
+      { "id": "backup", "title": "Back up, or move to a new device", "page": "getting-started", "steps": [
+        ["Export the play.", "Open its <b class=\"menu-dots\"><span class=\"on-android\">⋮</span><span class=\"on-iphone\">⋯</span></b> menu in your library and tap <b>Export</b>."],
+        ["Decide about your progress.", "Tick the box to take your part and practice history with you, then tap <b>Export</b>."],
+        ["Bring it back.", "On your other device, tap <b>Import</b> and choose the file."]
+      ] }
+    ]
+  }
+]

@@ -8,9 +8,10 @@ Checks:
 - every link to a place on a page (#like-this) has somewhere to go
 - every annotated image under docs/images is referenced, and all its versions (Android and iPhone: phone, folding phone and tablet; Windows and Mac) are on the same page
 - every page has the Android / iPhone / Windows / Mac switch, and every figure the phone / folding phone / tablet one
+- every tutorial video is in the guide once, on the page and with as many steps as _data/videos.json says, and has all its versions, each with a still
 - every figure shows the same numbers as its legend, and figures with no computer picture are only the ones listed in PHONES_ONLY
 """
-import os, re, sys, glob
+import json, os, re, sys, glob
 from html.parser import HTMLParser
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -99,6 +100,20 @@ def main():
                 problems.append(f"{os.path.relpath(path, ROOT)}: a legend skips or repeats a number: {numbers}")
         if not text.count("screenshots/android-") == text.count("screenshots/ios-"):
             problems.append(f"{os.path.relpath(path, ROOT)}: screenshots don't pair up")
+    videos = [v for g in json.load(open(os.path.join(REPO, "src", "_data", "videos.json"), encoding="utf-8")) for v in g["videos"]]
+    times = json.load(open(os.path.join(REPO, "src", "_data", "videoTimes.json"), encoding="utf-8"))
+    wanted = set()
+    for v in videos:
+        pages = [os.path.relpath(p, ROOT).replace("\\", "/") for p in html_files for _ in range(open(p, encoding="utf-8").read().count(f'id="video-{v["id"]}"'))]
+        if pages != [f"docs/{v['page']}.html"]:
+            problems.append(f"video {v['id']} should be once on {v['page']}, not {pages}")
+        for device in ("android", "ios") + (() if v.get("phonesOnly") else ("windows", "mac")):
+            wanted |= {f"{device}/{v['id']}.mp4", f"{device}/{v['id']}.jpg"}
+            if len(times.get(device, {}).get(v["id"], {}).get("steps", [])) != len(v["steps"]):
+                problems.append(f"video {v['id']} on {device}: {len(v['steps'])} steps are written, but that's not how many it was filmed with")
+    filmed = {os.path.relpath(p, os.path.join(ROOT, "docs", "videos")).replace("\\", "/") for p in glob.glob(os.path.join(ROOT, "docs", "videos", "*", "*"))}
+    for name in sorted(wanted ^ filmed):
+        problems.append(f"video file {'missing' if name in wanted else 'not used'}: {name}")
     # no PDF files anywhere
     for p in glob.glob(os.path.join(ROOT, "**", "*.pdf"), recursive=True):
         problems.append(f"PDF file present: {os.path.relpath(p, ROOT)}")
@@ -118,7 +133,7 @@ def main():
         for p in problems:
             print("  " + p)
         return 1
-    print(f"Site check passed ({len(html_files)} HTML pages, {len(images)} guide images).")
+    print(f"Site check passed ({len(html_files)} HTML pages, {len(images)} guide images, {len(videos)} videos).")
     return 0
 
 if __name__ == "__main__":

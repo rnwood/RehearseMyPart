@@ -4,14 +4,14 @@
   "platforms": "Android, iPhone, Windows & Mac",
   "chapters": [
     { "page": "index", "title": "Guide home" },
-    { "page": "getting-started", "title": "Getting started" },
-    { "page": "scripts", "title": "Script & pages" },
-    { "page": "cast", "title": "Cast & voices" },
-    { "page": "music", "title": "Music & musicals" },
-    { "page": "reading", "title": "Reading the script" },
-    { "page": "rehearsing", "title": "Rehearsing" },
-    { "page": "progress", "title": "Progress & settings" },
-    { "page": "sharing", "title": "Sharing with a cast" },
-    { "page": "help", "title": "Help & availability" }
+    { "page": "getting-started", "title": "Getting started", "about": "Add a play, try the demo, and keep it all backed up." },
+    { "page": "scripts", "id": "script-and-pages", "title": "Script & pages", "about": "Check what was scanned, change lines and put pages in order." },
+    { "page": "cast", "id": "cast-and-voices", "title": "Cast & voices", "about": "Choose your part, and how everyone else sounds." },
+    { "page": "rehearsing", "title": "Rehearsing", "about": "Six ways to practise, reviews, self-tape and practice in the car." },
+    { "page": "progress", "id": "progress-and-settings", "title": "Progress & settings", "about": "See what you know, and set the app up your way." },
+    { "page": "music", "id": "music-and-musicals", "title": "Music & musicals", "about": "Add backing tracks, then sing or speak the words." },
+    { "page": "reading", "id": "reading-the-script", "title": "Reading the script", "about": "Read the whole play, use the teleprompter or print it." },
+    { "page": "sharing", "id": "sharing-with-a-cast", "title": "Sharing with a cast", "about": "Directors: send your script out, and keep everyone up to date." },
+    { "page": "help", "id": "help-and-availability", "title": "Help & availability", "about": "Quick fixes, and what works on which device." }
   ]
 }

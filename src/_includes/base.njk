@@ -113,6 +113,9 @@
       <span>{{ site.platforms }} · coming soon</span>
     </div>
   </footer>
+{%- if isHome or inGuide %}
+  <script src="{{ root }}films.js"></script>
+{%- endif %}
 {%- if isHome %}
 
   <dialog id="store-dialog" class="store-dialog" aria-labelledby="store-dialog-title">
