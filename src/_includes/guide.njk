@@ -1,0 +1,36 @@
+---
+layout: base.njk
+---
+  <section class="guide-hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> User guide</p>
+      <h1>{{ heading }}</h1>
+      <p class="guide-lede">{{ lede | safe }}</p>
+    </div>
+  </section>
+  <div class="wrap guide-layout">
+    <aside class="guide-sidebar">
+      <nav class="guide-nav" aria-label="User guide sections">
+        <p class="guide-nav-title">User guide</p>
+        <ol>
+{%- for c in site.chapters %}
+          <li><a href="{{ c.page }}.html"{% if c.page == page.fileSlug %} aria-current="page"{% endif %}>{{ c.title }}</a></li>
+{%- endfor %}
+        </ol>
+      </nav>
+      <div class="guide-sidebar-note">
+        <strong>Coming soon to both stores</strong>
+        RehearseMyPart is nearly ready for {{ site.platforms | replace('&', 'and') }}. <a href="../index.html#platforms">Find out more →</a>
+      </div>
+    </aside>
+    <article class="guide-content">
+{{ content | safe }}
+{%- for c in site.chapters %}{% if c.page == page.fileSlug %}
+{%- set before = site.chapters[loop.index0 - 1] %}{% set after = site.chapters[loop.index0 + 1] or site.chapters[0] %}
+      <nav class="guide-pager" aria-label="Chapter navigation">
+        <a class="prev" href="{{ before.page }}.html"><span class="pager-label">← {{ 'Guide home' if before.page == 'index' else 'Previous' }}</span><span class="pager-title">{{ before.title }}</span></a>
+        <a class="next" href="{{ after.page }}.html"><span class="pager-label">{{ 'Guide home' if after.page == 'index' else 'Next' }} →</span><span class="pager-title">{{ after.title }}</span></a>
+      </nav>
+{%- endif %}{% endfor %}
+    </article>
+  </div>

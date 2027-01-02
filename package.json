@@ -1,0 +1,13 @@
+{
+  "name": "rehearsemypart-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "check": "python3 tools/check_site.py"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.2.0"
+  }
+}

@@ -1,0 +1,12 @@
+---
+permalink: sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.all | sort(false, false, 'url') %}{% if p.data.layout and not p.data.lost %}
+  <url>
+    <loc>{{ site.url }}{{ p.data.address }}</loc>
+    <changefreq>{{ 'yearly' if p.fileSlug == 'privacy' else 'monthly' }}</changefreq>
+  </url>
+{%- endif %}{% endfor %}
+</urlset>

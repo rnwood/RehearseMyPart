@@ -1,48 +1,11 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RehearseMyPart — Learn your lines. Own the stage.</title>
-  <meta name="description" content="RehearseMyPart helps actors learn their lines. It reads the other parts aloud, listens to yours and prompts you when you’re stuck. One-off purchase, no subscription. Coming soon to iPhone and Android.">
-  <meta name="theme-color" content="#0a3138">
-  <link rel="canonical" href="https://rnwood.github.io/RehearseMyPart/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://rnwood.github.io/RehearseMyPart/">
-  <meta property="og:title" content="RehearseMyPart - Learn your lines. Own the stage.">
-  <meta property="og:description" content="A private rehearsal partner for actors. It reads the other parts, listens to yours and prompts you when you’re stuck. Coming soon to iPhone and Android.">
-  <meta property="og:image" content="https://rnwood.github.io/RehearseMyPart/assets/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <script src="phone.js"></script>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="RehearseMyPart home">
-        <img src="assets/rehearsemypart-logo.png" alt="RehearseMyPart" width="280" height="42">
-      </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#compare">Compare</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#platforms">Platforms</a>
-        <a href="docs/index.html">User guide</a>
-      </nav>
-      <div class="phone-switch" role="group" aria-label="Show the app on">
-        <button type="button" data-phone-choice="android" aria-pressed="true">Android</button>
-        <button type="button" data-phone-choice="iphone" aria-pressed="false">iPhone</button>
-      </div>
-      <a class="nav-cta" href="#platforms">Get the app</a>
-    </div>
-  </header>
-
-  <main id="main">
+---
+layout: "base.njk"
+title: "RehearseMyPart — Learn your lines. Own the stage."
+description: "RehearseMyPart helps actors learn their lines. It reads the other parts aloud, listens to yours and prompts you when you’re stuck. One-off purchase, no subscription. Coming soon to iPhone and Android."
+ogType: "website"
+ogTitle: "RehearseMyPart - Learn your lines. Own the stage."
+ogDescription: "A private rehearsal partner for actors. It reads the other parts, listens to yours and prompts you when you’re stuck. Coming soon to iPhone and Android."
+---
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -444,47 +407,4 @@
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
-        <a href="https://rnwood.co.uk" aria-label="rnwood.co.uk">
-          <img src="assets/rnwood-logo.png" alt="rnwood.co.uk" width="230" height="40">
-        </a>
-        <p>RehearseMyPart is made by <a href="https://rnwood.co.uk">Rob Wood (rnwood.co.uk)</a></p>
-      </div>
-      <div class="footer-col">
-        <h4>Product</h4>
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing &amp; promises</a>
-        <a href="compare.html">Compare apps</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#platforms">Android &amp; iPhone</a>
-        <a href="#faq">FAQ</a>
-      </div>
-      <div class="footer-col">
-        <h4>User guide</h4>
-        <a href="docs/index.html">Guide home</a>
-        <a href="docs/getting-started.html">Getting started</a>
-        <a href="docs/rehearsing.html">Rehearsing</a>
-        <a href="docs/help.html">Help &amp; availability</a>
-        <a href="privacy.html">Privacy policy</a>
-      </div>
-    </div>
-    <div class="wrap footer-base">
-      <span>© 2026 rnwood.co.uk · RehearseMyPart</span>
-      <span>Android &amp; iPhone · coming soon</span>
-    </div>
-  </footer>
-
-  <dialog id="store-dialog" class="store-dialog" aria-labelledby="store-dialog-title">
-    <div class="dialog-mark" aria-hidden="true">✦</div>
-    <h2 id="store-dialog-title">Coming soon</h2>
-    <p id="store-dialog-text">RehearseMyPart isn’t in the app stores yet, but it’s nearly ready. Check back soon!</p>
-    <button type="button" class="btn btn-primary" data-close>Got it</button>
-  </dialog>
-
-  <script src="script.js"></script>
-</body>
-</html>
+  

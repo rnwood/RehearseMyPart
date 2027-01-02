@@ -1,0 +1,16 @@
+{
+  "url": "https://rnwood.github.io/RehearseMyPart/",
+  "year": 2026,
+  "platforms": "Android & iPhone",
+  "chapters": [
+    { "page": "index", "title": "Guide home" },
+    { "page": "getting-started", "title": "Getting started" },
+    { "page": "scripts", "title": "Script & pages" },
+    { "page": "cast", "title": "Cast & voices" },
+    { "page": "music", "title": "Music & musicals" },
+    { "page": "reading", "title": "Reading the script" },
+    { "page": "rehearsing", "title": "Rehearsing" },
+    { "page": "progress", "title": "Progress & settings" },
+    { "page": "help", "title": "Help & availability" }
+  ]
+}

@@ -1,0 +1,119 @@
+{%- macro phoneSwitch() -%}
+<div class="phone-switch" role="group" aria-label="Show the app on">
+        <button type="button" data-phone-choice="android" aria-pressed="true">Android</button>
+        <button type="button" data-phone-choice="iphone" aria-pressed="false">iPhone</button>
+      </div>
+{%- endmacro -%}
+{%- set home = '' if isHome else root + 'index.html' -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+{%- if lost %}
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+{%- else %}
+  <meta name="description" content="{{ description | attr | safe }}">
+  <meta name="theme-color" content="#0a3138">
+  <link rel="canonical" href="{{ site.url }}{{ address }}">
+{%- if ogType %}
+  <meta property="og:type" content="{{ ogType }}">
+  <meta property="og:url" content="{{ site.url }}{{ address }}">
+  <meta property="og:title" content="{{ (ogTitle or title) | attr | safe }}">
+  <meta property="og:description" content="{{ (ogDescription or description) | attr | safe }}">
+  <meta property="og:image" content="{{ site.url }}assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+{%- endif %}
+  <link rel="icon" type="image/png" href="{{ root }}assets/favicon.png">
+  <link rel="apple-touch-icon" href="{{ root }}assets/apple-touch-icon.png">
+{%- endif %}
+  <script src="{{ root }}phone.js"></script>
+  <link rel="stylesheet" href="{{ root }}styles.css">
+{%- if inGuide %}
+  <link rel="stylesheet" href="guide.css">
+{%- elif not isHome and not lost %}
+  <link rel="stylesheet" href="docs/guide.css">
+{%- endif %}
+</head>
+<body>
+{%- if not lost %}
+  <a class="skip-link" href="#main">Skip to content</a>
+{%- endif %}
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '#top' if isHome else home }}" aria-label="RehearseMyPart home">
+        <img src="{{ root }}assets/rehearsemypart-logo.png" alt="RehearseMyPart" width="280" height="42">
+      </a>
+{%- if not lost %}
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ home }}#features">Features</a>
+{%- if isHome %}
+        <a href="#pricing">Pricing</a>
+        <a href="#compare">Compare</a>
+{%- endif %}
+        <a href="{{ home }}#how-it-works">How it works</a>
+        <a href="{{ home }}#platforms">Platforms</a>
+        <a href="{{ 'index.html' if inGuide else 'docs/index.html' }}"{% if inGuide %} aria-current="page"{% endif %}>User guide</a>
+      </nav>
+{%- endif %}
+      {{ phoneSwitch() }}
+      <a class="nav-cta" href="{{ '#platforms' if isHome else home }}">{{ 'Get the app' if isHome else ('Back home' if lost else 'Back to site') }}</a>
+    </div>
+  </header>
+
+  <main id="main">
+{{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+{%- if not lost %}
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="https://rnwood.co.uk" aria-label="rnwood.co.uk">
+          <img src="{{ root }}assets/rnwood-logo.png" alt="rnwood.co.uk" width="230" height="40">
+        </a>
+        <p>RehearseMyPart is made by <a href="https://rnwood.co.uk">Rob Wood (rnwood.co.uk)</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="{{ home }}#features">Features</a>
+{%- if isHome %}
+        <a href="#pricing">Pricing &amp; promises</a>
+        <a href="compare.html">Compare apps</a>
+{%- endif %}
+        <a href="{{ home }}#how-it-works">How it works</a>
+        <a href="{{ home }}#platforms">{{ site.platforms }}</a>
+        <a href="{{ home }}#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>User guide</h4>
+{%- set docs = '' if inGuide else 'docs/' %}
+        <a href="{{ docs }}index.html">Guide home</a>
+        <a href="{{ docs }}getting-started.html">Getting started</a>
+        <a href="{{ docs }}rehearsing.html">Rehearsing</a>
+        <a href="{{ docs }}help.html">Help &amp; availability</a>
+        <a href="{{ root }}privacy.html">Privacy policy</a>
+      </div>
+    </div>
+{%- endif %}
+    <div class="wrap footer-base">
+      <span>© {{ site.year }} rnwood.co.uk · RehearseMyPart</span>
+      <span>{{ site.platforms }} · coming soon</span>
+    </div>
+  </footer>
+{%- if isHome %}
+
+  <dialog id="store-dialog" class="store-dialog" aria-labelledby="store-dialog-title">
+    <div class="dialog-mark" aria-hidden="true">✦</div>
+    <h2 id="store-dialog-title">Coming soon</h2>
+    <p id="store-dialog-text">RehearseMyPart isn’t in the app stores yet, but it’s nearly ready. Check back soon!</p>
+    <button type="button" class="btn btn-primary" data-close>Got it</button>
+  </dialog>
+
+  <script src="script.js"></script>
+{%- endif %}
+</body>
+</html>

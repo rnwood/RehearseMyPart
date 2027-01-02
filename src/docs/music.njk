@@ -1,0 +1,76 @@
+---
+layout: "guide.njk"
+heading: "Music & musicals"
+lede: "Add a backing track, time the words and sing along."
+title: "Music & musicals — RehearseMyPart User Guide"
+description: "Add audio files or YouTube backing tracks, time lyrics and rehearse songs with karaoke highlighting in RehearseMyPart."
+ogType: "article"
+---
+<p class="intro">Attach an audio file or YouTube video to any point in your script. Sing along as the words light up, or speak them and have them checked.</p>
+
+<h2 id="add-music-to-a-page">Add music to a page</h2>
+<p>Open the line menu on the line before the song and choose <b>Add music below</b>, or tap <b>Add music</b> at the foot of the page. Then pick an audio file or paste a YouTube link.</p>
+<div class="figure-single">
+{% figure "fig-i_add_music", "add-music", "Adding music", "Add music sheet with a name, audio file button and YouTube link" %}
+Adding a song. It starts here and stops after the last sung line.
+---
+<li><span class="num">1</span><span><b>Name (optional).</b> Leave it blank to use the file’s name.</span></li>
+<li><span class="num">2</span><span><b>Choose an MP3 or other audio file.</b> It’s copied into the app, so it works offline.</span></li>
+<li><span class="num">3</span><span><b>Or paste a YouTube link.</b> You’ll need to be online whenever it plays.</span></li>
+<li><span class="num">4</span><span><b>Add.</b> For a YouTube link, this says <b>Add video</b>.</span></li>
+{% endfigure %}
+</div>
+<p>To end a song sooner, open the menu on its last line and choose <b>Stop music below</b>.</p>
+<div class="figure-single">
+{% figure "fig-i_music_row", "check-music", "A page with a song", "Check page scrolled to a song, with the Time words button, menu and the lines it covers" %}
+A page with a song. The purple bar shows which lines it covers.
+---
+<li><span class="num">1</span><span><b>Song.</b> Its title and how many lines are timed.</span></li>
+<li><span class="num">2</span><span><b>Time words.</b> Match the words to the track.</span></li>
+<li><span class="num">3</span><span><b class="menu-dots"><span class="on-android">⋮</span><span class="on-iphone">⋯</span> menu.</b> Rename or delete the song.</span></li>
+<li><span class="num">4</span><span><b>Lines during the music.</b> Sung lines have a ♪. Spoken ones, like TOM’s “Louder!”, don’t.</span></li>
+<li><span class="num">5</span><span><b>Music stops.</b> Where the song ends. You can delete this marker from its own menu.</span></li>
+{% endfigure %}
+</div>
+
+<h2 id="how-a-song-behaves">Sing it, speak it or skip it</h2>
+<p>When you set up a rehearsal, choose what to do with <b>Songs</b>:</p>
+<div class="guide-table-wrap">
+  <table class="guide-table">
+    <thead><tr><th>Choice</th><th>What happens</th><th>Sung words checked?</th></tr></thead>
+    <tbody>
+      <tr><td>Follow the music</td><td>The track plays and the words light up, so you can sing along.</td><td>No</td></tr>
+      <tr><td>Speak over the music</td><td>The track plays quietly while you speak the words in time with it.</td><td>Yes</td></tr>
+      <tr><td>Speak without music</td><td>No track. Speak the words like any other line.</td><td>Yes</td></tr>
+      <tr><td>Skip songs</td><td>Leaves out the music and the sung lines.</td><td>No</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Words are only checked in <b>Listen and correct</b>, in <b>Type it silently</b>, or by you in <b>Mark it yourself</b>. When they are, they count towards your progress. <a href="rehearsing.html#type-it-silently">Type it silently</a> plays no music: unless you skip songs, you type the words like any other line.</p>
+<div class="note-box"><strong>Speaking over the music?</strong> Wear headphones, so the app hears you and not the song. It works best if you’ve <a href="#time-the-words">timed the words</a> first.</div>
+<ul>
+  <li><strong>Spoken lines</strong> during a song are always checked as usual. The music dips while the app listens.</li>
+  <li><strong>The music ends</strong> after the last sung or timed line, at a <b>Music stops</b> marker or at the end of the section, whichever comes first.</li>
+  <li><strong>No backing track?</strong> Turn on <b>Skip songs without music</b> to leave those songs out. You’ll see it if your script has any.</li>
+</ul>
+<p>Lines in capitals are treated as sung. If the app gets one wrong, change <b>Sung?</b> in the <a href="scripts.html#edit-a-line">line editor</a>.</p>
+
+<h2 id="time-the-words">Time the words</h2>
+<ol class="guide-steps">
+  <li><strong>Open it.</strong> Tap <b>Time words</b> beside the song, then choose <b>By phrase</b> or <b>By word</b>.</li>
+  <li><strong>Tap along.</strong> Press <b>Play</b> and tap the big button as each phrase or word begins. The app allows for your reaction time.</li>
+  <li><strong>Fine-tune.</strong> Use <b>−</b> and <b>+</b> to nudge a time by 0.1 seconds, then tap <b>Save</b>.</li>
+</ol>
+<div class="figure-single">
+{% figure "fig-i_timing", "timing", "Timing the words", "Time words screen with phrases, their times, adjustment buttons, playback controls and the tap button" %}
+Timing a song. A dash means that phrase hasn’t been timed yet.
+---
+<li><span class="num">1</span><span><b>By phrase / By word / Clear.</b> <b>Clear</b> removes every time you’ve set.</span></li>
+<li><span class="num">2</span><span><b>Save.</b></span></li>
+<li><span class="num">3</span><span><b>Phrases or words.</b> The highlighted one is next.</span></li>
+<li><span class="num">4</span><span><b>− and +.</b> Nudge a time earlier or later.</span></li>
+<li><span class="num">5</span><span><b>Play or Pause, From the start and the clock.</b></span></li>
+<li><span class="num">6</span><span><b>Tap button.</b> Tap as each phrase or word starts.</span></li>
+{% endfigure %}
+</div>
+<p>If the app says a song has no words, check that a <b>Music stops</b> marker isn’t sitting too early.</p>
