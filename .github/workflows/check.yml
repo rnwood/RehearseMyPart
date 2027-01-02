@@ -1,5 +1,6 @@
-name: Site check
+name: Site
 
+# Checks every change, and publishes main. In the repository's settings, Pages has to be set to take the site from GitHub Actions.
 on:
   push:
   pull_request:
@@ -10,5 +11,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
       - name: Check brand, links and guide images
         run: python3 tools/check_site.py
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with: { path: _site }
+
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.publish.outputs.page_url }}' }
+    concurrency: { group: pages, cancel-in-progress: false }
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

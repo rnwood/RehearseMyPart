@@ -49,10 +49,10 @@ button { font: inherit; cursor: pointer; }
   backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(10,49,56,.09);
 }
-.header-inner { min-height: 76px; display: flex; align-items: center; gap: 28px; }
+.header-inner { min-height: 76px; display: flex; align-items: center; gap: 24px; }
 .brand { display: inline-flex; align-items: center; flex: 0 0 auto; }
 .brand img { height: 38px; width: auto; }
-.site-nav { display: flex; align-items: center; gap: 26px; margin-left: auto; }
+.site-nav { display: flex; align-items: center; gap: 22px; white-space: nowrap; margin-left: auto; }
 .site-nav a { color: var(--ink-2); font-size: 15px; font-weight: 650; letter-spacing: -.005em; }
 .site-nav a:hover { color: var(--teal-dark); text-decoration: none; }
 .nav-cta {
@@ -63,15 +63,19 @@ button { font: inherit; cursor: pointer; }
 }
 .nav-cta:hover { background: var(--ink); text-decoration: none; }
 
-/* Android or iPhone: phone.js puts the choice on <html>, and everything marked for the other phone is hidden. */
+/* Android, iPhone, Windows or Mac: phone.js puts the choice on <html>, and everything marked for the others is hidden.
+   Windows looks and is worded like Android, and a Mac like an iPhone, so on-android and on-iphone cover those too. */
 .phone-switch { display: none; flex: 0 0 auto; padding: 3px; border-radius: 999px; background: var(--mint-soft); border: 1px solid var(--line-strong); }
 html[data-phone] .phone-switch { display: inline-flex; }
 .phone-switch button { border: 0; background: transparent; color: var(--ink-2); min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 700; }
 .phone-switch button:hover { color: var(--teal-dark); }
-html:not([data-phone="iphone"]) [data-phone-choice="android"], html[data-phone="iphone"] [data-phone-choice="iphone"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(10,49,56,.22); }
-html:not([data-phone="iphone"]) .on-iphone, html[data-phone="iphone"] .on-android { display: none !important; }
-@media (max-width: 1080px) { html[data-phone] .nav-cta { display: none; } }
-@media (max-width: 920px) { .site-nav { display: none; } .phone-switch { margin-left: auto; } }
+html:not([data-phone="iphone"], [data-phone="windows"], [data-phone="mac"]) [data-phone-choice="android"], html[data-phone="iphone"] [data-phone-choice="iphone"],
+html[data-phone="windows"] [data-phone-choice="windows"], html[data-phone="mac"] [data-phone-choice="mac"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(10,49,56,.22); }
+html:not([data-phone="iphone"], [data-phone="mac"]) .on-iphone, html:is([data-phone="iphone"], [data-phone="mac"]) .on-android,
+html:not([data-phone="windows"]) .on-windows, html:not([data-phone="mac"]) .on-mac,
+html:is([data-phone="windows"], [data-phone="mac"]) .on-phone, html:not([data-phone="windows"], [data-phone="mac"]) .on-computer { display: none !important; }
+@media (max-width: 1240px) { .header-inner { gap: 20px; } .site-nav { gap: 18px; } .device-switch button { padding: 0 10px; font-size: 13px; } html[data-phone] .nav-cta { display: none; } }
+@media (max-width: 1080px) { .site-nav { display: none; } .device-switch { margin-left: auto; } }
 
 /* ---------- shared ---------- */
 .eyebrow {
@@ -251,6 +255,24 @@ h3 { font-size: 22px; line-height: 1.15; margin: 0 0 10px; }
 .mini-phone img { border-radius: 20px; width: 100%; }
 .shot figcaption { color: #3d5b61; font-size: 14px; font-weight: 600; line-height: 1.4; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 
+/* A computer's pictures are in a window instead. */
+html:is([data-phone="windows"], [data-phone="mac"]) .mini-phone { width: 100%; padding: 0; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line-strong); }
+html:is([data-phone="windows"], [data-phone="mac"]) .mini-phone img { border-radius: 0; }
+html:is([data-phone="windows"], [data-phone="mac"]) .gallery { grid-template-columns: repeat(2, 1fr); gap: 34px 28px; }
+.window { background: #fff; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; box-shadow: 0 30px 60px -28px rgba(10,49,56,.5); }
+.window img { display: block; width: 100%; height: auto; }
+.window::before, html:is([data-phone="windows"], [data-phone="mac"]) .mini-phone::before { content: ""; display: block; height: 24px; border-bottom: 1px solid var(--line); background: #eef4f2; }
+html[data-phone="mac"] :is(.window, .mini-phone)::before { background: radial-gradient(circle at 14px 50%, #ff5f57 4.5px, transparent 5px), radial-gradient(circle at 29px 50%, #febc2e 4.5px, transparent 5px), radial-gradient(circle at 44px 50%, #28c840 4.5px, transparent 5px), #eef4f2; }
+html:not([data-phone="mac"]) :is(.window, .mini-phone)::before { background: linear-gradient(#5b7378, #5b7378) right 42px center / 9px 1px no-repeat, linear-gradient(45deg, transparent 46%, #5b7378 46% 54%, transparent 54%) right 14px center / 9px 9px no-repeat, linear-gradient(-45deg, transparent 46%, #5b7378 46% 54%, transparent 54%) right 14px center / 9px 9px no-repeat, #eef4f2; }
+.hero-art .window { position: absolute; z-index: 1; inset: 60px 0 auto; }
+html:is([data-phone="windows"], [data-phone="mac"]) .hero-art .phone-front { right: auto; left: -18px; top: auto; bottom: 0; width: 168px; }
+
+/* ---------- for directors ---------- */
+.direct-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 54px; align-items: center; }
+.direct-grid > * { min-width: 0; }
+.direct-grid .ticks { margin: 22px 0 26px; }
+.direct-grid .ticks li { font-size: 16px; }
+
 /* ---------- platforms ---------- */
 .platform-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
 .platform-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 32px 30px; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; }
@@ -260,6 +282,7 @@ h3 { font-size: 22px; line-height: 1.15; margin: 0 0 10px; }
 .platform-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .icon-android { background: #f9e9e8; color: #8e2f2f; }
 .icon-ios { background: #f0e9f8; color: #6b3fa0; }
+.icon-computer { background: var(--mint-soft); color: var(--teal-dark); }
 .platform-head h3 { margin: 0 0 2px; font-size: 29px; }
 .status { margin: 0; font-size: 13px; font-weight: 700; color: var(--teal-dark); text-transform: uppercase; letter-spacing: .06em; }
 .platform-lede { margin: 0 0 15px; color: #405e64; font-size: 16px; }
@@ -346,12 +369,12 @@ h3 { font-size: 22px; line-height: 1.15; margin: 0 0 10px; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .steps .step:not(:last-child)::after { display: none; }
   .gallery { grid-template-columns: repeat(2, 1fr); gap: 32px 22px; }
-  .docs-grid { grid-template-columns: 1fr; gap: 20px; }
+  .docs-grid, .direct-grid { grid-template-columns: 1fr; gap: 20px; }
   .docs-preview { height: 440px; max-width: 560px; }
 }
 @media (max-width: 760px) {
   .site-nav { display: none; }
-  .nav-cta, .phone-switch { margin-left: auto; }
+  .nav-cta, .device-switch { margin-left: auto; }
   .header-inner { min-height: 68px; }
   .brand img { height: 33px; }
   .section { padding: 72px 0; }
@@ -368,7 +391,14 @@ h3 { font-size: 22px; line-height: 1.15; margin: 0 0 10px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
   .footer-brand { grid-column: 1 / -1; }
 }
+@media (max-width: 600px) {
+  .header-inner { flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px 0; }
+  .device-switch { width: 100%; margin: 0; }
+  .device-switch button { flex: 1 1 auto; padding: 0 4px; }
+}
 @media (max-width: 540px) {
+  html:is([data-phone="windows"], [data-phone="mac"]) .mini-phone { width: 100%; }
+  html:is([data-phone="windows"], [data-phone="mac"]) .gallery { grid-template-columns: 1fr; }
   .wrap { width: min(100% - 28px, 1160px); }
   body { font-size: 16px; }
   .feature-grid { grid-template-columns: 1fr; }
@@ -391,5 +421,4 @@ h3 { font-size: 22px; line-height: 1.15; margin: 0 0 10px; }
 @media (max-width: 380px) {
   .header-inner { gap: 12px; }
   .brand img { height: 26px; }
-  .phone-switch button { padding: 0 10px; }
 }

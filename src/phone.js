@@ -1,10 +1,11 @@
-// Which phone the site shows, and at what size in the guide: the visitor's last choice, or a guess from the device they're using.
+// Which phone or computer the site shows, and at what size in the guide: the visitor's last choice, or a guess from the device they're using.
+// People on a computer start with a phone, as that's where most will practise and it has every feature.
 // Loaded in <head>, before the page is drawn, so the right pictures appear straight away.
 (() => {
   const root = document.documentElement;
   const touch = matchMedia('(pointer: coarse)').matches;
   const choices = {
-    phone: { all: ['android', 'iphone'], guess: () => /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? 'iphone' : 'android' },
+    phone: { all: ['android', 'iphone', 'windows', 'mac'], guess: () => /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? 'iphone' : 'android' },
     size: { all: ['phone', 'fold', 'tablet'], guess: () => touch && Math.min(screen.width, screen.height) >= 720 ? 'tablet' : 'phone' },
   };
 

@@ -1,7 +1,7 @@
 ---
 layout: "base.njk"
-title: "RehearseMyPart User Guide — Android & iPhone"
-description: "How to use RehearseMyPart on Android and iPhone: add your script, choose your part and start rehearsing."
+title: "RehearseMyPart User Guide — Android, iPhone, Windows & Mac"
+description: "How to use RehearseMyPart on Android, iPhone, Windows and Mac: add your script, choose your part and start rehearsing."
 ogType: "article"
 ---
   <section class="guide-hero">
@@ -19,24 +19,24 @@ ogType: "article"
   <div class="wrap">
     <div class="section-head" style="margin-bottom:18px;">
       <p class="eyebrow">A look inside</p>
-      <h2 id="preview-title">One app, on Android and iPhone.</h2>
-      <p class="section-lede">The app looks the same on both. These screens show our made-up demo musical, <em>The Lighthouse</em>.</p>
+      <h2 id="preview-title">One app, on your phone and your computer.</h2>
+      <p class="section-lede">It works the same way on all of them. Use the switch at the top of the page to see yours. These screens show our made-up demo musical, <em>The Lighthouse</em>.</p>
     </div>
     <div class="home-preview-grid">
       <figure class="home-preview">
-        <div class="mini-phone"><img class="on-android" src="../assets/screenshots/android-library.png" alt="Library screen for The Lighthouse" width="860" height="1864"><img class="on-iphone" src="../assets/screenshots/ios-library.png" alt="Library screen for The Lighthouse" width="860" height="1864"></div>
+        <div class="mini-phone">{% screen "library", "Library screen for The Lighthouse" %}</div>
         <figcaption>Library</figcaption>
       </figure>
       <figure class="home-preview">
-        <div class="mini-phone"><img class="on-android" src="../assets/screenshots/android-cast.png" alt="Cast screen for The Lighthouse" width="860" height="2080"><img class="on-iphone" src="../assets/screenshots/ios-cast.png" alt="Cast screen for The Lighthouse" width="860" height="2080"></div>
+        <div class="mini-phone">{% screen "cast", "Cast screen for The Lighthouse" %}</div>
         <figcaption>Cast</figcaption>
       </figure>
       <figure class="home-preview">
-        <div class="mini-phone"><img class="on-android" src="../assets/screenshots/android-script.png" alt="Script view for The Lighthouse" width="860" height="1864"><img class="on-iphone" src="../assets/screenshots/ios-script.png" alt="Script view for The Lighthouse" width="860" height="1864"></div>
+        <div class="mini-phone">{% screen "script", "Script view for The Lighthouse" %}</div>
         <figcaption>Script view</figcaption>
       </figure>
       <figure class="home-preview">
-        <div class="mini-phone"><img class="on-android" src="../assets/screenshots/android-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken" width="860" height="1864"><img class="on-iphone" src="../assets/screenshots/ios-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken" width="860" height="1864"></div>
+        <div class="mini-phone">{% screen "rehearsal", "Rehearsal screen checking a line as it’s spoken", { computer: 'typing' } %}</div>
         <figcaption>Rehearsing</figcaption>
       </figure>
     </div>
@@ -109,8 +109,14 @@ ogType: "article"
         <p>See what you know and set the app up your way.</p>
         <span class="card-link">Open chapter →</span>
       </a>
-      <a class="guide-card" href="help.html">
+      <a class="guide-card" href="sharing.html">
         <span class="step-num">08</span>
+        <h3 id="sharing-with-a-cast">Sharing with a cast</h3>
+        <p>Directors: send your script out, and keep everyone up to date.</p>
+        <span class="card-link">Open chapter →</span>
+      </a>
+      <a class="guide-card" href="help.html">
+        <span class="step-num">09</span>
         <h3 id="help-and-availability">Help &amp; availability</h3>
         <p>Quick fixes and common questions.</p>
         <span class="card-link">Open chapter →</span>

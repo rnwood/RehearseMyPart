@@ -1,10 +1,10 @@
 ---
 layout: "base.njk"
 title: "RehearseMyPart — Learn your lines. Own the stage."
-description: "RehearseMyPart helps actors learn their lines. It reads the other parts aloud, listens to yours and prompts you when you’re stuck. One-off purchase, no subscription. Coming soon to iPhone and Android."
+description: "RehearseMyPart helps actors learn their lines. It reads the other parts aloud, listens to yours and prompts you when you’re stuck. One-off purchase, no subscription. Coming soon to iPhone, Android, Windows and Mac."
 ogType: "website"
 ogTitle: "RehearseMyPart - Learn your lines. Own the stage."
-ogDescription: "A private rehearsal partner for actors. It reads the other parts, listens to yours and prompts you when you’re stuck. Coming soon to iPhone and Android."
+ogDescription: "A private rehearsal partner for actors. It reads the other parts, listens to yours and prompts you when you’re stuck. Coming soon to iPhone, Android, Windows and Mac."
 ---
     <section class="hero" id="top">
       <div class="wrap hero-grid">
@@ -28,22 +28,23 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
               <span class="store-text"><small>Get it on</small><strong>Google Play</strong></span>
             </button>
           </div>
-          <p class="store-note">Coming soon to both stores.</p>
+          <p class="store-note">Coming soon to both stores, and to the Microsoft Store and Mac App Store for <a href="#platforms">Windows and Mac</a>.</p>
           <a class="text-link" href="docs/index.html">See how it works in the user guide <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="hero-art" aria-label="Preview of the RehearseMyPart app">
           <div class="art-halo"></div>
-          <div class="phone phone-back">
+          <div class="window on-computer">{% screen "script", "Script screen on a computer, showing The Lighthouse with cast and page status" %}</div>
+          <div class="phone phone-back on-phone">
             <div class="phone-top"><span></span></div>
-            <img class="on-android" src="assets/screenshots/android-script.png" alt="Script screen showing The Lighthouse with cast and page status" width="860" height="1864"><img class="on-iphone" src="assets/screenshots/ios-script.png" alt="Script screen showing The Lighthouse with cast and page status" width="860" height="1864">
+            {% screen "script", "Script screen showing The Lighthouse with cast and page status" %}
           </div>
           <div class="phone phone-front">
             <div class="phone-top"><span></span></div>
             <img class="on-android" src="assets/screenshots/android-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken" width="860" height="1864"><img class="on-iphone" src="assets/screenshots/ios-rehearsal.png" alt="Rehearsal screen checking a line as it’s spoken" width="860" height="1864">
           </div>
-          <div class="float-chip chip-one"><span class="chip-dot"></span> Listens to your lines</div>
-          <div class="float-chip chip-two"><span class="chip-check">✓</span> Prompt when you're stuck</div>
+          <div class="float-chip chip-one on-phone"><span class="chip-dot"></span> Listens to your lines</div>
+          <div class="float-chip chip-two on-phone"><span class="chip-check">✓</span> Prompt when you're stuck</div>
         </div>
       </div>
     </section>
@@ -116,8 +117,8 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
             <div class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M4 6.5h16v11H4z"/><path d="M8 10h8M8 13.5h5"/><path d="M8 21h8"/></svg>
             </div>
-            <h3><a href="docs/getting-started.html#send-a-cast-pack-to-scene-partners">Rehearse with your castmates</a></h3>
-            <p>Send the script to your castmates, and they can record their lines for you to rehearse with. On your own? Try the demo or a classic scene.</p>
+            <h3><a href="docs/sharing.html">Keep the whole cast in step</a></h3>
+            <p>Directing? Share your script with the cast, and publish changes whenever it’s cut or rewritten. Castmates can also <a href="docs/getting-started.html#send-a-cast-pack-to-scene-partners">record their lines</a> for each other.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true">
@@ -131,13 +132,13 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
               <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.5 7 9.5 4.1-2 7-5.2 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
             </div>
             <h3><a href="docs/progress.html#privacy-and-your-data">Private and portable</a></h3>
-            <p>You don’t need an account, and your scripts and recordings are stored on your phone. Back up or move a play with a single file.</p>
+            <p>You don’t need an account, and your scripts and recordings are stored on your device. Back up or move a play with a single file.</p>
           </article>
           <article class="feature-card">
             <div class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.2 2.4 2.4 4.9-5.1"/></svg>
             </div>
-            <h3><a href="docs/help.html#android-and-iphone-availability">Everything included</a></h3>
+            <h3><a href="docs/help.html#what-works-where">Everything included</a></h3>
             <p>Every feature comes with the app. There’s no premium version and nothing extra to unlock.</p>
           </article>
         </div>
@@ -149,7 +150,7 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
         <div class="section-head section-head-center">
           <p class="eyebrow">Fair and simple</p>
           <h2>One-off purchase. Everything included.</h2>
-          <p class="section-lede">Buy it once from your app store and get everything.</p>
+          <p class="section-lede">Buy it once from your app store and get everything. The same goes for the Windows and Mac apps.</p>
         </div>
         <div class="usp-grid">
           <article class="usp-card">
@@ -170,7 +171,7 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
           <article class="usp-card">
             <span class="usp-mark" aria-hidden="true">&#10003;</span>
             <h3>Yours to keep</h3>
-            <p>Save your plays as backup files, and move them between Android and iPhone.</p>
+            <p>Save your plays as backup files, and move them between your phone and computer.</p>
           </article>
         </div>
       </div>
@@ -232,28 +233,46 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
       </div>
     </section>
 
+    <section class="section" id="directors">
+      <div class="wrap direct-grid">
+        <div>
+          <p class="eyebrow">For directors</p>
+          <h2>One script. The whole cast on the same page.</h2>
+          <p class="section-lede">Cut a scene at the table and everyone has the new words by the next rehearsal.</p>
+          <ul class="ticks">
+            <li><strong>You own the words.</strong> The cast can’t change them, so nobody learns an old version.</li>
+            <li><strong>Changes find their way.</strong> Publish once, and each actor sees what’s new and which lines are theirs.</li>
+            <li><strong>Their work stays theirs.</strong> Parts, progress, notes and recordings are kept when the script changes.</li>
+            <li><strong>Kept in your own account.</strong> Use Google Drive or OneDrive, personal or from work or school. Or just send a file.</li>
+          </ul>
+          <a class="btn btn-primary" href="docs/sharing.html">See how sharing works</a>
+        </div>
+        <div class="window"><img class="on-android" src="assets/screenshots/windows-share.png" alt="Sharing The Lighthouse with the cast, on a computer" width="1770" height="1170"><img class="on-iphone" src="assets/screenshots/mac-share.png" alt="Sharing The Lighthouse with the cast, on a computer" width="1770" height="1170"></div>
+      </div>
+    </section>
+
     <section class="section" id="screens">
       <div class="wrap">
         <div class="section-head section-head-center">
           <p class="eyebrow">A look inside</p>
           <h2>Clear, focused, stage-ready screens.</h2>
-          <p class="section-lede">At home on Android and iPhone: use the switch at the top of the page to see either one. The play shown is our made-up demo, “The Lighthouse”.</p>
+          <p class="section-lede">At home on Android, iPhone, Windows and Mac: use the switch at the top of the page to see each one. The play shown is our made-up demo, “The Lighthouse”.</p>
         </div>
         <div class="gallery">
           <figure class="shot">
-            <div class="mini-phone"><img class="on-android" src="assets/screenshots/android-rehearsal.png" alt="Rehearsing screen with the words said so far in green and what the app heard below" width="860" height="1864"><img class="on-iphone" src="assets/screenshots/ios-rehearsal.png" alt="Rehearsing screen with the words said so far in green and what the app heard below" width="860" height="1864"></div>
-            <figcaption>Rehearsing with prompts</figcaption>
+            <div class="mini-phone">{% screen "rehearsal", "Rehearsing screen with the words said so far in green and what the app heard below", { computer: 'typing' } %}</div>
+            <figcaption><span class="on-phone">Rehearsing with prompts</span><span class="on-computer">Typing lines from memory</span></figcaption>
           </figure>
           <figure class="shot">
-            <div class="mini-phone"><img class="on-android" src="assets/screenshots/android-cast.png" alt="Cast screen for choosing your part and everyone’s voices" width="860" height="2080"><img class="on-iphone" src="assets/screenshots/ios-cast.png" alt="Cast screen for choosing your part and everyone’s voices" width="860" height="2080"></div>
+            <div class="mini-phone">{% screen "cast", "Cast screen for choosing your part and everyone’s voices" %}</div>
             <figcaption>Cast and voices</figcaption>
           </figure>
           <figure class="shot">
-            <div class="mini-phone"><img class="on-android" src="assets/screenshots/android-script.png" alt="Script view showing The Lighthouse, cast, page status and hidden lines" width="860" height="1864"><img class="on-iphone" src="assets/screenshots/ios-script.png" alt="Script view showing The Lighthouse, cast, page status and hidden lines" width="860" height="1864"></div>
+            <div class="mini-phone">{% screen "script", "Script view showing The Lighthouse, cast, page status and hidden lines" %}</div>
             <figcaption>Script, casting and page status</figcaption>
           </figure>
           <figure class="shot">
-            <div class="mini-phone"><img class="on-android" src="assets/screenshots/android-progress.png" alt="Progress screen showing section status and tricky lines" width="860" height="1864"><img class="on-iphone" src="assets/screenshots/ios-progress.png" alt="Progress screen showing section status and tricky lines" width="860" height="1864"></div>
+            <div class="mini-phone">{% screen "progress", "Progress screen showing section status and tricky lines" %}</div>
             <figcaption>Progress and tricky lines</figcaption>
           </figure>
         </div>
@@ -264,8 +283,8 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Choose your stage</p>
-          <h2>Coming soon to Android and iPhone.</h2>
-          <p class="section-lede">We’re putting the finishing touches to both apps. They have the same built-in voices and nearly all the same features.</p>
+          <h2>Coming soon to your phone and your computer.</h2>
+          <p class="section-lede">Practise on your phone, with every feature to hand. Prepare and direct on your computer, with a full-size screen and keyboard. Plays move freely between them. <a href="docs/help.html#what-works-where">What works where</a>.</p>
         </div>
         <div class="platform-grid">
           <article class="platform-card">
@@ -311,6 +330,50 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
               <span class="store-text"><small>Download on the</small><strong>App Store — coming soon</strong></span>
             </button>
           </article>
+
+          <article class="platform-card">
+            <div class="platform-head">
+              <div class="platform-icon icon-computer" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M12 16v4M8 20h8"/></svg>
+              </div>
+              <div>
+                <h3>Windows</h3>
+                <p class="status">Coming soon to the Microsoft Store</p>
+              </div>
+            </div>
+            <p class="platform-lede">Room to work on the script.</p>
+            <ul class="ticks">
+              <li>Bring in scripts from a PDF, a photo, Word, Final Draft or Fountain</li>
+              <li>Share with your cast, and publish changes as you make them</li>
+              <li>Practise by typing or marking yourself, with your computer’s own voices</li>
+            </ul>
+            <button type="button" class="store-btn store-btn-wide" data-store="Microsoft Store" aria-haspopup="dialog">
+              <svg class="store-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
+              <span class="store-text"><small>Get it from the</small><strong>Microsoft Store — coming soon</strong></span>
+            </button>
+          </article>
+
+          <article class="platform-card platform-card-alt">
+            <div class="platform-head">
+              <div class="platform-icon icon-computer" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2.5 18.5h19"/></svg>
+              </div>
+              <div>
+                <h3>Mac</h3>
+                <p class="status">Coming soon to the Mac App Store</p>
+              </div>
+            </div>
+            <p class="platform-lede">The same, at home on a Mac.</p>
+            <ul class="ticks">
+              <li>Bring in scripts from a PDF, a photo, Word, Final Draft or Fountain</li>
+              <li>Share with your cast, and publish changes as you make them</li>
+              <li>Practise by typing or marking yourself, with your computer’s own voices</li>
+            </ul>
+            <button type="button" class="store-btn store-btn-wide" data-store="Mac App Store" aria-haspopup="dialog">
+              <svg class="store-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.8-.4 6.9 1.1 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.6-1-2.6-3.7ZM14.4 5.8c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.8 1 .1 2-.5 2.7-1.4Z"/></svg>
+              <span class="store-text"><small>Download on the</small><strong>Mac App Store — coming soon</strong></span>
+            </button>
+          </article>
         </div>
       </div>
     </section>
@@ -327,8 +390,8 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
           </div>
         </div>
         <figure class="docs-preview">
-          <div class="paper-card paper-back"><img class="on-android" src="docs/images/android/rehearsal.png" alt="Illustrated user guide page showing the rehearsal screen with numbered annotations" width="860" height="1864"><img class="on-iphone" src="docs/images/ios/rehearsal.png" alt="Illustrated user guide page showing the rehearsal screen with numbered annotations" width="860" height="1864"></div>
-          <div class="paper-card paper-front"><img class="on-android" src="docs/images/android/rehearse-setup.png" alt="Illustrated user guide page showing the rehearsal setup screen with numbered annotations" width="860" height="2360"><img class="on-iphone" src="docs/images/ios/rehearse-setup.png" alt="Illustrated user guide page showing the rehearsal setup screen with numbered annotations" width="860" height="2360"></div>
+          <div class="paper-card paper-back">{% screen "rehearsal", "Illustrated user guide page showing the rehearsal screen with numbered annotations", { guide: true, computer: 'script' } %}</div>
+          <div class="paper-card paper-front">{% screen "rehearse-setup", "Illustrated user guide page showing the rehearsal setup screen with numbered annotations", { guide: true } %}</div>
         </figure>
       </div>
     </section>
@@ -342,15 +405,15 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
         <div class="faq-list">
           <details open>
             <summary>When can I download the app?</summary>
-            <p>Soon! It’s coming to the App Store and Google Play. We’ll add the links here as soon as it’s ready.</p>
+            <p>Soon! It’s coming to the App Store and Google Play, and to the Microsoft Store and Mac App Store for computers. We’ll add the links as soon as it’s ready.</p>
           </details>
           <details open>
             <summary>How much does it cost? Is there a subscription?</summary>
-            <p>You buy the app once and get everything. There’s <strong>no subscription, no in-app purchases and no ads</strong>. The price will be shown in your app store at launch.</p>
+            <p>You buy the app once and get everything. The Windows and Mac apps are one-off purchases too, from the Microsoft Store and Mac App Store. There’s <strong>no subscription, no in-app purchases and no ads</strong>. The prices will be shown in each store at launch.</p>
           </details>
           <details>
             <summary>What happens to my script and my voice?</summary>
-            <p>Your scripts, recordings and videos are stored on your phone, and only shared if you choose to share them or connect your own voice account. When the app listens to you, it uses your phone’s own speech recognition, which may go online depending on your device and settings. Read our <a href="privacy.html">privacy policy</a> for more.</p>
+            <p>Your scripts, recordings and videos are stored on your device, and only leave it if you choose to share them or connect your own voice account. When the app listens to you, it uses your phone’s own speech recognition, which may go online depending on your device and settings. Read our <a href="privacy.html">privacy policy</a> for more.</p>
           </details>
           <details>
             <summary>Can I use voices from another service?</summary>
@@ -369,12 +432,16 @@ ogDescription: "A private rehearsal partner for actors. It reads the other parts
             <p>Yes, choose as many as you like. Lines you share with others, such as “ALL”, are included.</p>
           </details>
           <details>
-            <summary>Can I move my plays to another phone?</summary>
-            <p>Yes, even between Android and iPhone. Export a backup, tick the box to include your progress, then import it on the other phone. <a href="docs/getting-started.html#back-up-and-move-between-phones">See how to move a play</a>.</p>
+            <summary>Can I move my plays to another phone or computer?</summary>
+            <p>Yes, even between Android and iPhone. Export a backup, tick the box to include your progress, then import it on the other one. <a href="docs/getting-started.html#back-up-and-move-between-phones">See how to move a play</a>.</p>
           </details>
           <details>
             <summary>Can I use it on a computer?</summary>
-            <p>There’s a desktop companion that runs in Chrome, Edge or Safari. You’ll need the phone app for scanning, speech recognition and self-tapes. <a href="docs/help.html#companions-and-desktop">What works on a computer</a>.</p>
+            <p>Yes, there’s an app for Windows and one for Mac. They’re ideal for preparing a script and sharing it with your cast. You’ll need a phone to have your words checked as you speak, scan with a camera or film a self-tape. <a href="docs/help.html#what-works-where">What works where</a>.</p>
+          </details>
+          <details>
+            <summary>I’m directing. Can my whole cast have the same script?</summary>
+            <p>Yes. Share it through your own Google Drive or OneDrive, personal or from work or school, and send the cast an invite. When you change the script, publish it and everyone gets the new version. Only you can change the words. <a href="docs/sharing.html">How sharing works</a>.</p>
           </details>
           <details>
             <summary>Does it work with Apple Watch or CarPlay?</summary>

@@ -1,7 +1,9 @@
 {%- macro phoneSwitch() -%}
-<div class="phone-switch" role="group" aria-label="Show the app on">
+<div class="phone-switch device-switch" role="group" aria-label="Show the app on">
         <button type="button" data-phone-choice="android" aria-pressed="true">Android</button>
         <button type="button" data-phone-choice="iphone" aria-pressed="false">iPhone</button>
+        <button type="button" data-phone-choice="windows" aria-pressed="false">Windows</button>
+        <button type="button" data-phone-choice="mac" aria-pressed="false">Mac</button>
       </div>
 {%- endmacro -%}
 {%- set home = '' if isHome else root + 'index.html' -%}
@@ -11,6 +13,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
+{%- if unlisted %}
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+{%- endif %}
 {%- if lost %}
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -55,7 +61,9 @@
         <a href="#compare">Compare</a>
 {%- endif %}
         <a href="{{ home }}#how-it-works">How it works</a>
+{%- if not isHome %}
         <a href="{{ home }}#platforms">Platforms</a>
+{%- endif %}
         <a href="{{ 'index.html' if inGuide else 'docs/index.html' }}"{% if inGuide %} aria-current="page"{% endif %}>User guide</a>
       </nav>
 {%- endif %}
@@ -94,6 +102,7 @@
         <a href="{{ docs }}index.html">Guide home</a>
         <a href="{{ docs }}getting-started.html">Getting started</a>
         <a href="{{ docs }}rehearsing.html">Rehearsing</a>
+        <a href="{{ docs }}sharing.html">Sharing with a cast</a>
         <a href="{{ docs }}help.html">Help &amp; availability</a>
         <a href="{{ root }}privacy.html">Privacy policy</a>
       </div>
@@ -109,7 +118,7 @@
   <dialog id="store-dialog" class="store-dialog" aria-labelledby="store-dialog-title">
     <div class="dialog-mark" aria-hidden="true">✦</div>
     <h2 id="store-dialog-title">Coming soon</h2>
-    <p id="store-dialog-text">RehearseMyPart isn’t in the app stores yet, but it’s nearly ready. Check back soon!</p>
+    <p id="store-dialog-text">RehearseMyPart isn’t out yet, but it’s nearly ready. Check back soon!</p>
     <button type="button" class="btn btn-primary" data-close>Got it</button>
   </dialog>
 

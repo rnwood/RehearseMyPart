@@ -6,12 +6,14 @@
 
   const messages = {
     'App Store': 'RehearseMyPart isn’t in the App Store yet, but it’s nearly ready. Check back soon!',
-    'Google Play': 'RehearseMyPart isn’t on Google Play yet, but it’s nearly ready. Check back soon!'
+    'Google Play': 'RehearseMyPart isn’t on Google Play yet, but it’s nearly ready. Check back soon!',
+    'Microsoft Store': 'RehearseMyPart isn’t in the Microsoft Store yet, but it’s nearly ready. Check back soon!',
+    'Mac App Store': 'RehearseMyPart isn’t in the Mac App Store yet, but it’s nearly ready. Check back soon!'
   };
 
   function showComingSoon(store) {
     title.textContent = 'Coming soon';
-    text.textContent = messages[store] || 'RehearseMyPart isn’t in the app stores yet, but it’s nearly ready. Check back soon!';
+    text.textContent = messages[store] || 'RehearseMyPart isn’t out yet, but it’s nearly ready. Check back soon!';
     if (typeof dialog.showModal === 'function') {
       if (!dialog.open) dialog.showModal();
     } else {
