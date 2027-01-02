@@ -4,7 +4,14 @@
     const code = location.hash.slice(1), whole = /^[\w-]{40,4000}$/.test(code);
     document.getElementById('join-ready').hidden = !whole;
     document.getElementById('join-missing').hidden = whole;
-    if (whole) document.getElementById('join-open').href = `rehearsemypart://join#${code}`;
+    if (!whole) return;
+    document.getElementById('join-open').href = `rehearsemypart://join#${code}`;
+    // A message asking everyone to check their version has its number in it.
+    let version = 0;
+    try { version = JSON.parse(atob(code.replace(/-/g, '+').replace(/_/g, '/'))).n; } catch (e) { /* the app will say what's wrong with it */ }
+    if (!Number.isInteger(version) || version < 1) return;
+    document.getElementById('join-title').textContent = 'Check your version.';
+    document.getElementById('join-about').textContent = `Your director is on version ${version} of the script. Open this in RehearseMyPart to see whether you have it, and to get it if you don’t.`;
   }
   show();
   window.addEventListener('hashchange', show);
